@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Banknote, BadgeCheck, ChevronLeft, ChevronRight, Clock3, Heart, Leaf, MapPin, MapPinOff, Refrigerator, Star, Truck, X, ZoomIn } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { catalogApi } from '@/api/endpoints';
+import { useAuth } from '@/hooks/useAuth';
+import { Button } from '@/components/ui/Button';
+import { MessageCircleQuestion, Banknote, BadgeCheck, ChevronLeft, ChevronRight, Clock3, Heart, Leaf, MapPin, MapPinOff, Refrigerator, Star, Truck, X, ZoomIn } from 'lucide-react';
 import { formatINR } from '@shared/core';
 import type { Product } from '@/types';
 import { useShopperLocation, useProductReach } from '@/hooks/useShopper';
@@ -257,6 +262,94 @@ export function ProductReviews({ product }: { product: Product }) {
             {rating ? 'No written reviews yet.' : 'No reviews yet.'} After delivery, you can rate and review what you bought from your order page.
           </p>
         )}
+      </div>
+    </section>
+  );
+}
+
+/** Questions customers asked about this product, with the store's answers; signed-in customers can ask. */
+export function ProductQuestions({ slug }: { slug: string }) {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  const list = useQuery({ queryKey: ['questions', slug, user?.id ?? null], queryFn: () => catalogApi.questions(slug) });
+  const [text, setText] = useState('');
+  const [sent, setSent] = useState(false);
+  const ask = useMutation({
+    mutationFn: () => catalogApi.askQuestion(slug, text.trim()),
+    onSuccess: () => {
+      setText('');
+      setSent(true);
+      void qc.invalidateQueries({ queryKey: ['questions', slug] });
+    },
+  });
+  const items = list.data ?? [];
+  return (
+    <section aria-labelledby="qa-h" className="container-page pt-8">
+      <div className="rounded-3xl border border-line bg-white p-5 sm:p-7">
+        <h2 id="qa-h" className="flex items-center gap-2 font-sans text-2xl font-bold tracking-tight text-charcoal-900">
+          <MessageCircleQuestion className="size-6 text-leaf-600" /> Questions &amp; answers
+        </h2>
+        <p className="mt-1 text-sm text-charcoal-500">Ask anything about this product. The Brio Cart team answers here.</p>
+        {items.length ? (
+          <ul className="mt-5 space-y-3" data-testid="qa-list">
+            {items.map((q) => (
+              <li key={q.id} className="rounded-2xl border border-line p-4">
+                <p className="font-bold text-charcoal-900">Q: {q.question}</p>
+                {q.answer ? (
+                  <p className="mt-2 whitespace-pre-line text-sm text-charcoal-700">
+                    <span className="font-bold text-leaf-600">A: </span>
+                    {q.answer}
+                  </p>
+                ) : (
+                  <p className="mt-2 text-sm italic text-charcoal-500">Waiting for an answer from our team. We’ll notify you.</p>
+                )}
+                <p className="mt-2 text-xs text-charcoal-400">
+                  Asked by {q.mine ? 'you' : q.name} · {new Date(q.askedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          !list.isLoading && <p className="mt-5 rounded-2xl bg-ivory-100 p-4 text-sm text-charcoal-700">No questions yet. Be the first to ask.</p>
+        )}
+        {user?.role === 'CUSTOMER' ? (
+          <form
+            className="mt-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (text.trim().length >= 5) ask.mutate();
+            }}
+          >
+            <label htmlFor="qa-input" className="text-sm font-bold text-charcoal-900">
+              Your question
+            </label>
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+              <input
+                id="qa-input"
+                value={text}
+                onChange={(e) => {
+                  setText(e.target.value);
+                  setSent(false);
+                }}
+                maxLength={400}
+                placeholder="e.g. Is it organic? How long does it stay fresh?"
+                className="h-12 flex-1 rounded-full border border-line px-4 text-sm focus:border-leaf-500 focus:outline-none focus:ring-4 focus:ring-leaf-500/15"
+              />
+              <Button type="submit" loading={ask.isPending} disabled={text.trim().length < 5}>
+                Ask
+              </Button>
+            </div>
+            {sent && <p className="mt-2 text-sm font-semibold text-leaf-600">Thanks! We’ll answer soon and notify you.</p>}
+            {ask.error && <p className="mt-2 text-sm font-semibold text-tomato-500">{(ask.error as Error).message}</p>}
+          </form>
+        ) : !user ? (
+          <p className="mt-5 text-sm text-charcoal-700">
+            <Link to="/login" className="font-bold text-forest-700 underline underline-offset-2">
+              Sign in
+            </Link>{' '}
+            to ask a question.
+          </p>
+        ) : null}
       </div>
     </section>
   );

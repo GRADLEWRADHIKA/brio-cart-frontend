@@ -1,7 +1,7 @@
 import type { CheckoutInput, OrderAddressInput, RiderRegisterInput, ShopperPreferences, ShopRegisterInput } from '@shared';
 import { api, request } from './client';
 import { API_BASE } from '@/config/env';
-import type { Address, AppNotification, PincodeInfo, Banner, AvailableOrder, CartValidation, Category, NotificationPage, Order, Product, ProductPage, PublicShop, ReturnRequestRow, RiderCash, RiderEarnings, SlotDay, TicketView, WalletView, RiderProfile, StoreInfo, User } from '@/types';
+import type { Address, AppNotification, PincodeInfo, ProductQuestion, Banner, AvailableOrder, CartValidation, Category, NotificationPage, Order, Product, ProductPage, PublicShop, ReturnRequestRow, RiderCash, RiderEarnings, SlotDay, TicketView, WalletView, RiderProfile, StoreInfo, User } from '@/types';
 
 export interface ProductFilters {
   category?: string;
@@ -35,6 +35,10 @@ export const catalogApi = {
   /** "Recommended for you": same location and preference parameters as `products`. */
   recommended: (f: Pick<ProductFilters, 'area' | 'ship' | 'age' | 'taste' | 'health' | 'interest'>) =>
     api.get<{ items: Product[] }>('/products/recommended', f).then((r) => r.items),
+  /** Answered questions about a product (and the signed-in customer's own waiting ones). */
+  questions: (slug: string) => api.get<{ items: ProductQuestion[] }>(`/products/${encodeURIComponent(slug)}/questions`).then((r) => r.items),
+  askQuestion: (slug: string, question: string) =>
+    api.post<{ question: ProductQuestion }>(`/products/${encodeURIComponent(slug)}/questions`, { question }).then((r) => r.question),
   /** Any Indian PIN code → Brio Cart delivery area, or courier destination with delivery time. */
   pincode: (pin: string) => api.get<PincodeInfo>(`/location/${encodeURIComponent(pin)}`),
   shops: () => api.get<{ items: PublicShop[] }>('/shops').then((r) => r.items),
@@ -69,6 +73,9 @@ export const orderApi = {
   /** Razorpay: the server checks the signature and the payment with Razorpay, then marks the order paid. */
   razorpayVerify: (orderNumber: string, d: { razorpayOrderId: string; razorpayPaymentId: string; razorpaySignature: string }, key?: string) =>
     api.post<{ order: Order }>(`/orders/${encodeURIComponent(orderNumber)}/razorpay/verify`, { ...d, key }).then((r) => r.order),
+  /** Unpaid online order → pay on delivery instead (UPI or cash). */
+  switchToPayOnDelivery: (orderNumber: string, method: 'UPI_ON_DELIVERY' | 'COD', key?: string) =>
+    api.post<{ order: Order }>(`/orders/${encodeURIComponent(orderNumber)}/payment-method`, { method, key }).then((r) => r.order),
   /** Courier tracking (Shiprocket) for an order sent outside the delivery areas; null when not available. */
   courierTracking: (orderNumber: string, key?: string) =>
     api

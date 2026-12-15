@@ -15,7 +15,7 @@ import { StockAlertButton } from '@/components/products/StockAlertButton';
 import { WishlistButton } from '@/components/products/WishlistButton';
 import { ProductRating } from '@/components/products/ProductRating';
 import { tintFor } from '@/components/products/tints';
-import { DeliveryBox, ProductDetails, ProductGallery, ProductReviews } from '@/components/products/ProductExtras';
+import { DeliveryBox, ProductDetails, ProductGallery, ProductQuestions, ProductReviews } from '@/components/products/ProductExtras';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { EmptyState, Price, QuantityStepper, SectionHeading } from '@/components/ui/misc';
 import { cn, discountPercent, reopensLabel } from '@/utils';
@@ -194,6 +194,7 @@ export default function ProductPage() {
       </div>
 
       <ProductReviews product={product} />
+      <ProductQuestions slug={product.slug} />
 
       {data!.related.length > 0 && (
         <section className="container-page pt-16">

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CalendarClock, CornerDownRight, House, Plus } from 'lucide-react';
+import { CalendarClock, CornerDownRight, House, Plus, Video } from 'lucide-react';
 import { adminApi, type AdminCategory } from '@/api/admin';
 import { Card, PageHeader, Toggle } from '@/components/admin/kit';
+import { ImageInput } from '@/components/admin/Pickers';
 import { SelectField, TextField } from '@/components/forms/Field';
 import { Button } from '@/components/ui/Button';
 import { ProductImage } from '@/components/ui/misc';
@@ -13,6 +14,8 @@ import { cn, formatDate } from '@/utils';
 const dayInput = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }) : '');
 /** Start of that day in India time. */
 const dayIso = (d: string) => (d ? new Date(`${d}T00:00:00+05:30`).toISOString() : null);
+/** Empty box = not set (sent as null). */
+const nullIfEmpty = (s: string) => (s.trim() ? s.trim() : null);
 
 function Row({ c, all, parentId, onDone }: { c?: AdminCategory; all: AdminCategory[]; parentId?: string | null; onDone: () => void }) {
   const qc = useQueryClient();
@@ -27,11 +30,23 @@ function Row({ c, all, parentId, onDone }: { c?: AdminCategory; all: AdminCatego
     showOnHome: c?.showOnHome ?? true,
     homeFrom: dayInput(c?.homeFrom ?? null),
     homeUntil: dayInput(c?.homeUntil ?? null),
+    videoUrl: c?.videoUrl ?? '',
+    videoPoster: c?.videoPoster ?? '',
+    videoTitle: c?.videoTitle ?? '',
   });
   const save = useMutation({
     mutationFn: () =>
       adminApi.saveCategory(
-        { ...v, sortOrder: Number(v.sortOrder), parentId: v.parentId || null, homeFrom: dayIso(v.homeFrom), homeUntil: dayIso(v.homeUntil) },
+        {
+          ...v,
+          sortOrder: Number(v.sortOrder),
+          parentId: v.parentId || null,
+          homeFrom: dayIso(v.homeFrom),
+          homeUntil: dayIso(v.homeUntil),
+          videoUrl: nullIfEmpty(v.videoUrl),
+          videoPoster: nullIfEmpty(v.videoPoster),
+          videoTitle: nullIfEmpty(v.videoTitle),
+        },
         c?.id,
       ),
     onSuccess: () => {
@@ -71,6 +86,23 @@ function Row({ c, all, parentId, onDone }: { c?: AdminCategory; all: AdminCatego
           )}
         </div>
       )}
+      <div className="grid gap-3 rounded-2xl bg-ivory-100 p-3 sm:col-span-6 sm:grid-cols-2">
+        <p className="flex items-center gap-2 text-sm font-extrabold text-charcoal-700 sm:col-span-2">
+          <Video className="size-4" /> Section video (packing / making)
+        </p>
+        <TextField
+          label="Video link"
+          optional
+          placeholder="https://youtu.be/… or https://…/video.mp4"
+          value={v.videoUrl}
+          onChange={(e) => setV({ ...v, videoUrl: e.target.value })}
+          hint="YouTube link or a direct .mp4 link. Shown at the top of this section's page in the website and app."
+        />
+        <TextField label="Video title" optional maxLength={80} value={v.videoTitle} onChange={(e) => setV({ ...v, videoTitle: e.target.value })} />
+        <div className="sm:col-span-2">
+          <ImageInput label="Video cover photo" value={v.videoPoster} onChange={(videoPoster) => setV((cur) => ({ ...cur, videoPoster }))} upload={adminApi.upload} hint="Shown before the video plays." />
+        </div>
+      </div>
       {save.error && <p className="text-sm font-semibold text-tomato-500 sm:col-span-6">{(save.error as Error).message}</p>}
       <div className="flex gap-2 sm:col-span-6">
         <Button size="sm" loading={save.isPending} onClick={() => save.mutate()}>Save</Button>
@@ -132,6 +164,11 @@ export default function Categories() {
                       {homeNote(c) && (
                         <span className="inline-flex items-center gap-1 font-semibold text-leaf-600">
                           {c.homeFrom || c.homeUntil ? <CalendarClock className="size-3.5" /> : <House className="size-3.5" />} {homeNote(c)}
+                        </span>
+                      )}
+                      {c.videoUrl && (
+                        <span className="inline-flex items-center gap-1 font-semibold text-forest-700">
+                          <Video className="size-3.5" /> Video
                         </span>
                       )}
                     </p>

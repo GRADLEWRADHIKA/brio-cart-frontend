@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { Activity, Banknote, BarChart3, Bell, CalendarDays, FileCheck, Truck, LifeBuoy, Bike, Boxes, Clock, Undo2, ExternalLink, LayoutDashboard, LogOut, Map as MapIcon, MapPin, Megaphone, Menu, Package, ScrollText, Settings, ShoppingCart, Store, Tag, Tags, UserCheck, Users as UsersIcon, X } from 'lucide-react';
+import { Activity, Banknote, BarChart3, Bell, CalendarDays, FileCheck, Truck, LifeBuoy, Bike, Boxes, Clock, Undo2, ExternalLink, LayoutDashboard, LogOut, Map as MapIcon, MapPin, Megaphone, Menu, MessageCircleQuestion, Package, ScrollText, Settings, ShoppingCart, Store, Tag, Tags, UserCheck, Users as UsersIcon, X } from 'lucide-react';
 import { hasPermission, ROLE_LABELS, type Permission } from '@shared/core';
 import { useAuth } from '@/hooks/useAuth';
 import { Logo } from '@/components/ui/Brand';
@@ -37,6 +37,7 @@ const ShopCatalog = lazy(() => import('./ShopCatalog'));
 const Verification = lazy(() => import('./Verification'));
 const Shipping = lazy(() => import('./Shipping'));
 const Tickets = lazy(() => import('./Tickets'));
+const Questions = lazy(() => import('./Questions'));
 const SystemStatus = lazy(() => import('./SystemStatus'));
 
 /** Navigation is filtered by the shared permission map; the API enforces the same map. */
@@ -47,6 +48,7 @@ const NAV: Array<{ to: string; label: string; icon: typeof Bell; end?: boolean; 
   { to: '/admin/daily', label: 'Daily summary', icon: CalendarDays, permission: 'analytics:view' },
   { to: '/admin/analytics', label: 'Analytics', icon: BarChart3, permission: 'analytics:view' },
   { to: '/admin/tickets', label: 'Support', icon: LifeBuoy, permission: 'support:manage' },
+  { to: '/admin/questions', label: 'Questions', icon: MessageCircleQuestion, permission: 'support:manage' },
   { to: '/admin/returns', label: 'Returns', icon: Undo2, permission: 'return:manage' },
   { to: '/admin/riders', label: 'Delivery partners', icon: Bike, permission: 'rider:view' },
   { to: '/admin/settlements', label: 'Rider cash', icon: Banknote, permission: 'settlement:manage' },
@@ -156,6 +158,7 @@ function Shell() {
                 <Route path="verification/:userId" element={guard('kyc:review', <Verification />)} />
                 <Route path="shipping" element={guard('shipping:manage', <Shipping />)} />
                 <Route path="tickets" element={guard('support:manage', <Tickets />)} />
+                <Route path="questions" element={guard('support:manage', <Questions />)} />
                 <Route path="returns" element={guard('return:manage', <Returns />)} />
                 <Route path="slots" element={guard('slot:manage', <DeliverySlots />)} />
                 <Route path="stock" element={guard('stock:view', <Stock />)} />
