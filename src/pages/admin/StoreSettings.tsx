@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { CreditCard, Plus, Trash2, Truck } from 'lucide-react';
+import { CreditCard, MessageSquareText, Plus, Trash2, Truck } from 'lucide-react';
 import { adminApi, type AdminCampaign, type AdminSettings, type AdminSettingsResponse } from '@/api/admin';
 import { ApiError } from '@/api/client';
 import { Card, PageHeader } from '@/components/admin/kit';
@@ -172,6 +172,13 @@ function SettingsForm({ initial, status }: { initial: AdminSettings; status: Omi
             name="Razorpay"
             okText={`connected${status.onlinePaymentTestMode ? ' (test mode: no real money moves)' : ' (live)'}. Shoppers can pay online at checkout.`}
             offText={<>not set up. Add the Razorpay keys to the server .env before online payment can be offered. See the README → “Online payments”.</>}
+          />
+          <ServiceStatus
+            icon={<MessageSquareText className="size-5" />}
+            ok={status.smsConfigured}
+            name="Payment-pending SMS"
+            okText="connected (MSG91)."
+            offText={<>not set up — customers still get an in-app reminder. Add MSG91_AUTH_KEY and MSG91_PAYMENT_TEMPLATE_ID to the server .env to send SMS.</>}
           />
         </div>
       </Card>

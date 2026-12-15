@@ -7,6 +7,7 @@ import { orderApi } from '@/api/endpoints';
 import { ApiError } from '@/api/client';
 import { useGuestOrders } from '@/store/guest-orders';
 import { ShippingCard } from '@/components/checkout/ShippingCard';
+import { PayOnDelivery } from '@/components/checkout/RazorpayPay';
 import { useContact } from '@/hooks/useStoreInfo';
 import { OrderStatusTracker, StatusPill } from '@/components/checkout/OrderStatusTracker';
 import { LiveTracking } from '@/components/checkout/LiveTracking';
@@ -193,11 +194,12 @@ export default function OrderPage() {
           {order.paymentMethod === 'ONLINE' && order.paymentStatus === 'UNPAID' && order.status !== 'CANCELLED' && (
             <div className="flex flex-wrap items-center gap-4 rounded-[1.75rem] border-2 border-dashed border-turmeric-400 bg-turmeric-100 p-5">
               <CreditCard className="size-7 text-[#7a4f00]" />
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[14rem] flex-1">
                 <p className="font-extrabold text-forest-900">Payment pending</p>
-                <p className="text-sm text-charcoal-700">Complete payment to confirm your order.</p>
+                <p className="text-sm text-charcoal-700">Pay now, or pay when your order arrives.</p>
               </div>
               <Button onClick={() => navigate(`/pay/${order.orderNumber}${key ? `?key=${encodeURIComponent(key)}` : ''}`)}>Pay {formatINR(order.total)}</Button>
+              <PayOnDelivery orderNumber={order.orderNumber} accessKey={key ?? undefined} />
             </div>
           )}
           <LiveTracking order={order} />

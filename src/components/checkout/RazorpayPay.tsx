@@ -133,11 +133,51 @@ export function RazorpayPay({ order, accessKey, testMode }: { order: Order; acce
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-charcoal-500">
                   <ShieldCheck className="size-4 text-leaf-600" /> UPI, cards, net banking and wallets via Razorpay
                 </p>
+                <div className="mt-5 border-t border-line pt-4 text-center">
+                  <p className="text-sm text-charcoal-500">Rather pay when it arrives?</p>
+                  <PayOnDelivery orderNumber={order.orderNumber} accessKey={accessKey} onDone={() => navigate(orderUrl, { replace: true })} className="mt-2 justify-center" />
+                </div>
               </>
             )}
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Unpaid online order → pay by UPI or cash on delivery instead. The order goes ahead without paying now
+ * (the store confirms it as usual).
+ */
+export function PayOnDelivery({ orderNumber, accessKey, onDone, className }: { orderNumber: string; accessKey?: string; onDone?: () => void; className?: string }) {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const choose = async (method: 'UPI_ON_DELIVERY' | 'COD') => {
+    setBusy(method);
+    setError(null);
+    try {
+      await orderApi.switchToPayOnDelivery(orderNumber, method, accessKey);
+      await qc.invalidateQueries({ queryKey: ['order', orderNumber] });
+      onDone?.();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <div className={className}>
+      <div className="flex flex-wrap gap-2" style={{ justifyContent: 'inherit' }}>
+        <Button variant="outline" size="sm" loading={busy === 'UPI_ON_DELIVERY'} onClick={() => void choose('UPI_ON_DELIVERY')} data-testid="switch-upi">
+          UPI on delivery
+        </Button>
+        <Button variant="outline" size="sm" loading={busy === 'COD'} onClick={() => void choose('COD')}>
+          Cash on delivery
+        </Button>
+      </div>
+      {error && <p className="mt-2 text-sm font-semibold text-tomato-500">{error}</p>}
     </div>
   );
 }

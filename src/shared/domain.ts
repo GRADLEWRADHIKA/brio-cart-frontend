@@ -144,6 +144,9 @@ export const NOTIFICATION_TYPES = [
   'DELIVERY_CODE',
   'SHOP_LISTING',
   'BACK_IN_STOCK',
+  'PRODUCT_QUESTION',
+  'QUESTION_ANSWERED',
+  'PAYMENT_PENDING',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 

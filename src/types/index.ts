@@ -119,6 +119,20 @@ export interface Category {
   onHome?: boolean;
   /** Includes its sub-categories' products. */
   productCount: number;
+  /** "How it's made" video for this section / category. */
+  video?: { url: string; poster: string | null; title: string | null } | null;
+}
+
+/** A customer question about a product, with the store's answer once given. */
+export interface ProductQuestion {
+  id: string;
+  name: string;
+  question: string;
+  answer: string | null;
+  askedAt: string;
+  answeredAt: string | null;
+  /** The signed-in customer's own question (shown while it waits for an answer). */
+  mine?: boolean;
 }
 
 export interface DeliveryArea {

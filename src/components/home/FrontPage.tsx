@@ -135,6 +135,31 @@ function youtubeId(url: string) {
 export function HomeVideo() {
   const { data } = useStoreInfo();
   const video = data?.settings.homeVideo;
+  if (!video) return null;
+  return (
+    <section className="container-page pt-12 sm:pt-14">
+      <VideoPanel video={video} eyebrow="From farm to your door" title={video.title || 'How we source and make our products'} text={video.text || 'See where your food comes from: the farms, the morning sorting and the hands that pack your order.'} />
+    </section>
+  );
+}
+
+/** The video of a section (Fresh, Grocery, Handmade) or category: its own, else its parent's. */
+export function SectionVideo({ slug, className }: { slug?: string; className?: string }) {
+  const { data: categories } = useCategories();
+  if (!slug || !categories) return null;
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  let c = categories.find((x) => x.slug === slug);
+  while (c && !c.video && c.parentId) c = byId.get(c.parentId);
+  if (!c?.video) return null;
+  return (
+    <div className={className}>
+      <VideoPanel video={c.video} eyebrow={`${c.name}: how it’s made`} title={c.video.title || `How we pack and make ${c.name}`} text="Packing, making and quality checks, straight from the Brio Cart team." compact />
+    </div>
+  );
+}
+
+/** Loads nothing until it scrolls into view; plays when tapped (YouTube via its privacy-enhanced player). */
+export function VideoPanel({ video, eyebrow, title, text, compact }: { video: { url: string; poster: string | null; title?: string | null }; eyebrow: string; title: string; text: string; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -144,35 +169,32 @@ export function HomeVideo() {
     const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setNear(true), { rootMargin: '300px' });
     io.observe(el);
     return () => io.disconnect();
-  }, [near, video]);
-  if (!video) return null;
+  }, [near]);
   const yt = youtubeId(video.url);
   const poster = video.poster ?? (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : null);
   return (
-    <section className="container-page pt-12 sm:pt-14" aria-labelledby="video-h">
-      <div className="grid items-center gap-6 overflow-hidden rounded-[2rem] bg-forest-900 p-4 text-ivory-50 sm:p-6 lg:grid-cols-[1fr_1.4fr] lg:p-8">
+    <section aria-label={title} data-testid="video-panel">
+      <div className={cn('grid items-center overflow-hidden rounded-[2rem] bg-forest-900 text-ivory-50', compact ? 'gap-4 p-4 sm:p-5 md:grid-cols-[1fr_1.2fr]' : 'gap-6 p-4 sm:p-6 lg:grid-cols-[1fr_1.4fr] lg:p-8')}>
         <div className="px-2 lg:px-4">
           <p className="eyebrow text-lime-300">
-            <Sparkles className="size-3.5" /> From farm to your door
+            <Sparkles className="size-3.5" /> {eyebrow}
           </p>
-          <h2 id="video-h" className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-            {video.title || 'How we source and make our products'}
-          </h2>
-          <p className="mt-3 text-ivory-50/80">{video.text || 'See where your food comes from: the farms, the morning sorting and the hands that pack your order.'}</p>
+          <h2 className={cn('mt-2 font-display font-semibold', compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl')}>{title}</h2>
+          <p className="mt-3 text-ivory-50/80">{text}</p>
         </div>
         <div ref={ref} className="relative aspect-video overflow-hidden rounded-3xl bg-forest-950">
           {playing && yt ? (
             <iframe
               className="absolute inset-0 size-full"
               src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-              title={video.title || 'Brio Cart video'}
+              title={title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
             />
           ) : playing ? (
             <video className="absolute inset-0 size-full object-cover" src={video.url} poster={poster ?? undefined} controls autoPlay playsInline />
           ) : (
-            <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 grid place-items-center" aria-label={`Play video: ${video.title || 'How we source and make our products'}`}>
+            <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 grid place-items-center" aria-label={`Play video: ${title}`}>
               {near && poster && <img src={poster} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-80 transition group-hover:opacity-100" />}
               {near && !poster && !yt && <video className="absolute inset-0 size-full object-cover opacity-80" src={`${video.url}#t=0.5`} preload="metadata" muted playsInline />}
               <span className="relative grid size-20 place-items-center rounded-full bg-lime-300 text-forest-900 shadow-lift transition group-hover:scale-110">

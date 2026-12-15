@@ -53,6 +53,11 @@ export interface AdminCategory {
   showOnHome: boolean;
   homeFrom: string | null;
   homeUntil: string | null;
+  /** Section video (packing / making): '/uploads/…' or an https link (YouTube allowed); null = none. */
+  videoUrl?: string | null;
+  /** Cover photo shown before the video plays. */
+  videoPoster?: string | null;
+  videoTitle?: string | null;
   _count: { products: number; children: number };
 }
 
@@ -163,7 +168,25 @@ export interface AdminSettingsResponse {
   onlinePaymentTestMode: boolean;
   /** Shiprocket login is on the server. */
   shiprocketConfigured: boolean;
+  /** MSG91 keys are on the server: payment-pending reminders also go out by SMS. */
+  smsConfigured: boolean;
 }
+
+/** A customer's question from a product page, as staff see it. */
+export interface AdminQuestion {
+  id: string;
+  /** The asker's first name. */
+  name: string;
+  question: string;
+  answer: string | null;
+  askedAt: string;
+  answeredAt: string | null;
+  /** Shown publicly on the product page once answered. */
+  isPublished: boolean;
+  product: { name: string; slug: string; imageUrl: string | null };
+}
+
+export type QuestionFilter = 'open' | 'answered' | 'all';
 
 /** A courier order on the shipping page, with its Shiprocket booking when it has one. */
 export type ShippingOrder = Order & { shiprocket: { shipmentId: string; orderId: string | null } | null };
@@ -355,13 +378,14 @@ export const adminApi = {
   areas: () => api.get<{ items: AdminArea[] }>('/admin/areas').then((r) => r.items),
   saveArea: (a: { name: string; pincode: string | null; isActive: boolean; sortOrder: number; lat?: number | null; lng?: number | null }, id?: string) => (id ? api.put(`/admin/areas/${id}`, a) : api.post('/admin/areas', a)),
 
-  /** Settings, with whether Razorpay and Shiprocket are set up on the server. */
+  /** Settings, with whether Razorpay, Shiprocket and SMS are set up on the server. */
   settings: () =>
     api.get<Partial<AdminSettingsResponse>>('/admin/settings').then((r): AdminSettingsResponse => ({
       settings: r.settings!,
       onlinePaymentConfigured: !!r.onlinePaymentConfigured,
       onlinePaymentTestMode: !!r.onlinePaymentTestMode,
       shiprocketConfigured: !!r.shiprocketConfigured,
+      smsConfigured: !!r.smsConfigured,
     })),
   saveSettings: (s: AdminSettings) => api.put<{ settings: AdminSettings }>('/admin/settings', s).then((r) => r.settings),
 
@@ -420,6 +444,10 @@ export const adminApi = {
   dailySummary: (date?: string) => api.get<DailySummary>('/admin/reports/daily', { date }),
   exportUrl: (kind: ExportKind, range: { from?: string; to?: string }) =>
     `${API_BASE}/admin/exports/${kind}.csv?${new URLSearchParams(Object.entries(range).filter(([, v]) => v) as Array<[string, string]>).toString()}`,
+  questions: (status: QuestionFilter = 'open') => api.get<{ items: AdminQuestion[] }>('/admin/questions', { status }).then((r) => r.items),
+  /** Answer (or edit / clear the answer) and show or hide it on the product page. */
+  updateQuestion: (id: string, body: { answer?: string | null; isPublished?: boolean }) => api.put<{ question: Omit<AdminQuestion, 'isPublished' | 'product'> }>(`/admin/questions/${id}`, body).then((r) => r.question),
+  deleteQuestion: (id: string) => api.delete<{ ok: true }>(`/admin/questions/${id}`),
   tickets: (status?: string) => api.get<{ items: TicketView[] }>('/admin/tickets', { status }).then((r) => r.items),
   ticket: (id: string) => api.get<{ ticket: TicketView }>(`/admin/tickets/${id}`).then((r) => r.ticket),
   replyTicket: (id: string, body: string) => api.post<{ ticket: TicketView }>(`/admin/tickets/${id}/messages`, { body }).then((r) => r.ticket),
