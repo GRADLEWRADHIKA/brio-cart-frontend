@@ -157,6 +157,10 @@ export interface AdminSettings {
   aboutStoryImage: string | null;
   aboutChemicalFree: string | null;
   aboutChemicalImage: string | null;
+  /** Brand Story page: extra photos. */
+  aboutStoryGallery: string[];
+  /** Mobile + OTP sign-in shows the code on screen until SMS is connected. */
+  otpDemoMode: boolean;
 }
 
 /** Settings plus what is set up on the server (read-only). */
@@ -170,6 +174,8 @@ export interface AdminSettingsResponse {
   shiprocketConfigured: boolean;
   /** MSG91 keys are on the server: payment-pending reminders also go out by SMS. */
   smsConfigured: boolean;
+  /** MSG91 OTP template is on the server: sign-in codes go by SMS. */
+  otpSmsConfigured: boolean;
 }
 
 /** A customer's question from a product page, as staff see it. */
@@ -386,6 +392,7 @@ export const adminApi = {
       onlinePaymentTestMode: !!r.onlinePaymentTestMode,
       shiprocketConfigured: !!r.shiprocketConfigured,
       smsConfigured: !!r.smsConfigured,
+      otpSmsConfigured: !!r.otpSmsConfigured,
     })),
   saveSettings: (s: AdminSettings) => api.put<{ settings: AdminSettings }>('/admin/settings', s).then((r) => r.settings),
 

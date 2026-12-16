@@ -4,7 +4,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
-import { AlertCircle, ArrowLeft, ArrowRight, Banknote, CalendarDays, ClipboardList, Clock3, CreditCard, Lock, MapPin, Plus, QrCode, ShieldCheck, ShoppingBag, ShoppingBasket, Tag, Truck, X } from 'lucide-react';
+import { Crosshair, AlertCircle, ArrowLeft, ArrowRight, Banknote, CalendarDays, ClipboardList, Clock3, CreditCard, Lock, MapPin, Plus, QrCode, ShieldCheck, ShoppingBag, ShoppingBasket, Tag, Truck, X } from 'lucide-react';
 import { addressFields, computeSplitTotals, formatINR, hasPermission, INDIAN_STATES, type PaymentMethod } from '@shared';
 import { accountApi, catalogApi, orderApi } from '@/api/endpoints';
 import { ApiError } from '@/api/client';
@@ -22,6 +22,7 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { EmptyState, ProductImage } from '@/components/ui/misc';
 import { cn, newIdempotencyKey } from '@/utils';
 import { PinLocation, type Pin } from '@/components/checkout/PinLocation';
+import { detectedStreet, useDetectLocation } from '@/hooks/useDetectLocation';
 
 const formSchema = z.object({
   ...addressFields,
@@ -124,6 +125,25 @@ export default function CheckoutPage() {
   const chooseCourier = (on: boolean) => {
     setCourier(on);
     setValue('areaId', on ? 'courier' : (prefs.areaId ?? ''), { shouldValidate: false });
+  };
+  /** "Use my current location": PIN code, delivery type and street from GPS; the customer adds the house number. */
+  const gps = useDetectLocation();
+  const fillFromLocation = async () => {
+    const d = await gps.detect();
+    if (!d) return;
+    const loc = d.location;
+    if (loc.areas.length) {
+      setCourier(false);
+      setValue('areaId', loc.areas[0]!.id, { shouldValidate: true });
+      setPin(d.coords);
+    } else {
+      setCourier(true);
+      setValue('areaId', 'courier', { shouldValidate: false });
+      setShip({ state: loc.state ?? '', city: loc.city ?? d.address.city ?? '', pincode: loc.pincode });
+    }
+    const street = detectedStreet(d);
+    if (street) setValue('street', street.slice(0, 120), { shouldValidate: true });
+    setTimeout(() => document.querySelector<HTMLInputElement>('input[autocomplete="address-line1"]')?.focus(), 50);
   };
   const wallet = useQuery({ queryKey: ['account', 'wallet'], queryFn: accountApi.wallet, enabled: hasPermission(user?.role, 'wallet:view_own') });
   const credit = wallet.data?.balance ?? 0;
@@ -339,6 +359,18 @@ export default function CheckoutPage() {
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <TextField label="Full name" autoComplete="name" {...register('name')} error={errors.name?.message} />
               <TextField label="Mobile number" type="tel" inputMode="numeric" autoComplete="tel-national" prefix="+91" maxLength={14} {...register('phone')} error={errors.phone?.message} hint="We’ll call this number if we need to reach you." />
+              <div className="sm:col-span-2">
+                <Button type="button" variant="outline" size="sm" icon={<Crosshair className="size-4" />} loading={gps.busy} onClick={() => void fillFromLocation()}>
+                  Use my current location
+                </Button>
+                {gps.error ? (
+                  <p role="alert" className="mt-1 text-xs font-semibold text-tomato-500">
+                    {gps.error}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-xs text-charcoal-500">Fills in your PIN code and street. Just add your house number.</p>
+                )}
+              </div>
               <div className="flex gap-2 sm:col-span-2" role="radiogroup" aria-label="Where to deliver">
                 {[
                   { on: false, label: 'Our Lucknow localities' },

@@ -12,7 +12,7 @@ import { useCategories } from '@/hooks/useStoreInfo';
 import { usePreferenceParams, useShopperLocation } from '@/hooks/useShopper';
 import { usePrefs } from '@/store/prefs';
 import { LocationPicker } from '@/components/layout/LocationPicker';
-import { SectionVideo } from '@/components/home/FrontPage';
+import { FreshAreas, SectionVideo } from '@/components/home/FrontPage';
 import { cn } from '@/utils';
 import { mainCategories, pathOf, subCategories } from '@/utils/categories';
 import { BannerCarousel } from '@/components/home/BannerCarousel';
@@ -220,6 +220,7 @@ export default function ShopPage() {
           </div>
         )}
         {filters.category && !filters.q && <BannerCarousel category={filters.category} className="mb-6" />}
+        {filters.category && !filters.q && <FreshAreas slug={filters.category} className="mb-6" />}
         {filters.category && !filters.q && <SectionVideo slug={filters.category} className="mb-6" />}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <p className={cn('font-semibold text-charcoal-900', comingSoon && 'sr-only')} aria-live="polite">

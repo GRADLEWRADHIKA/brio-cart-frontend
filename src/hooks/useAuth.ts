@@ -32,6 +32,7 @@ export function useAuth() {
     onSuccess: onSession,
   });
   const register = useMutation({ mutationFn: authApi.register, onSuccess: onSession });
+  const otpLogin = useMutation({ mutationFn: authApi.verifyOtp, onSuccess: onSession });
   const logout = useMutation({
     mutationFn: async () => {
       await forgetPushDevice();
@@ -44,5 +45,5 @@ export function useAuth() {
     },
   });
 
-  return { user: me.data ?? null, loading: me.isLoading, login, register, logout };
+  return { user: me.data ?? null, loading: me.isLoading, login, register, otpLogin, logout };
 }

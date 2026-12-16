@@ -41,6 +41,9 @@ export const catalogApi = {
     api.post<{ question: ProductQuestion }>(`/products/${encodeURIComponent(slug)}/questions`, { question }).then((r) => r.question),
   /** Any Indian PIN code → Brio Cart delivery area, or courier destination with delivery time. */
   pincode: (pin: string) => api.get<PincodeInfo>(`/location/${encodeURIComponent(pin)}`),
+  /** GPS position → address to prefill and the PIN code's delivery details. */
+  reverseLocation: (lat: number, lng: number) =>
+    api.get<{ address: { pincode: string | null; line: string | null; locality: string | null; city: string | null; stateName: string | null }; location: PincodeInfo }>('/location/reverse', { lat, lng }),
   shops: () => api.get<{ items: PublicShop[] }>('/shops').then((r) => r.items),
   shop: (slug: string) => api.get<{ shop: PublicShop }>(`/shops/${encodeURIComponent(slug)}`).then((r) => r.shop),
   deliverySlots: (days = 3) => api.get<{ days: SlotDay[] }>('/delivery-slots', { days }).then((r) => r.days),
@@ -111,6 +114,10 @@ export const authApi = {
   resetSuperAdmin: (data: { code?: string; identifier: string; password: string; newEmail?: string }) => api.post<{ user: User; token: string }>('/auth/setup/reset', data),
   setup: (data: { name: string; phone: string; email?: string; password: string; code: string }) => api.post<{ user: User; token: string }>('/auth/setup', data),
   logout: () => api.post<{ ok: true }>('/auth/logout'),
+  /** Mobile number sign-in: sends a 6-digit code (shown on screen in demo mode). */
+  requestOtp: (phone: string) =>
+    api.post<{ sent: true; isNewUser: boolean; resendAfter: number; expiresInMinutes: number; demoCode?: string }>('/auth/otp/request', { phone }),
+  verifyOtp: (data: { phone: string; code: string; name?: string }) => api.post<{ user: User; token: string; isNewUser: boolean }>('/auth/otp/verify', data),
 };
 
 export const accountApi = {

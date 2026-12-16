@@ -43,13 +43,15 @@ function ServiceStatus({ icon, ok, name, okText, offText }: { icon: ReactNode; o
 function SettingsForm({ initial, status }: { initial: AdminSettings; status: Omit<AdminSettingsResponse, 'settings'> }) {
   const qc = useQueryClient();
   const [slots, setSlots] = useState<string[]>(initial.deliverySlots);
+  const [gallery, setGallery] = useState<string[]>(initial.aboutStoryGallery ?? []);
   const form = useForm<AdminSettings>({ defaultValues: initial });
   const save = useMutation({
     mutationFn: (v: AdminSettings) =>
-      adminApi.saveSettings({ ...v, deliveryFee: Number(v.deliveryFee), freeDeliveryThreshold: Number(v.freeDeliveryThreshold), minOrderAmount: Number(v.minOrderAmount), riderPayoutPerDelivery: Number(v.riderPayoutPerDelivery), defaultCommissionPercent: Number(v.defaultCommissionPercent), lowStockThreshold: Number(v.lowStockThreshold), orderConfirmTimeoutMinutes: Number(v.orderConfirmTimeoutMinutes), riderAcceptTimeoutMinutes: Number(v.riderAcceptTimeoutMinutes), dispatchOfferSeconds: Number(v.dispatchOfferSeconds), dispatchRadiusKm: Number(v.dispatchRadiusKm), dispatchMaxOffers: Number(v.dispatchMaxOffers), batchMaxOrders: Number(v.batchMaxOrders), batchRadiusKm: Number(v.batchRadiusKm), gstRatePercent: Number(v.gstRatePercent), returnWindowHours: Number(v.returnWindowHours), gstin: v.gstin || null, storeAddress: v.storeAddress || null, deliverySlots: slots.map((s) => s.trim()).filter(Boolean), supportEmail: v.supportEmail || null, deliveryNote: v.deliveryNote || null, etaLocal: v.etaLocal.trim(), etaCity: v.etaCity.trim(), etaIndia: v.etaIndia.trim(), ...(Object.fromEntries(NULLABLE_TEXT.map((k) => [k, nullIfEmpty(v[k])])) as Record<NullableText, string | null>) }),
+      adminApi.saveSettings({ ...v, deliveryFee: Number(v.deliveryFee), freeDeliveryThreshold: Number(v.freeDeliveryThreshold), minOrderAmount: Number(v.minOrderAmount), riderPayoutPerDelivery: Number(v.riderPayoutPerDelivery), defaultCommissionPercent: Number(v.defaultCommissionPercent), lowStockThreshold: Number(v.lowStockThreshold), orderConfirmTimeoutMinutes: Number(v.orderConfirmTimeoutMinutes), riderAcceptTimeoutMinutes: Number(v.riderAcceptTimeoutMinutes), dispatchOfferSeconds: Number(v.dispatchOfferSeconds), dispatchRadiusKm: Number(v.dispatchRadiusKm), dispatchMaxOffers: Number(v.dispatchMaxOffers), batchMaxOrders: Number(v.batchMaxOrders), batchRadiusKm: Number(v.batchRadiusKm), gstRatePercent: Number(v.gstRatePercent), returnWindowHours: Number(v.returnWindowHours), gstin: v.gstin || null, storeAddress: v.storeAddress || null, deliverySlots: slots.map((s) => s.trim()).filter(Boolean), aboutStoryGallery: gallery.map((g) => g.trim()).filter(Boolean), supportEmail: v.supportEmail || null, deliveryNote: v.deliveryNote || null, etaLocal: v.etaLocal.trim(), etaCity: v.etaCity.trim(), etaIndia: v.etaIndia.trim(), ...(Object.fromEntries(NULLABLE_TEXT.map((k) => [k, nullIfEmpty(v[k])])) as Record<NullableText, string | null>) }),
     onSuccess: (s) => {
       form.reset(s);
       setSlots(s.deliverySlots);
+      setGallery(s.aboutStoryGallery ?? []);
       void qc.invalidateQueries({ queryKey: ['store'] });
     },
   });
@@ -65,7 +67,7 @@ function SettingsForm({ initial, status }: { initial: AdminSettings; status: Omi
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="Store name" {...register('storeName')} error={fields?.storeName} />
           <TextField label="Tagline" {...register('tagline')} />
-          <TextField label="Announcement bar" {...register('announcement')} className="sm:col-span-2" />
+          <TextField label="Announcement bar" {...register('announcement')} className="sm:col-span-2" hint="The green strip at the top of Fresh pages." />
           <TextField label="WhatsApp number" {...register('whatsappNumber')} error={fields?.whatsappNumber} hint="Used for all “Order on WhatsApp” buttons." />
           <TextField label="Support phone" {...register('supportPhone')} error={fields?.supportPhone} />
           <TextField label="Support email" optional {...register('supportEmail')} />
@@ -139,16 +141,47 @@ function SettingsForm({ initial, status }: { initial: AdminSettings; status: Omi
           {image('homeVideoPoster', 'Video cover photo', 'Shown before the video plays.')}
         </div>
       </Card>
-      <Card title="About page">
+      <Card title="About page and Brand Story page">
         <p className="mb-2 text-sm font-extrabold text-charcoal-700">Our Brand Story</p>
         <div className="grid gap-4">
-          <TextAreaField label="Brand story" optional rows={8} maxLength={4000} {...register('aboutStory')} error={fields?.aboutStory} hint="Line breaks are kept. Leave empty for the standard text." />
+          <TextAreaField label="Brand story" optional rows={10} maxLength={4000} {...register('aboutStory')} error={fields?.aboutStory} hint="Shown in full on the Brand Story page; the About page shows the first paragraph. Leave a blank line between paragraphs." />
           {image('aboutStoryImage', 'Brand story photo')}
+          {gallery.map((g, i) => (
+            <div key={i} className="flex items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <ImageInput label={`More photo ${i + 1}`} value={g} onChange={(v) => setGallery((list) => list.map((x, j) => (j === i ? v : x)))} upload={adminApi.upload} />
+              </div>
+              <button type="button" className="mt-7 grid size-10 place-items-center rounded-full hover:bg-tomato-100" aria-label={`Remove photo ${i + 1}`} onClick={() => setGallery((list) => list.filter((_, j) => j !== i))}>
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          ))}
+          {gallery.length < 12 && (
+            <Button type="button" variant="outline" size="sm" icon={<Plus className="size-4" />} onClick={() => setGallery((list) => [...list, ''])}>
+              Add another photo
+            </Button>
+          )}
         </div>
         <p className="mb-2 mt-6 text-sm font-extrabold text-charcoal-700">Chemical Free</p>
         <div className="grid gap-4">
           <TextAreaField label="Chemical-free text" optional rows={8} maxLength={4000} {...register('aboutChemicalFree')} error={fields?.aboutChemicalFree} hint="Line breaks are kept. Leave empty for the standard text." />
           {image('aboutChemicalImage', 'Chemical-free photo')}
+        </div>
+      </Card>
+      <Card title="Sign-in with mobile number + OTP">
+        <div className="space-y-3">
+          <ServiceStatus
+            icon={<MessageSquareText className="size-5" />}
+            ok={status.otpSmsConfigured}
+            name="OTP by SMS"
+            okText="connected (MSG91). Customers get their sign-in code by text message."
+            offText={<>not set up yet. Add MSG91_AUTH_KEY and MSG91_OTP_TEMPLATE_ID to the server .env to send codes by SMS.</>}
+          />
+          <Checkbox
+            label="Demo OTP: show the code on screen"
+            description="Until SMS is connected, customers see their 6-digit code on the sign-in screen. Staff accounts always sign in with their password. Turn this off to hide OTP sign-in until SMS is set up."
+            {...register('otpDemoMode')}
+          />
         </div>
       </Card>
       <Card title="Presentation (demo) mode">

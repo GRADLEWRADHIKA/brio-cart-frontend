@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Apple, Bell, Bike, ChevronDown, CircleHelp, ClipboardList, Hand, Headphones, Heart, Home, Info, LayoutDashboard, LayoutGrid, LogOut, MapPin, Menu, Package, Phone, RefreshCw, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Store, Tag, User, Wheat, X } from 'lucide-react';
+import { BookOpen, Apple, Bell, Bike, ChevronDown, CircleHelp, ClipboardList, Hand, Headphones, Heart, Home, Info, LayoutDashboard, LayoutGrid, LogOut, MapPin, Menu, Package, Phone, RefreshCw, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Store, Tag, User, Wheat, X } from 'lucide-react';
 import { homePathFor, SECTION_LABELS, SECTION_SLUGS, SECTIONS, type Role, type Section } from '@shared/core';
 import { NotificationBell } from '@/components/notifications/Notifications';
 import { useUnreadCount } from '@/hooks/useNotifications';
@@ -8,6 +8,7 @@ import { useCart, selectCount } from '@/store/cart';
 import { useUi } from '@/store/ui';
 import { useAuth } from '@/hooks/useAuth';
 import { useCategories, useContact, useStoreInfo } from '@/hooks/useStoreInfo';
+import { useOnFreshPage } from '@/hooks/useFreshSection';
 import { Logo } from '@/components/ui/Brand';
 import { cn, timeToCutoff } from '@/utils';
 import { SearchBox } from './SearchBox';
@@ -130,7 +131,7 @@ function AccountMenu() {
 
 const SECTION_ICONS: Record<Section, typeof Apple> = { FRESH: Apple, GROCERY: Wheat, HANDMADE: Hand };
 const SECTION_NOTES: Record<Section, string> = {
-  FRESH: 'Next-morning delivery in Lucknow',
+  FRESH: 'Next morning, where Fresh is open',
   GROCERY: 'Delivered across India',
   HANDMADE: 'From local makers, across India',
 };
@@ -153,7 +154,7 @@ function SectionMenu({ section }: { section: Section }) {
         onFocus={() => setOpen(true)}
         className={cn(
           'inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition',
-          section === 'FRESH' || active ? 'bg-forest-800 text-white hover:bg-forest-700' : 'text-charcoal-900 hover:bg-mint-50',
+          active ? 'bg-forest-800 text-white hover:bg-forest-700' : 'text-charcoal-900 hover:bg-mint-50',
         )}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -187,7 +188,13 @@ function SectionMenu({ section }: { section: Section }) {
   );
 }
 
+/** The green Fresh strip (announcement + next-morning cut-off). Shown only in the Fresh section. */
 function AnnouncementBar() {
+  const fresh = useOnFreshPage();
+  return fresh ? <FreshStrip /> : null;
+}
+
+function FreshStrip() {
   const { data } = useStoreInfo();
   const [cut, setCut] = useState(timeToCutoff());
   useEffect(() => {
@@ -233,18 +240,14 @@ export function Header() {
     <>
       <AnnouncementBar />
       <header className={cn('sticky top-[env(safe-area-inset-top)] z-50 border-b border-line bg-white/95 transition-shadow duration-300', scrolled && 'shadow-soft backdrop-blur-xl')}>
-        <div className="container-page grid h-[4.25rem] grid-cols-[auto_1fr] items-center gap-3 md:grid-cols-[1fr_auto_1fr] lg:gap-6">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <Link to="/" aria-label="Brio Cart home" className="shrink-0 md:hidden">
-              <Logo />
-            </Link>
-            <LocationPicker variant="pill" className="hidden lg:block" />
-            <SearchBox className="hidden w-full max-w-[20rem] md:block" />
-          </div>
-          <Link to="/" aria-label="Brio Cart home" className="hidden shrink-0 md:block">
+        {/* Left to right: Brio Cart logo, delivery address, search, then account and cart. */}
+        <div className="container-page flex h-[4.25rem] items-center gap-3 lg:gap-5">
+          <Link to="/" aria-label="Brio Cart home" className="shrink-0">
             <Logo />
           </Link>
-          <div className="flex items-center justify-end gap-1">
+          <LocationPicker variant="pill" className="hidden shrink-0 lg:block" />
+          <SearchBox className="hidden min-w-0 max-w-[28rem] flex-1 md:block" />
+          <div className="ml-auto flex items-center justify-end gap-1">
             <button type="button" className="grid size-11 place-items-center rounded-full hover:bg-ivory-100 md:hidden" onClick={() => setSearchOpen(true)} aria-label="Search">
               <Search className="size-5" />
             </button>
@@ -268,8 +271,11 @@ export function Header() {
             <Link to="/about" className={cn(navLink, loc.pathname === '/about' && 'text-forest-800')}>
               <Info className="size-4" /> About Us
             </Link>
+            <Link to="/brand-story" className={cn(navLink, loc.pathname === '/brand-story' && 'text-forest-800')}>
+              <BookOpen className="size-4" /> Brand Story
+            </Link>
             <span className="flex-1" />
-            <Link to="/help#faq" className={navLink}>
+            <Link to="/help#faq" className={cn(navLink, 'max-xl:hidden')}>
               <CircleHelp className="size-4" /> FAQs
             </Link>
             <Link to="/help" className={navLink}>
@@ -329,6 +335,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             ...mainCategories(categories).map((c) => ({ to: `/shop?category=${c.slug}`, label: c.name })),
             { to: '/shop', label: 'Everything' },
             { to: '/about', label: 'About Brio Cart' },
+            { to: '/brand-story', label: 'Our Brand Story' },
             { to: '/shops', label: 'Local shops' },
             { to: '/saved', label: 'Saved items' },
             { to: '/track', label: 'Track an order' },
@@ -358,7 +365,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <p className="flex w-full items-center gap-3 rounded-2xl bg-white/10 p-3 text-left">
             <Phone className="size-6 text-lime-300" />
             <span>
-              <span className="block text-xs text-ivory-50/60">Questions or support? Call or WhatsApp</span>
+              <span className="block text-xs text-ivory-50/60">Questions? Call / WhatsApp</span>
               <span className="select-all font-bold">{phoneDisplay}</span>
             </span>
           </p>

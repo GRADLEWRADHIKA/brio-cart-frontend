@@ -18,12 +18,15 @@ export function Footer() {
       </p>
       <div className="container-page relative z-10 grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <Logo tone="ivory" />
+          {/* The logo in its own colours, on white. */}
+          <span className="inline-flex rounded-2xl bg-white px-4 py-3">
+            <Logo />
+          </span>
           <p className="mt-5 max-w-sm text-ivory-50/70">
-            Lucknow’s neighbourhood grocery service. Fresh sabzi, fruits, dairy and daily essentials — sorted, packed and delivered every morning.
+            Quality groceries, fresh produce and handmade goods — carefully packed and delivered all over India.
           </p>
-          <p className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 px-5 py-3 text-sm text-ivory-50/85">
-            <Phone className="size-4 text-lime-300" /> Questions? Call or WhatsApp <span className="select-all font-bold text-white">{phoneDisplay}</span>
+          <p className="mt-6 inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-4 py-3 text-sm text-ivory-50/85">
+            <Phone className="size-4 shrink-0 text-lime-300" /> Call / WhatsApp: <span className="select-all font-bold text-white">{phoneDisplay}</span>
           </p>
         </div>
 
@@ -79,7 +82,7 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-lime-300" />
-              <span>{(data?.areas ?? []).map((a) => a.name).join(' · ') || 'Aliganj · Vikas Nagar · Mahanagar · Nirala Nagar · Kalyanpur'} — Lucknow</span>
+              <span>Delivering all over India</span>
             </li>
           </ul>
         </div>

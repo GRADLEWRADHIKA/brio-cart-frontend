@@ -1,3 +1,4 @@
+import { useIsFreshCategory } from '@/hooks/useFreshSection';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -40,17 +41,17 @@ export function FrontBanner() {
         <div className="relative z-10 grid items-center gap-6 p-6 sm:p-10 md:grid-cols-[1.15fr_1fr] lg:p-14">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-forest-800 shadow-sm">
-              <MapPin className="size-3.5" /> {shopper.location ? `Delivering to ${shopper.label}` : 'Lucknow’s neighbourhood store, now across India'}
+              <MapPin className="size-3.5" /> {shopper.location ? `Delivering to ${shopper.label}` : 'Delivering all over India'}
             </p>
             <h1 id="front-title" className="mt-4 font-display text-[2.1rem] font-semibold leading-[1.05] text-forest-900 sm:text-5xl lg:text-[3.6rem]">
-              {hero?.title || 'Fresh every morning. Good things, all over India.'}
+              {hero?.title || 'Good things, delivered all over India.'}
             </h1>
             <p className="mt-4 max-w-xl text-base text-charcoal-700 sm:text-lg">
-              {hero?.subtitle || 'Fruit and vegetables picked and packed every morning for Lucknow, plus groceries and handmade goods delivered across India.'}
+              {hero?.subtitle || 'Groceries, handmade goods and fresh produce — carefully packed and delivered to your door.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/shop?category=fresh" className="btn-solid h-12 px-6 text-sm">
-                Shop Fresh <ArrowRight className="size-4" />
+              <Link to="/shop" className="btn-solid h-12 px-6 text-sm">
+                Start shopping <ArrowRight className="size-4" />
               </Link>
               <Link to="/shop?category=grocery" className="btn-outline h-12 px-6 text-sm">
                 Shop Grocery
@@ -58,10 +59,10 @@ export function FrontBanner() {
             </div>
             <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-charcoal-700">
               <span className="inline-flex items-center gap-1.5">
-                <Clock3 className="size-4 text-leaf-600" /> Fresh: {data?.settings.eta?.local.toLowerCase() ?? 'next morning'} in Lucknow
+                <Truck className="size-4 text-leaf-600" /> All over India: {data?.settings.eta?.india.toLowerCase() ?? 'within 7 days'}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Truck className="size-4 text-leaf-600" /> Grocery &amp; Handmade: {data?.settings.eta?.india.toLowerCase() ?? 'within 7 days'} across India
+                <Clock3 className="size-4 text-leaf-600" /> Fresh: {data?.settings.eta?.local.toLowerCase() ?? 'next morning'} where we’re open
               </span>
             </p>
           </div>
@@ -77,7 +78,7 @@ export function FrontBanner() {
 
 /* ---------------- Fresh / Grocery / Handmade entry blocks ---------------- */
 const BLOCK = {
-  FRESH: { icon: Apple, bg: 'bg-gradient-to-br from-[#e3f4e6] to-[#c9e9cf]', note: 'Next-morning delivery in Lucknow', fallback: '/uploads/products/spinach.webp' },
+  FRESH: { icon: Apple, bg: 'bg-gradient-to-br from-[#e3f4e6] to-[#c9e9cf]', note: 'Next morning, where Fresh is open', fallback: '/uploads/products/spinach.webp' },
   GROCERY: { icon: Wheat, bg: 'bg-gradient-to-br from-[#fdf3d9] to-[#fbe7b8]', note: 'Delivered across India', fallback: '/uploads/products/paneer.webp' },
   HANDMADE: { icon: Hand, bg: 'bg-gradient-to-br from-[#fde9da] to-[#fbd5bd]', note: 'From local makers, across India', fallback: null },
 } as const;
@@ -154,6 +155,29 @@ export function SectionVideo({ slug, className }: { slug?: string; className?: s
   return (
     <div className={className}>
       <VideoPanel video={c.video} eyebrow={`${c.name}: how it’s made`} title={c.video.title || `How we pack and make ${c.name}`} text="Packing, making and quality checks, straight from the Brio Cart team." compact />
+    </div>
+  );
+}
+
+/** On Fresh pages: where Fresh is delivered right now. The list follows Admin → Delivery areas. */
+export function FreshAreas({ slug, className }: { slug?: string; className?: string }) {
+  const fresh = useIsFreshCategory(slug);
+  const { data } = useStoreInfo();
+  if (!fresh || !data) return null;
+  const areas = data.areas ?? [];
+  return (
+    <div className={cn('rounded-2xl border border-line bg-mint-50 p-4 text-sm text-charcoal-700 sm:p-5', className)}>
+      <p className="flex items-center gap-2 font-bold text-charcoal-900">
+        <MapPin className="size-4 text-leaf-600" /> Fresh delivery is open in
+      </p>
+      {areas.length ? (
+        <p className="mt-1.5">
+          {areas.map((a) => `${a.name}${a.pincode ? ` (${a.pincode})` : ''}`).join(' · ')} — delivered {data.settings.eta?.local.toLowerCase() ?? 'next morning'}.
+        </p>
+      ) : (
+        <p className="mt-1.5">Fresh delivery areas will be announced soon.</p>
+      )}
+      <p className="mt-1 text-charcoal-500">More areas are coming soon. Grocery and Handmade are delivered all over India.</p>
     </div>
   );
 }

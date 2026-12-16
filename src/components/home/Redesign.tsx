@@ -313,9 +313,8 @@ export function SupportStrip() {
         <span className="grid size-10 place-items-center rounded-full bg-forest-800 text-white">
           <Phone className="size-5" />
         </span>
-        <p className="font-bold text-charcoal-900">Questions or support?</p>
-        <p className="text-sm text-charcoal-700">
-          Call or WhatsApp <span className="select-all font-bold text-forest-800">{phoneDisplay}</span>
+        <p className="whitespace-nowrap text-sm text-charcoal-700">
+          <span className="font-bold text-charcoal-900">Questions?</span> Call / WhatsApp: <span className="select-all font-bold text-forest-800">{phoneDisplay}</span>
         </p>
         {email && (
           <p className="inline-flex items-center gap-1.5 text-sm text-charcoal-700">
@@ -323,7 +322,7 @@ export function SupportStrip() {
           </p>
         )}
         <p className="inline-flex items-center gap-1.5 text-sm text-charcoal-500 sm:ml-auto">
-          <Truck className="size-4" /> Outside Lucknow: delivered within 7 days
+          <Truck className="size-4" /> Delivering all over India
         </p>
       </div>
     </section>
