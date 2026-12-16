@@ -172,7 +172,9 @@ export interface StoreSettings {
   eta?: { local: string; city: string; india: string };
   hero?: { title: string | null; subtitle: string | null; imageUrl: string | null };
   homeVideo?: { url: string; poster: string | null; title: string | null; text: string | null } | null;
-  about?: { story: string | null; storyImage: string | null; chemicalFree: string | null; chemicalImage: string | null };
+  about?: { story: string | null; storyImage: string | null; storyGallery?: string[]; chemicalFree: string | null; chemicalImage: string | null };
+  /** Mobile number + OTP sign-in. demo = the code is shown on screen (no SMS account yet). */
+  otpLogin?: { enabled: boolean; demo: boolean };
 }
 
 export interface LatLng {

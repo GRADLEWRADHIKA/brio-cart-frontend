@@ -1,5 +1,6 @@
+import { detectedStreet, useDetectLocation } from '@/hooks/useDetectLocation';
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Loader2, MapPin, Truck } from 'lucide-react';
+import { Crosshair, Check, ChevronDown, Loader2, MapPin, Truck } from 'lucide-react';
 import { catalogApi } from '@/api/endpoints';
 import { ApiError } from '@/api/client';
 import { useStoreInfo } from '@/hooks/useStoreInfo';
@@ -104,25 +105,44 @@ function LocationPanel({
   const [result, setResult] = useState<PincodeInfo | null>(null);
   const valid = /^[1-9]\d{5}$/.test(pin);
 
+  const apply = (info: PincodeInfo) => {
+    if (info.areas.length === 1) {
+      setArea(info.areas[0]!.id);
+      onDone();
+      return;
+    }
+    if (info.areas.length > 1) {
+      setResult(info); // several localities share this PIN: let them pick
+      return;
+    }
+    if (!info.state) return setError('We couldn’t find that PIN code. Please check it.');
+    setCourier({ pincode: info.pincode, city: info.city, state: info.state, stateName: info.stateName, inCity: info.inCity });
+    setResult(info);
+  };
+
+  const gps = useDetectLocation();
+  const locateMe = async () => {
+    setError(null);
+    setResult(null);
+    const d = await gps.detect();
+    if (!d) return;
+    setPin(d.location.pincode);
+    try {
+      // Kept for checkout, so the address form can be prefilled.
+      sessionStorage.setItem('briocart.detectedAddress', JSON.stringify({ pincode: d.location.pincode, street: detectedStreet(d), coords: d.coords }));
+    } catch {
+      /* private mode */
+    }
+    apply(d.location);
+  };
+
   const check = async () => {
     if (!valid) return setError('Enter a 6-digit PIN code');
     setBusy(true);
     setError(null);
     setResult(null);
     try {
-      const info = await catalogApi.pincode(pin);
-      if (info.areas.length === 1) {
-        setArea(info.areas[0]!.id);
-        onDone();
-        return;
-      }
-      if (info.areas.length > 1) {
-        setResult(info); // several localities share this PIN: let them pick
-        return;
-      }
-      if (!info.state) return setError('We couldn’t find that PIN code. Please check it.');
-      setCourier({ pincode: info.pincode, city: info.city, state: info.state, stateName: info.stateName, inCity: info.inCity });
-      setResult(info);
+      apply(await catalogApi.pincode(pin));
     } catch (e) {
       setError(e instanceof ApiError && e.status === 404 ? 'Enter a valid 6-digit PIN code' : 'Couldn’t check that PIN code. Please try again.');
     } finally {
@@ -138,8 +158,11 @@ function LocationPanel({
           void check();
         }}
       >
+        <button type="button" onClick={() => void locateMe()} disabled={gps.busy} className="mb-3 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-mint-50 text-sm font-bold text-forest-800 hover:bg-mint-100">
+          {gps.busy ? <Loader2 className="size-4 animate-spin" /> : <Crosshair className="size-4" />} Use my current location
+        </button>
         <label htmlFor="loc-pin" className="px-1 text-sm font-bold">
-          Enter your PIN code
+          Or enter your PIN code
         </label>
         <div className="mt-2 flex gap-2">
           <input
@@ -160,9 +183,9 @@ function LocationPanel({
           </button>
         </div>
       </form>
-      {error && (
+      {(error || gps.error) && (
         <p role="alert" className="mt-2 px-1 text-sm font-semibold text-tomato-500">
-          {error}
+          {error || gps.error}
         </p>
       )}
       {result && result.areas.length > 1 && (
@@ -176,7 +199,7 @@ function LocationPanel({
           </p>
           <p className="mt-1 text-charcoal-700">
             Grocery and Handmade come by courier, <b>{result.courierEta.toLowerCase()}</b>.{' '}
-            {result.inCity ? 'Fresh fruit and vegetables are delivered next morning only in our Lucknow localities below.' : 'Fresh fruit and vegetables are delivered only in Lucknow for now. Coming soon to your city.'}
+            {result.inCity ? 'Fresh fruit and vegetables are delivered next morning in the areas below.' : 'Fresh fruit and vegetables aren’t delivered here yet. Coming soon to more places.'}
           </p>
           <button type="button" onClick={onDone} className="btn-outline mt-3 h-9 w-full text-sm">
             Continue shopping
