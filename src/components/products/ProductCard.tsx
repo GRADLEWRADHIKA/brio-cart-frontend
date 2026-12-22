@@ -6,6 +6,7 @@ import type { Product } from '@/types';
 import { useCart } from '@/store/cart';
 import { useAddToCart } from '@/hooks/useAddToCart';
 import { useProductReach } from '@/hooks/useShopper';
+import { useShoppingOpen } from '@/hooks/useShoppingOpen';
 import { ProductImage } from '@/components/ui/misc';
 import { cn, discountPercent } from '@/utils';
 import { WishlistButton } from './WishlistButton';
@@ -41,6 +42,7 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
   const label = `${product.name} ${variant.label}`;
   // Can't be delivered to the shopper's location (e.g. Fresh outside Lucknow): shown greyed out.
   const reach = useProductReach(product);
+  const open = useShoppingOpen();
   const away = !reach.ok;
 
   return (
@@ -127,7 +129,9 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
         )}
 
         <div className="mt-auto w-full pt-3">
-          {away ? (
+          {!open ? (
+            <p className="flex h-9 w-full items-center justify-center rounded-full bg-lime-100 px-2 text-[0.8rem] font-bold text-forest-800">Coming soon</p>
+          ) : away ? (
             <p className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-ivory-100 px-2 text-[0.72rem] font-semibold leading-tight text-charcoal-500" title={reach.message ?? undefined}>
               <MapPinOff className="size-3.5 shrink-0" /> <span className="line-clamp-2">{product.section === 'FRESH' ? 'Lucknow only' : 'Not available here'}</span>
             </p>

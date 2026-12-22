@@ -9,6 +9,7 @@ import { useCart } from '@/store/cart';
 import { useUi } from '@/store/ui';
 import { useAddToCart } from '@/hooks/useAddToCart';
 import { useProductReach } from '@/hooks/useShopper';
+import { useShoppingOpen } from '@/hooks/useShoppingOpen';
 import { useNoIndex } from '@/hooks/useNoIndex';
 import { BestSellerBadge, isBestSeller, ProductCard } from '@/components/products/ProductCard';
 import { StockAlertButton } from '@/components/products/StockAlertButton';
@@ -25,6 +26,7 @@ export default function ProductPage() {
   const { data, isLoading, error } = useQuery({ queryKey: ['product', slug], queryFn: () => catalogApi.product(slug) });
   const product = data?.product;
   const reach = useProductReach(product);
+  const open = useShoppingOpen();
   const [variantId, setVariantId] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const addToCart = useAddToCart();
@@ -149,7 +151,9 @@ export default function ProductPage() {
           </fieldset>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            {!reach.ok ? (
+            {!open ? (
+              <p className="rounded-2xl bg-lime-100 px-5 py-3 text-sm font-bold text-forest-800">Coming soon — ordering opens shortly. Stay tuned!</p>
+            ) : !reach.ok ? (
               <p className="flex items-center gap-2 rounded-2xl bg-ivory-100 px-4 py-3 text-sm font-semibold text-charcoal-700">
                 <MapPinOff className="size-5 shrink-0" /> {reach.message}
               </p>
