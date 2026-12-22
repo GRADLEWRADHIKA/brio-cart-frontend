@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { BookOpen, Apple, Bell, Bike, ChevronDown, CircleHelp, ClipboardList, Hand, Headphones, Heart, Home, Info, LayoutDashboard, LayoutGrid, LogOut, MapPin, Menu, Package, Phone, RefreshCw, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Store, Tag, User, Wheat, X } from 'lucide-react';
+import { Sparkles, BookOpen, Apple, Bell, Bike, ChevronDown, CircleHelp, ClipboardList, Hand, Headphones, Heart, Home, Info, LayoutDashboard, LayoutGrid, LogOut, MapPin, Menu, Package, Phone, RefreshCw, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Store, Tag, User, Wheat, X } from 'lucide-react';
 import { homePathFor, SECTION_LABELS, SECTION_SLUGS, SECTIONS, type Role, type Section } from '@shared/core';
 import { NotificationBell } from '@/components/notifications/Notifications';
 import { useUnreadCount } from '@/hooks/useNotifications';
@@ -188,6 +188,20 @@ function SectionMenu({ section }: { section: Section }) {
   );
 }
 
+/** Site-wide launch notice, on every storefront page. */
+function ComingSoonBar() {
+  return (
+    <div className="bg-lime-300 text-forest-900" role="note">
+      <p className="container-page flex min-h-8 items-center justify-center gap-2 py-1.5 text-center text-[0.8rem] font-bold">
+        <Sparkles className="size-3.5 shrink-0" aria-hidden />
+        <span>
+          Coming soon — Brio Cart is launching shortly. <span className="hidden font-semibold sm:inline">Stay tuned!</span>
+        </span>
+      </p>
+    </div>
+  );
+}
+
 /** The green Fresh strip (announcement + next-morning cut-off). Shown only in the Fresh section. */
 function AnnouncementBar() {
   const fresh = useOnFreshPage();
@@ -238,6 +252,7 @@ export function Header() {
 
   return (
     <>
+      <ComingSoonBar />
       <AnnouncementBar />
       <header className={cn('sticky top-[env(safe-area-inset-top)] z-50 border-b border-line bg-white/95 transition-shadow duration-300', scrolled && 'shadow-soft backdrop-blur-xl')}>
         {/* Left to right: Brio Cart logo, delivery address, search, then account and cart. */}
