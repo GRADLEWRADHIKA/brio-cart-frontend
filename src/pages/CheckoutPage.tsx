@@ -331,7 +331,7 @@ export default function CheckoutPage() {
 
       {closed && (
         <p className="mt-6 flex gap-2 rounded-2xl bg-tomato-100 p-4 font-semibold text-tomato-500" role="alert">
-          <AlertCircle className="size-5 shrink-0" /> We’re not accepting new orders right now. Please call us for help.
+          <AlertCircle className="size-5 shrink-0" /> Coming soon — we’re not taking orders yet. Ordering opens shortly.
         </p>
       )}
 
