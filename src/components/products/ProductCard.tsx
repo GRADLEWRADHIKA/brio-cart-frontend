@@ -42,14 +42,16 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
   const label = `${product.name} ${variant.label}`;
   // Can't be delivered to the shopper's location (e.g. Fresh outside Lucknow): shown greyed out.
   const reach = useProductReach(product);
-  const open = useShoppingOpen();
+  // No price set yet (a new range): show "Coming soon", not "Out of stock".
+  const unpriced = product.variants.every((v) => v.price <= 0);
+  const open = useShoppingOpen() && !unpriced;
   const away = !reach.ok;
 
   return (
     <article
       className={cn(
         'group relative flex flex-col rounded-2xl border border-line bg-white p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-mint-200 hover:shadow-lift',
-        (!product.inStock || away) && 'opacity-80',
+        (!product.inStock || away) && !unpriced && 'opacity-80',
         className,
       )}
       data-testid="product-card"
@@ -59,7 +61,7 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
         {away ? (
           <span className="rounded-full bg-charcoal-900/85 px-2 py-0.5 text-[0.66rem] font-bold text-white">{product.section === 'FRESH' ? 'Coming soon to your city' : 'Not delivered here'}</span>
         ) : (
-          !product.inStock && (
+          !product.inStock && !unpriced && (
             <span className="rounded-full bg-charcoal-900/85 px-2 py-0.5 text-[0.66rem] font-bold text-white">{product.shop && !product.shop.isOpen ? 'Shop closed' : 'Out of stock'}</span>
           )
         )}
@@ -90,15 +92,19 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
             {product.nameHi}
           </p>
         )}
-        <p className="mt-1 text-sm tabular-nums">
-          <span className="font-extrabold text-charcoal-900">{formatINR(variant.price)}</span>
-          {off > 0 && (
-            <s className="ml-1 text-xs text-charcoal-400" aria-label={`was ${formatINR(variant.mrp!)}`}>
-              {formatINR(variant.mrp!)}
-            </s>
-          )}
-          <span className="text-xs text-charcoal-500"> / {variant.label}</span>
-        </p>
+        {variant.price <= 0 ? (
+          <p className="mt-1 text-sm font-bold text-forest-800">Price coming soon</p>
+        ) : (
+          <p className="mt-1 text-sm tabular-nums">
+            <span className="font-extrabold text-charcoal-900">{formatINR(variant.price)}</span>
+            {off > 0 && (
+              <s className="ml-1 text-xs text-charcoal-400" aria-label={`was ${formatINR(variant.mrp!)}`}>
+                {formatINR(variant.mrp!)}
+              </s>
+            )}
+            <span className="text-xs text-charcoal-500"> / {variant.label}</span>
+          </p>
+        )}
         {product.shop && (
           <Link to={`/shops/${product.shop.slug}`} className="mt-0.5 max-w-full truncate text-[0.7rem] text-charcoal-500 hover:text-forest-700" data-testid="sold-by">
             Sold by <span className="font-bold">{product.shop.name}</span>

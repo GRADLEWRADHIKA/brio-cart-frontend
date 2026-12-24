@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Sparkles, BookOpen, Apple, Bell, Bike, ChevronDown, CircleHelp, ClipboardList, Hand, Headphones, Heart, Home, Info, LayoutDashboard, LayoutGrid, LogOut, MapPin, Menu, Package, Phone, RefreshCw, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Store, Tag, User, Wheat, X } from 'lucide-react';
-import { homePathFor, SECTION_LABELS, SECTION_SLUGS, SECTIONS, type Role, type Section } from '@shared/core';
+import { Apple, Bell, Bike, BookOpen, ChevronDown, CircleHelp, ClipboardList, Hand, Headphones, Heart, Home, Info, LayoutDashboard, LayoutGrid, LogOut, MapPin, Menu, Package, Phone, RefreshCw, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Sparkles, Store, Tag, Truck, User, Wheat, X } from 'lucide-react';
+import { formatINR, homePathFor, SECTION_LABELS, SECTION_SLUGS, SECTIONS, type Role, type Section } from '@shared/core';
 import { NotificationBell } from '@/components/notifications/Notifications';
 import { useUnreadCount } from '@/hooks/useNotifications';
 import { useCart, selectCount } from '@/store/cart';
@@ -188,16 +188,40 @@ function SectionMenu({ section }: { section: Section }) {
   );
 }
 
-/** Site-wide launch notice, on every storefront page. */
-function ComingSoonBar() {
+/**
+ * Site-wide top strip: free delivery + tagline, and the launch notice while the store has paused orders.
+ * On Fresh pages the Fresh strip (next-morning cut-off) takes its place.
+ */
+function TopStrip() {
+  const { data } = useStoreInfo();
+  const fresh = useOnFreshPage();
+  if (fresh) return null;
+  const threshold = data?.settings.freeDeliveryThreshold ?? 0;
+  const paused = data?.settings.acceptingOrders === false;
   return (
-    <div className="bg-lime-300 text-forest-900" role="note">
-      <p className="container-page flex min-h-8 items-center justify-center gap-2 py-1.5 text-center text-[0.8rem] font-bold">
-        <Sparkles className="size-3.5 shrink-0" aria-hidden />
-        <span>
-          Coming soon — Brio Cart is launching shortly. <span className="hidden font-semibold sm:inline">Stay tuned!</span>
-        </span>
-      </p>
+    <div className="bg-forest-900 text-ivory-50" role="note">
+      <div className="container-page flex min-h-9 items-center justify-center gap-3 py-1.5 text-center text-[0.78rem] font-semibold sm:justify-between">
+        <p className="flex min-w-0 items-center justify-center gap-2">
+          <Truck className="size-4 shrink-0 text-lime-300" aria-hidden />
+          <span className="truncate">
+            {threshold > 0 ? <>Free delivery on orders above {formatINR(threshold)}</> : 'Delivering all over India'}
+            <span className="hidden sm:inline">
+              <span className="mx-2 text-ivory-50/40">|</span>Fresh Products. Better Life.
+            </span>
+          </span>
+        </p>
+        {paused && (
+          <p className="hidden shrink-0 items-center gap-1.5 rounded-full bg-lime-300 px-3 py-0.5 text-[0.75rem] font-bold text-forest-900 sm:inline-flex">
+            <Sparkles className="size-3.5" aria-hidden /> Coming soon — launching shortly
+          </p>
+        )}
+      </div>
+      {paused && (
+        <p className="bg-lime-300 py-1 text-center text-[0.75rem] font-bold text-forest-900 sm:hidden">
+          <Sparkles className="mr-1 inline size-3.5 -translate-y-px" aria-hidden />
+          Coming soon — Brio Cart is launching shortly
+        </p>
+      )}
     </div>
   );
 }
@@ -252,7 +276,7 @@ export function Header() {
 
   return (
     <>
-      <ComingSoonBar />
+      <TopStrip />
       <AnnouncementBar />
       <header className={cn('sticky top-[env(safe-area-inset-top)] z-50 border-b border-line bg-white/95 transition-shadow duration-300', scrolled && 'shadow-soft backdrop-blur-xl')}>
         {/* Left to right: Brio Cart logo, delivery address, search, then account and cart. */}
@@ -277,6 +301,9 @@ export function Header() {
         </div>
         <nav aria-label="Main" className="hidden border-t border-line/70 md:block">
           <div className="container-page flex h-12 items-center gap-1 whitespace-nowrap text-sm font-medium text-charcoal-700">
+            <Link to="/" className={cn(navLink, 'max-lg:hidden', loc.pathname === '/' && 'bg-mint-50 font-semibold text-forest-800')}>
+              <Home className="size-4" /> Home
+            </Link>
             {SECTIONS.map((s) => (
               <SectionMenu key={s} section={s} />
             ))}
@@ -286,15 +313,15 @@ export function Header() {
             <Link to="/about" className={cn(navLink, loc.pathname === '/about' && 'text-forest-800')}>
               <Info className="size-4" /> About Us
             </Link>
-            <Link to="/brand-story" className={cn(navLink, loc.pathname === '/brand-story' && 'text-forest-800')}>
+            <Link to="/brand-story" className={cn(navLink, 'max-lg:hidden', loc.pathname === '/brand-story' && 'text-forest-800')}>
               <BookOpen className="size-4" /> Brand Story
             </Link>
             <span className="flex-1" />
             <Link to="/help#faq" className={cn(navLink, 'max-xl:hidden')}>
               <CircleHelp className="size-4" /> FAQs
             </Link>
-            <Link to="/help" className={navLink}>
-              <Headphones className="size-4" /> Help &amp; Support
+            <Link to="/help" className={cn(navLink, 'max-lg:hidden')}>
+              <Headphones className="size-4" /> Support
             </Link>
           </div>
         </nav>
