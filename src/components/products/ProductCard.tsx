@@ -76,7 +76,7 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
             alt={product.name}
             eager={eager}
             className="size-full"
-            imgClassName={cn('object-contain! produce-blend transition-transform duration-700 ease-out group-hover:scale-[1.06]', (!product.inStock || away) && 'grayscale')}
+            imgClassName={cn('object-contain! produce-blend transition-transform duration-700 ease-out group-hover:scale-[1.06]', ((!product.inStock && !unpriced) || away) && 'grayscale')}
           />
         </div>
       </Link>

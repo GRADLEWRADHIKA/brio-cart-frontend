@@ -90,7 +90,7 @@ export default function ProductPage() {
 
       <div className="container-page grid gap-8 pt-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="relative">
-          <ProductGallery product={product} plate={tint.plate} grey={!product.inStock || !reach.ok} />
+          <ProductGallery product={product} plate={tint.plate} grey={(!product.inStock && !product.variants.every((v) => v.price <= 0)) || !reach.ok} />
           <div className="pointer-events-none absolute left-5 top-5 flex flex-col items-start gap-2">
             {isBestSeller(product) && <BestSellerBadge size="lg" />}
             {off > 0 && <span className="rounded-full bg-tomato-500 px-3 py-1.5 text-sm font-extrabold text-white">{off}% OFF</span>}
