@@ -30,7 +30,7 @@ import { mainCategories } from '@/utils/categories';
 import { cn } from '@/utils';
 
 /* ---------------- Section title: "▍Bestsellers ............ See All →" ---------------- */
-export function RailTitle({ title, href, id }: { title: string; href?: string; id?: string }) {
+export function RailTitle({ title, href, id, linkLabel = 'See All' }: { title: string; href?: string; id?: string; linkLabel?: string }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-4">
       <h2 id={id} className="flex items-center gap-2.5 font-sans text-xl font-bold tracking-tight text-charcoal-900 sm:text-[1.6rem]">
@@ -39,7 +39,7 @@ export function RailTitle({ title, href, id }: { title: string; href?: string; i
       </h2>
       {href && (
         <Link to={href} className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-charcoal-900 hover:text-forest-700">
-          See All <ArrowRight className="size-3.5" />
+          {linkLabel} <ArrowRight className="size-3.5" />
         </Link>
       )}
     </div>

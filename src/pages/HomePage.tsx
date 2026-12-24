@@ -3,7 +3,8 @@ import { SECTION_SLUGS, type Section } from '@shared/core';
 import { CampaignBanner } from '@/components/home/CampaignBanner';
 import { ProductRail } from '@/components/home/Sections';
 import { DeliveryAreas, HowItWorksSteps, PromiseTiles, SupportStrip } from '@/components/home/Redesign';
-import { FrontBanner, HomeVideo, RecommendedRail, SectionBlocks, useSectionOrder } from '@/components/home/FrontPage';
+import { HomeVideo, RecommendedRail, useSectionOrder } from '@/components/home/FrontPage';
+import { FrontHero, ShopByCategory, TrustStrip } from '@/components/home/FrontHero';
 import { useStoreInfo } from '@/hooks/useStoreInfo';
 
 const SECTION_RAILS: Record<Section, { eyebrow: string; title: string }> = {
@@ -12,7 +13,7 @@ const SECTION_RAILS: Record<Section, { eyebrow: string; title: string }> = {
   HANDMADE: { eyebrow: 'From local makers', title: 'Handmade' },
 };
 
-/** Front page: banner → Fresh / Grocery / Handmade → video → product rows (in the shopper's order of interest). */
+/** Front page: banner → shop by category → trust strip → video → product rows (in the shopper's order of interest). */
 export default function HomePage() {
   const { data } = useStoreInfo();
   const order = useSectionOrder();
@@ -22,8 +23,9 @@ export default function HomePage() {
 
   return (
     <>
-      <FrontBanner />
-      <SectionBlocks />
+      <FrontHero />
+      <ShopByCategory />
+      <TrustStrip />
       <HomeVideo />
       <RecommendedRail />
       {data?.campaign && <CampaignBanner campaign={data.campaign} />}

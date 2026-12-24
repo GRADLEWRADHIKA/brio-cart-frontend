@@ -48,6 +48,8 @@ export function ProductImage({
 
 export function Price({ price, mrp, size = 'md', className }: { price: number; mrp?: number | null; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   const off = discountPercent(price, mrp ?? null);
+  // A product added before the store set its price (e.g. a new range): no ₹0 on the page.
+  if (price <= 0) return <span className={cn('font-bold text-forest-800', size === 'lg' ? 'text-2xl' : 'text-sm', className)}>Price coming soon</span>;
   return (
     <span className={cn('inline-flex flex-wrap items-baseline gap-x-1.5', className)}>
       <span className={cn('font-extrabold tracking-tight text-charcoal-900 tabular-nums', size === 'lg' ? 'text-3xl' : size === 'sm' ? 'text-sm' : 'text-lg')}>

@@ -26,7 +26,7 @@ export default function ProductPage() {
   const { data, isLoading, error } = useQuery({ queryKey: ['product', slug], queryFn: () => catalogApi.product(slug) });
   const product = data?.product;
   const reach = useProductReach(product);
-  const open = useShoppingOpen();
+  const open = useShoppingOpen() && !product?.variants.every((v) => v.price <= 0);
   const [variantId, setVariantId] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const addToCart = useAddToCart();
@@ -144,7 +144,7 @@ export default function ProductPage() {
                 >
                   <input type="radio" name="variant" value={v.id} checked={v.id === variant.id} disabled={!v.inStock} onChange={() => { setVariantId(v.id); setQty(1); }} className="sr-only" />
                   <span className="font-extrabold">{v.label}</span>
-                  <span className="text-sm text-charcoal-500">{v.inStock ? formatINR(v.price) : 'Out of stock'}</span>
+                  <span className="text-sm text-charcoal-500">{v.price <= 0 ? 'Price soon' : v.inStock ? formatINR(v.price) : 'Out of stock'}</span>
                 </label>
               ))}
             </div>
