@@ -19,7 +19,7 @@ export const DEFAULT_STORY = [
 ];
 
 /** The short version, for the About page. */
-export const SHORT_STORY =
+const SHORT_STORY =
   'गोंडा के दो दोस्तों की एक सीधी सी सोच: जो अपने परिवार को दें, वही आपके परिवार तक पहुँचाएँ। किसानों और स्थानीय हाथों से, आपके घर तक। Brio Cart – हर घर तक शुद्धता, हर थाली तक सेहत।';
 
 /** The two founders, shown until the store uploads its own story photo. */
@@ -38,6 +38,12 @@ export const STORY_VALUES = ['ताज़ा और प्राकृतिक
 
 export const paragraphs = (text: string | null | undefined, fallback: string[]) =>
   text?.trim() ? text.split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean) : fallback;
+
+/** What the About page shows: the short version, or the opening of a story the store has rewritten. */
+export const shortStory = (text: string | null | undefined) => {
+  const first = paragraphs(text, DEFAULT_STORY)[0]!;
+  return first === DEFAULT_STORY[0] ? SHORT_STORY : first;
+};
 
 /** A short line with no closing punctuation is a heading in the story text. */
 export const isStoryHeading = (p: string) => p.length <= 40 && !/[।.?!:,”"’')…]$/.test(p);

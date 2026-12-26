@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Candy, Hand, Headphones, Leaf, ShieldCheck, Truck } from 'lucide-react';
 import { LocationPicker } from '@/components/layout/LocationPicker';
@@ -58,7 +59,7 @@ export function FrontHero() {
   );
 }
 
-/** The store's own banner photo when set in Store settings, otherwise a collage of real product photos. */
+/** The store's own banner photo when set in Store settings, otherwise one tile each for Fresh, Grocery and Handmade. */
 function HeroArt({ image }: { image: string | null }) {
   if (image) {
     return (
@@ -67,22 +68,42 @@ function HeroArt({ image }: { image: string | null }) {
       </div>
     );
   }
-  const tiles = ['/uploads/products/tomato.webp', '/uploads/products/paneer.webp', '/uploads/products/carrot.webp', '/uploads/products/ghee.webp'];
   return (
-    <div className="mx-auto grid w-full max-w-[22rem] grid-cols-2 gap-3 sm:max-w-[26rem] sm:gap-4" aria-hidden>
-      {tiles.map((src, i) => (
-        <ProductImage
-          key={src}
-          src={src}
-          alt=""
-          eager={i < 2}
-          sizes="(min-width: 1024px) 200px, 40vw"
-          className={cn('aspect-square rounded-3xl bg-white shadow-xl shadow-black/25 ring-4 ring-white/10', i % 2 === 1 && 'translate-y-6')}
-          imgClassName="object-cover!"
-        />
-      ))}
+    <div className="mx-auto grid w-full max-w-[26rem] grid-cols-[1.15fr_1fr] grid-rows-2 gap-3 sm:max-w-[32rem] sm:gap-4">
+      <HeroTile slug="fresh" title="Fresh" text="Vegetables, Fruits & Dairy" className="row-span-2">
+        <div className="grid h-full grid-cols-2 grid-rows-[1.7fr_1fr] gap-1">
+          <TilePhoto src="/brand/hero-vegetables.webp" className="col-span-2" />
+          <TilePhoto src="/brand/hero-fruits.webp" />
+          <TilePhoto src="/uploads/products/paneer.webp" />
+        </div>
+      </HeroTile>
+      <HeroTile slug="grocery" title="Grocery" text="Masala, Atta & more">
+        <TilePhoto src="/brand/hero-grocery.webp" className="h-full" />
+      </HeroTile>
+      <HeroTile slug="handmade" title="Handmade" text="Chocolates, Laddu & Achar">
+        <TilePhoto src="/brand/hero-handmade.webp" className="h-full" />
+      </HeroTile>
     </div>
   );
+}
+
+function HeroTile({ slug, title, text, className, children }: { slug: string; title: string; text: string; className?: string; children: ReactNode }) {
+  return (
+    <Link
+      to={`/shop?category=${slug}`}
+      className={cn('group flex flex-col overflow-hidden rounded-3xl bg-white text-forest-900 shadow-xl shadow-black/25 ring-4 ring-white/10 transition hover:-translate-y-0.5', className)}
+    >
+      <div className="aspect-[4/3] min-h-0 flex-1 overflow-hidden">{children}</div>
+      <span className="block px-3 py-2 leading-tight sm:px-4 sm:py-2.5">
+        <span className="block text-sm font-bold sm:text-base">{title}</span>
+        <span className="block text-[0.68rem] text-charcoal-500 sm:text-xs">{text}</span>
+      </span>
+    </Link>
+  );
+}
+
+function TilePhoto({ src, className }: { src: string; className?: string }) {
+  return <ProductImage src={src} alt="" eager sizes="(min-width: 1024px) 280px, 50vw" className={className} imgClassName="object-cover!" />;
 }
 
 /* ---------------- Shop by category ---------------- */

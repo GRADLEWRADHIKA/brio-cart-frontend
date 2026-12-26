@@ -120,12 +120,12 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
                 type="button"
                 role="radio"
                 aria-checked={v.id === variant.id}
-                disabled={!v.inStock}
+                disabled={!v.inStock && v.price > 0}
                 onClick={() => setVariantId(v.id)}
                 className={cn(
                   'shrink-0 rounded-full border px-2 py-0.5 text-[0.68rem] font-bold transition',
                   v.id === variant.id ? 'border-forest-800 bg-mint-50 text-forest-800' : 'border-line text-charcoal-700 hover:border-forest-700/40',
-                  !v.inStock && 'line-through opacity-50',
+                  !v.inStock && v.price > 0 && 'line-through opacity-50',
                 )}
               >
                 {v.label}
