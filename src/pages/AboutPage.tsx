@@ -4,7 +4,7 @@ import { ArrowRight, Leaf, MapPin, Phone, ShieldCheck, Sprout, Truck } from 'luc
 import { useContact, useStoreInfo } from '@/hooks/useStoreInfo';
 import { BrioMark } from '@/components/ui/Brand';
 import { ProductImage } from '@/components/ui/misc';
-import { DEFAULT_STORY, paragraphs } from '@/utils/about';
+import { FOUNDERS_PHOTO, SHORT_STORY, paragraphs } from '@/utils/about';
 
 /** Built-in wording until the store writes its own in Store settings → About page. */
 const DEFAULT_CHEMICAL_FREE = [
@@ -48,8 +48,8 @@ export default function AboutPage() {
           id="brand-story"
           icon={<Sprout className="size-5" />}
           title="Our Brand Story"
-          paragraphs={paragraphs(about?.story, DEFAULT_STORY).slice(0, 1)}
-          image={about?.storyImage ?? null}
+          paragraphs={paragraphs(about?.story, [SHORT_STORY]).slice(0, 1)}
+          image={about?.storyImage ?? FOUNDERS_PHOTO}
           more={{ to: '/brand-story', label: 'Read our brand story' }}
         />
         <StoryBlock
