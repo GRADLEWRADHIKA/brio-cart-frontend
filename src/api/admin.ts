@@ -357,7 +357,8 @@ export const adminApi = {
     api.get<{ items: Order[]; total: number; page: number; totalPages: number }>('/admin/orders', q),
   order: (id: string) => api.get<{ order: Order }>(`/admin/orders/${id}`).then((r) => r.order),
   setStatus: (id: string, status: OrderStatus, note?: string) => api.patch<{ order: Order }>(`/admin/orders/${id}/status`, { status, note }).then((r) => r.order),
-  setPayment: (id: string, paymentStatus: 'PAID' | 'UNPAID') => api.patch<{ order: Order }>(`/admin/orders/${id}/payment`, { paymentStatus }).then((r) => r.order),
+  setPayment: (id: string, paymentStatus: 'PAID' | 'UNPAID' | 'REFUNDED') => api.patch<{ order: Order }>(`/admin/orders/${id}/payment`, { paymentStatus }).then((r) => r.order),
+  retryRefund: (id: string) => api.post<{ order: Order }>(`/admin/orders/${id}/refund/retry`, {}).then((r) => r.order),
 
   products: (q: { q?: string; category?: string; archived?: string; /** 'all': local shops' products too. */ scope?: 'own' | 'all' }) => api.get<{ items: AdminProduct[] }>('/admin/products', q).then((r) => r.items),
   product: (id: string) => api.get<{ product: AdminProduct }>(`/admin/products/${id}`).then((r) => r.product),
@@ -418,7 +419,7 @@ export const adminApi = {
   saveCutoff: (cutoff: string | null) => api.put('/admin/delivery-slots-cutoff', { cutoff }),
   saveAreaFees: (id: string, fees: { minOrderAmount: number | null; deliveryFee: number | null; freeDeliveryThreshold: number | null }) => api.put(`/admin/areas/${id}/fees`, fees),
   returns: (status?: string) => api.get<{ items: ReturnRequestRow[] }>('/admin/returns', { status }).then((r) => r.items),
-  decideReturn: (id: string, body: { approve: boolean; note?: string; refundMethod?: 'STORE_CREDIT' | 'CASH'; refundAmount?: number }) =>
+  decideReturn: (id: string, body: { approve: boolean; note?: string; refundMethod?: 'ORIGINAL' | 'STORE_CREDIT' | 'CASH'; refundAmount?: number }) =>
     api.post<{ request: ReturnRequestRow }>(`/admin/returns/${id}/decision`, body).then((r) => r.request),
   analytics: (range: { from?: string; to?: string }) => api.get<Analytics>('/admin/analytics', range),
   shippingOrders: (status?: string) =>

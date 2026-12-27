@@ -92,7 +92,7 @@ export function LiveTracking({ order }: { order: Order }) {
           )}
           {t.location && t.source === 'LIVE' && (
             <p className="pointer-events-none absolute left-3 top-3 z-[500] rounded-full bg-white/95 px-3 py-1 text-[0.7rem] font-bold text-forest-800 shadow-soft">
-              <span className="mr-1 inline-block size-2 animate-pulse rounded-full bg-leaf-500" /> Live GPS · updated {new Date(t.location.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
+              <span className={t.etaMinutes == null && !t.arrived ? 'mr-1 inline-block size-2 rounded-full bg-turmeric-400' : 'mr-1 inline-block size-2 animate-pulse rounded-full bg-leaf-500'} /> {t.etaMinutes == null && !t.arrived ? 'Weak signal · last seen' : 'Live GPS · updated'} {new Date(t.location.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
             </p>
           )}
         </div>

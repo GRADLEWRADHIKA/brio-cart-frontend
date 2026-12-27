@@ -8,6 +8,7 @@ import { RequirePermission } from '@/auth/guards';
 import { StockAdjustForm } from '@/pages/admin/Stock';
 import { SlotRow } from '@/pages/admin/DeliverySlots';
 import { SlotPicker } from '@/components/checkout/SlotPicker';
+import { RefundCard } from '@/components/checkout/RefundCard';
 import { ReturnDecision } from '@/pages/admin/Returns';
 import { ReturnRequestForm } from '@/components/account/OrderExtras';
 import { NewTicketForm } from '@/components/support/SupportTab';
@@ -102,6 +103,23 @@ describe('return forms', () => {
     expect(screen.getByRole('button', { name: 'Approve' })).toBeEnabled();
     fireEvent.change(screen.getByLabelText('Refund amount'), { target: { value: '300' } });
     expect(screen.getByRole('button', { name: 'Approve' })).toBeDisabled();
+    // Cash on delivery: nothing to send back to a card.
+    expect(screen.queryByRole('option', { name: 'Back to UPI / card' })).toBeNull();
+  });
+
+  it('refunds an online payment to where it came from by default', () => {
+    const r = { id: 'r2', orderId: 'o2', orderNumber: 'BC-2', orderTotal: 25000, reason: 'Sour', paidOnline: true, status: 'PENDING' as const, adminNote: null, refundMethod: null, refundAmount: null, decidedAt: null, createdAt: '2026-10-19T00:00:00Z' };
+    wrap(<ReturnDecision r={r} />, 'ADMIN');
+    expect(screen.getByLabelText('Refund as')).toHaveValue('ORIGINAL');
+  });
+
+  it('tells the customer where the refund is', () => {
+    const refund = { amount: 25000, startedAt: '2026-10-19T00:00:00Z' };
+    const { unmount } = wrap(<RefundCard order={{ refund: { ...refund, status: 'PROCESSING' } }} />, 'CUSTOMER');
+    expect(screen.getByText('₹250 refund in progress')).toBeInTheDocument();
+    unmount();
+    wrap(<RefundCard order={{ refund: { ...refund, status: 'DONE' } }} />, 'CUSTOMER');
+    expect(screen.getByText('₹250 refunded')).toBeInTheDocument();
   });
 });
 

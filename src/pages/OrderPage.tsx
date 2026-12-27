@@ -7,6 +7,7 @@ import { orderApi } from '@/api/endpoints';
 import { ApiError } from '@/api/client';
 import { useGuestOrders } from '@/store/guest-orders';
 import { ShippingCard } from '@/components/checkout/ShippingCard';
+import { RefundCard } from '@/components/checkout/RefundCard';
 import { PayOnDelivery } from '@/components/checkout/RazorpayPay';
 import { useContact } from '@/hooks/useStoreInfo';
 import { OrderStatusTracker, StatusPill } from '@/components/checkout/OrderStatusTracker';
@@ -47,7 +48,7 @@ export default function OrderPage() {
   const [params] = useSearchParams();
   const location = useLocation();
   const placed = location.state as { justPlaced?: boolean; siblings?: Array<{ orderNumber: string; accessKey: string | null; sellerName: string; total: number }> } | null;
-  const justPlaced = placed?.justPlaced;
+  const wasPlaced = placed?.justPlaced;
   const deviceKey = useGuestOrders((s) => s.keyFor(orderNumber));
   const key = params.get('key') ?? deviceKey;
   const { phoneDisplay } = useContact();
@@ -60,6 +61,7 @@ export default function OrderPage() {
     // Fast polling while the rider is on the road, gentle polling otherwise.
     refetchInterval: (q) => {
       const st = q.state.data?.status;
+      if (q.state.data?.refund?.status === 'PROCESSING') return 15_000;
       if (!st || st === 'DELIVERED' || st === 'CANCELLED') return st ? false : 30_000;
       return st === 'OUT_FOR_DELIVERY' ? 4_000 : 15_000;
     },
@@ -106,6 +108,7 @@ export default function OrderPage() {
   }
 
   /** Other orders from the same checkout (one per seller), shown right after placing. */
+  const justPlaced = wasPlaced && order.status !== 'CANCELLED';
   const siblings = placed?.siblings?.filter((o) => o.orderNumber !== order.orderNumber) ?? [];
 
   return (
@@ -135,7 +138,7 @@ export default function OrderPage() {
                   {order.shop
                     ? `Your order has been sent to ${order.shop.name}. They’ll confirm it shortly and a Brio Cart rider will deliver it`
                     : 'Your order has been placed successfully. We’ll confirm it shortly and deliver'}{' '}
-                  {order.deliverySlot ? `tomorrow, ${order.deliverySlot.replace(/^Morning,\s*/, '')}` : 'soon'}.
+                  {order.deliverySlot ? `in your slot, ${order.deliverySlot}` : 'soon'}.
                 </p>
               </>
             ) : (
@@ -202,6 +205,7 @@ export default function OrderPage() {
               <PayOnDelivery orderNumber={order.orderNumber} accessKey={key ?? undefined} />
             </div>
           )}
+          <RefundCard order={order} />
           <LiveTracking order={order} />
           <RateOrder order={order} accessKey={key ?? undefined} queryKey={['order', orderNumber, key]} />
           <OrderExtras order={order} accessKey={key} />
@@ -227,7 +231,7 @@ export default function OrderPage() {
               <div className="flex justify-between"><dt className="text-charcoal-500">Subtotal</dt><dd className="font-bold tabular-nums">{formatINR(order.subtotal)}</dd></div>
               {order.discount > 0 && <div className="flex justify-between text-leaf-600"><dt>Discount</dt><dd className="font-bold">−{formatINR(order.discount)}</dd></div>}
               <div className="flex justify-between"><dt className="text-charcoal-500">Delivery</dt><dd className="font-bold tabular-nums">{order.deliveryFee ? formatINR(order.deliveryFee) : 'FREE'}</dd></div>
-              <div className="flex items-baseline justify-between rounded-xl bg-mint-50 px-4 py-3"><dt className="font-bold">{order.paymentStatus === 'PAID' ? 'Total Paid' : 'Total'}</dt><dd className="text-2xl font-extrabold tabular-nums">{formatINR(order.total)}</dd></div>
+              <div className="flex items-baseline justify-between rounded-xl bg-mint-50 px-4 py-3"><dt className="font-bold">{order.paymentStatus === 'PAID' || order.refund ? 'Total Paid' : 'Total'}</dt><dd className="text-2xl font-extrabold tabular-nums">{formatINR(order.total)}</dd></div>
             </dl>
           </section>
 
@@ -250,7 +254,7 @@ export default function OrderPage() {
             <div className="rounded-2xl border border-line bg-white p-5 shadow-soft">
               <h2 className="flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-wider text-charcoal-500"><Wallet className="size-4" /> Payment</h2>
               <p className="mt-3 font-bold">{order.paymentMethodLabel}</p>
-              <p className="text-sm text-charcoal-700">{order.paymentStatus === 'PAID' ? 'Paid' : order.paymentStatus === 'DEMO_PAID' ? 'Paid (demo payment — no money charged)' : order.paymentMethod === 'ONLINE' ? 'Awaiting online payment' : `Pay ${formatINR(order.total)} on delivery`}</p>
+              <p className="text-sm text-charcoal-700">{order.refund ? (order.refund.status === 'DONE' ? 'Refunded' : 'Refund in progress') : order.paymentStatus === 'REFUNDED' ? 'Refunded' : order.status === 'CANCELLED' && order.paymentStatus === 'UNPAID' ? 'Nothing was charged' : order.paymentStatus === 'PAID' ? 'Paid' : order.paymentStatus === 'DEMO_PAID' ? 'Paid (demo payment — no money charged)' : order.paymentMethod === 'ONLINE' ? 'Awaiting online payment' : `Pay ${formatINR(order.total)} on delivery`}</p>
               {order.deliverySlot && (
                 <>
                   <h3 className="mt-4 text-sm font-extrabold uppercase tracking-wider text-charcoal-500">Slot</h3>
@@ -278,7 +282,7 @@ export default function OrderPage() {
               variant="ghost"
               block
               loading={cancel.isPending}
-              onClick={() => window.confirm('Cancel this order?') && cancel.mutate()}
+              onClick={() => window.confirm(order.paymentMethod === 'ONLINE' && order.paymentStatus === 'PAID' ? `Cancel this order? ${formatINR(order.total)} will go back to the UPI, card or bank you paid with.` : 'Cancel this order?') && cancel.mutate()}
               className="text-tomato-500 hover:bg-tomato-100"
             >
               Cancel order

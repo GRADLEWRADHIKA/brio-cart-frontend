@@ -25,7 +25,8 @@ export default function OrderDetail() {
     setNote('');
   };
   const status = useMutation({ mutationFn: (s: OrderStatus) => adminApi.setStatus(id, s, note || undefined), onSuccess: onDone });
-  const payment = useMutation({ mutationFn: (p: 'PAID' | 'UNPAID') => adminApi.setPayment(id, p), onSuccess: onDone });
+  const payment = useMutation({ mutationFn: (p: 'PAID' | 'UNPAID' | 'REFUNDED') => adminApi.setPayment(id, p), onSuccess: onDone });
+  const retryRefund = useMutation({ mutationFn: () => adminApi.retryRefund(id), onSuccess: onDone });
   const { user } = useAuth();
   // Only approved riders can be assigned; the server checks this too.
   const riders = useQuery({ queryKey: ['admin', 'riders', 'APPROVED'], queryFn: () => adminApi.riders('APPROVED') });
@@ -201,13 +202,27 @@ export default function OrderDetail() {
             <p className="font-bold">{o.paymentMethodLabel}</p>
             {o.paymentStatus === 'DEMO_PAID' ? (
               <p className="mt-1 rounded-xl bg-turmeric-100 p-2 text-xs font-bold text-[#6b4500]">Demo payment — no money was received. Collect payment before delivery for real orders.</p>
+            ) : o.refund ? (
+              <>
+                <p className="mt-1 text-sm text-charcoal-700">
+                  {o.refund.status === 'DONE' ? `${formatINR(o.refund.amount)} refunded to the customer's UPI / card.` : o.refund.status === 'FAILED' ? `Razorpay could not refund ${formatINR(o.refund.amount)}.` : `${formatINR(o.refund.amount)} is going back to the customer's UPI / card.`}
+                </p>
+                {o.refund.status !== 'DONE' && !o.shop && (
+                  <Button size="sm" variant="secondary" className="mt-3" loading={retryRefund.isPending} onClick={() => retryRefund.mutate()}>
+                    Send refund again
+                  </Button>
+                )}
+                {retryRefund.error && <p className="mt-2 text-xs font-semibold text-tomato-500">{(retryRefund.error as Error).message}</p>}
+              </>
+            ) : o.paymentStatus === 'REFUNDED' ? (
+              <p className="text-sm text-charcoal-500">Status: REFUNDED</p>
             ) : o.shop ? (
               <p className="text-sm text-charcoal-500">Status: {o.paymentStatus}</p>
             ) : (
               <>
                 <p className="text-sm text-charcoal-500">Status: {o.paymentStatus}</p>
-                <Button size="sm" variant="secondary" className="mt-3" loading={payment.isPending} onClick={() => payment.mutate(o.paymentStatus === 'PAID' ? 'UNPAID' : 'PAID')}>
-                  Mark as {o.paymentStatus === 'PAID' ? 'unpaid' : 'paid'}
+                <Button size="sm" variant="secondary" className="mt-3" loading={payment.isPending} onClick={() => payment.mutate(o.paymentStatus !== 'PAID' ? 'PAID' : o.status === 'CANCELLED' ? 'REFUNDED' : 'UNPAID')}>
+                  Mark as {o.paymentStatus !== 'PAID' ? 'paid' : o.status === 'CANCELLED' ? 'refunded' : 'unpaid'}
                 </Button>
               </>
             )}

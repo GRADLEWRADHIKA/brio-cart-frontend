@@ -50,7 +50,7 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
 };
 
 /** DEMO_PAID is only ever set by the presentation-mode demo checkout; it is never real money. */
-export const PAYMENT_STATUSES = ['UNPAID', 'PAID', 'REFUNDED', 'DEMO_PAID'] as const;
+export const PAYMENT_STATUSES = ['UNPAID', 'PAID', 'REFUND_PENDING', 'REFUNDED', 'DEMO_PAID'] as const;
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 
 export const ROLES = ['CUSTOMER', 'ADMIN', 'RIDER', 'SUPERADMIN', 'SHOP_OWNER'] as const;
@@ -147,6 +147,7 @@ export const NOTIFICATION_TYPES = [
   'PRODUCT_QUESTION',
   'QUESTION_ANSWERED',
   'PAYMENT_PENDING',
+  'REFUND',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
@@ -212,9 +213,9 @@ export interface SlotAvailability {
 
 export const RETURN_STATUSES = ['PENDING', 'APPROVED', 'REJECTED'] as const;
 export type ReturnStatus = (typeof RETURN_STATUSES)[number];
-export const REFUND_METHODS = ['STORE_CREDIT', 'CASH'] as const;
+export const REFUND_METHODS = ['ORIGINAL', 'STORE_CREDIT', 'CASH'] as const;
 export type RefundMethod = (typeof REFUND_METHODS)[number];
-export const REFUND_METHOD_LABELS: Record<RefundMethod, string> = { STORE_CREDIT: 'Store credit', CASH: 'Refunded in cash' };
+export const REFUND_METHOD_LABELS: Record<RefundMethod, string> = { ORIGINAL: 'Back to UPI / card', STORE_CREDIT: 'Store credit', CASH: 'Refunded in cash' };
 
 /** GST included in a GST-inclusive amount, split equally into CGST and SGST (intra-state). */
 export function gstBreakdown(inclusive: number, ratePercent: number) {
