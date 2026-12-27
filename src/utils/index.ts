@@ -85,6 +85,8 @@ const EVENT_LABELS: Record<string, string> = {
   OFFER_DECLINED: 'Rider declined offer',
   OFFER_EXPIRED: 'Offer not answered',
   DISPATCH_OPEN: 'Open to all riders',
+  REFUND_STARTED: 'Refund started',
+  REFUNDED: 'Refunded',
 };
 
 /** Label for an order timeline event (store statuses and rider steps). */

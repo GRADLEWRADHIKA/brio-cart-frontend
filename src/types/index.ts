@@ -281,6 +281,8 @@ export interface Order {
   paymentMethod: PaymentMethod;
   paymentMethodLabel: string;
   paymentStatus: string;
+  /** Money going back to the UPI / card the customer paid with. */
+  refund?: { amount: number; status: 'PROCESSING' | 'DONE' | 'FAILED'; startedAt: string } | null;
   couponCode: string | null;
   /** The shop selling and preparing this order; null for Brio Cart's own. */
   shop: { id: string; slug: string; name: string; phone: string; address: string; areaName: string | null; readyAt: string | null } | null;
@@ -435,9 +437,11 @@ export interface ReturnRequestRow {
   orderNumber: string | null;
   orderTotal: number | null;
   reason: string;
+  /** Paid online: the refund can go back to the customer's UPI / card. */
+  paidOnline?: boolean;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   adminNote: string | null;
-  refundMethod: 'STORE_CREDIT' | 'CASH' | null;
+  refundMethod: 'ORIGINAL' | 'STORE_CREDIT' | 'CASH' | null;
   refundAmount: number | null;
   decidedAt: string | null;
   createdAt: string;

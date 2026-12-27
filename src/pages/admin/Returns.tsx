@@ -10,7 +10,7 @@ import { formatDate } from '@/utils';
 /** Approve (with a store-credit or cash refund) or reject a return. Exported for tests. */
 export function ReturnDecision({ r }: { r: ReturnRequestRow }) {
   const qc = useQueryClient();
-  const [method, setMethod] = useState<RefundMethod>('STORE_CREDIT');
+  const [method, setMethod] = useState<RefundMethod>(r.paidOnline ? 'ORIGINAL' : 'STORE_CREDIT');
   const [amount, setAmount] = useState(String((r.orderTotal ?? 0) / 100));
   const [note, setNote] = useState('');
   const m = useMutation({
@@ -22,7 +22,7 @@ export function ReturnDecision({ r }: { r: ReturnRequestRow }) {
   return (
     <div className="mt-3 flex flex-wrap items-end gap-2">
       <select aria-label="Refund as" value={method} onChange={(e) => setMethod(e.target.value as RefundMethod)} className="h-9 rounded-full border border-line bg-white px-3 text-sm font-bold">
-        {REFUND_METHODS.map((x) => <option key={x} value={x}>{REFUND_METHOD_LABELS[x]}</option>)}
+        {REFUND_METHODS.filter((x) => x !== 'ORIGINAL' || r.paidOnline).map((x) => <option key={x} value={x}>{REFUND_METHOD_LABELS[x]}</option>)}
       </select>
       <input aria-label="Refund amount" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ''))} className="h-9 w-28 rounded-full border border-line px-3 text-sm" />
       <input aria-label="Note to customer" value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder="Note to customer" className="h-9 min-w-0 flex-1 rounded-full border border-line px-3 text-sm" />

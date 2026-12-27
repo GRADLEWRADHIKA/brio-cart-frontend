@@ -126,7 +126,7 @@ export function useArrivedPopup(order: Order | undefined) {
     setOpen(false);
     void qc.invalidateQueries({ queryKey: ['notifications'] });
   };
-  return open && order ? <ArrivedPopup order={order} onClose={close} /> : null;
+  return open && order?.status === 'OUT_FOR_DELIVERY' ? <ArrivedPopup order={order} onClose={close} /> : null;
 }
 
 /** "Turn on alerts" card: asks once from a tap, then hides. */
