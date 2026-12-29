@@ -16,8 +16,8 @@ const ASSIGNABLE_ROLES = ROLES.filter((r) => r !== 'SHOP_OWNER');
 const ROLE_TONE: Record<Role, string> = {
   SUPERADMIN: 'bg-forest-800 text-lime-300',
   ADMIN: 'bg-mint-100 text-forest-800',
-  RIDER: 'bg-turmeric-100 text-[#6b4500]',
-  SHOP_OWNER: 'bg-tomato-100 text-tomato-500',
+  RIDER: 'bg-turmeric-100 text-turmeric-800',
+  SHOP_OWNER: 'bg-tomato-100 text-error-600',
   CUSTOMER: 'bg-ivory-200 text-charcoal-700',
 };
 
@@ -71,8 +71,8 @@ function UserRow({ u, self }: { u: AdminUser; self: boolean }) {
           <p className="flex flex-wrap items-center gap-2 font-extrabold">
             <span className="truncate">{u.name}</span>
             <span className={cn('rounded-full px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider', ROLE_TONE[u.role])}>{ROLE_LABELS[u.role]}</span>
-            {u.role === 'RIDER' && u.riderStatus && u.riderStatus !== 'APPROVED' && <span className="rounded-full bg-tomato-100 px-2 py-0.5 text-[0.65rem] font-extrabold uppercase text-tomato-500">{u.riderStatus}</span>}
-            {self && <span className="text-xs font-semibold text-charcoal-400">(you)</span>}
+            {u.role === 'RIDER' && u.riderStatus && u.riderStatus !== 'APPROVED' && <span className="rounded-full bg-tomato-100 px-2 py-0.5 text-[0.65rem] font-extrabold uppercase text-error-600">{u.riderStatus}</span>}
+            {self && <span className="text-xs font-semibold text-charcoal-500">(you)</span>}
           </p>
           <p className="text-sm text-charcoal-500">
             +91 {u.phone}
@@ -101,7 +101,7 @@ function UserRow({ u, self }: { u: AdminUser; self: boolean }) {
         <Button size="sm" variant="outline" icon={<LogOut className="size-4" />} loading={logout.isPending} onClick={() => logout.mutate()}>
           Force logout
         </Button>
-        {done && <span className="text-xs font-bold text-leaf-600">{done}</span>}
+        {done && <span className="text-xs font-bold text-forest-600">{done}</span>}
       </div>
       {error && <p className="mt-2 text-sm font-semibold text-tomato-500">{(error as Error).message}</p>}
     </li>
@@ -149,7 +149,7 @@ export default function Users() {
         </div>
         <form className="flex flex-1 lg:justify-end" onSubmit={(e) => { e.preventDefault(); setSearch(q.trim()); setPage(1); }}>
           <label className="flex h-10 w-full items-center gap-2 rounded-full border border-line bg-white px-4 lg:max-w-xs">
-            <Search className="size-4 text-charcoal-400" />
+            <Search className="size-4 text-charcoal-500" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, phone or email" className="w-full bg-transparent text-sm outline-none" aria-label="Search users" />
           </label>
         </form>

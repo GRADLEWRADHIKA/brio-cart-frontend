@@ -38,7 +38,7 @@ export default function RegisterPage() {
         <TextField label="Email" type="email" optional autoComplete="email" {...form.register('email')} error={errors.email?.message ?? fieldErrors?.email} />
         <TextField label="Password" type="password" autoComplete="new-password" hint="At least 8 characters." {...form.register('password')} error={errors.password?.message ?? fieldErrors?.password} />
         {signUp.error && !fieldErrors && (
-          <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">
+          <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">
             {(signUp.error as Error).message}
           </p>
         )}

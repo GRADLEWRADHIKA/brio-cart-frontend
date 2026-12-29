@@ -23,7 +23,7 @@ function AreaRow({ a, onDone }: { a?: AdminArea; onDone?: () => void }) {
   const fields = save.error instanceof ApiError ? save.error.details?.fields : undefined;
   return (
     <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-line p-4">
-      <MapPin className="mb-3 size-5 text-leaf-600" />
+      <MapPin className="mb-3 size-5 text-forest-600" />
       <TextField label="Locality" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} error={fields?.name} className="min-w-44 flex-1" />
       <TextField label="PIN code" optional inputMode="numeric" maxLength={6} value={v.pincode} onChange={(e) => setV({ ...v, pincode: e.target.value })} error={fields?.pincode} className="w-32" />
       <TextField label="Map lat" optional type="number" step="0.0001" value={v.lat ?? ''} onChange={(e) => setV({ ...v, lat: e.target.value === '' ? null : Number(e.target.value) })} className="w-32" />

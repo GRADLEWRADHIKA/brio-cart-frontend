@@ -87,15 +87,15 @@ export default function LiveOps() {
                           )}
                         </>
                       ) : (
-                        <span className="font-bold text-[#8a5a00]">No rider assigned</span>
+                        <span className="font-bold text-turmeric-800">No rider assigned</span>
                       )}
                       {o.tracking?.source === 'LIVE' && (
-                        <span className="ml-auto inline-flex items-center gap-1 font-bold text-leaf-600">
+                        <span className="ml-auto inline-flex items-center gap-1 font-bold text-forest-600">
                           <Radio className="size-3" /> GPS {o.tracking.location && formatDate(o.tracking.location.at).split(', ').pop()}
                         </span>
                       )}
                       {o.tracking?.source === 'DEMO' && (
-                        <span className="ml-auto inline-flex items-center gap-1 font-bold text-[#8a5a00]">
+                        <span className="ml-auto inline-flex items-center gap-1 font-bold text-turmeric-800">
                           <Sparkles className="size-3" /> Demo
                         </span>
                       )}

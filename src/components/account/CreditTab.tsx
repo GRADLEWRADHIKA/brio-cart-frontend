@@ -19,7 +19,7 @@ export function CreditTab() {
           {wallet.data?.entries.map((e) => (
             <li key={e.id} className="flex justify-between gap-3 py-2 text-sm">
               <span>{REASONS[e.reason] ?? e.reason}{e.orderNumber && ` · ${e.orderNumber}`}<span className="block text-xs text-charcoal-500">{formatDate(e.createdAt)}</span></span>
-              <span className={cn('font-bold tabular-nums', e.delta < 0 ? 'text-tomato-500' : 'text-leaf-600')}>{e.delta < 0 ? `− ${formatINR(-e.delta)}` : `+ ${formatINR(e.delta)}`}</span>
+              <span className={cn('font-bold tabular-nums', e.delta < 0 ? 'text-tomato-500' : 'text-forest-600')}>{e.delta < 0 ? `− ${formatINR(-e.delta)}` : `+ ${formatINR(e.delta)}`}</span>
             </li>
           ))}
           {wallet.data?.entries.length === 0 && <li className="py-3 text-sm text-charcoal-500">No store credit yet.</li>}

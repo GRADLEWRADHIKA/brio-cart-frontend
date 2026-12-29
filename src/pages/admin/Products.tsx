@@ -49,7 +49,7 @@ Reason (shown to the shop):`);
         subtitle={data ? `${data.length} products${scope.moderation ? ' · the shop is notified of every change you make' : ''}` : undefined} actions={canCreate ? <ButtonLink to={`${scope.base}/products/new`} icon={<Plus className="size-4" />}>New product</ButtonLink> : undefined} />
       <div className="mb-4 flex flex-wrap gap-2">
         <label className="flex h-10 min-w-60 flex-1 items-center gap-2 rounded-full border border-line bg-white px-4">
-          <Search className="size-4 text-charcoal-400" />
+          <Search className="size-4 text-charcoal-500" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" className="w-full bg-transparent text-sm outline-none" aria-label="Search products" />
         </label>
         <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-10 rounded-full border border-line bg-white px-4 text-sm font-bold" aria-label="Category">
@@ -61,7 +61,7 @@ Reason (shown to the shop):`);
           <option value="true">Archived</option>
         </select>
       </div>
-      {hide.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">{(hide.error as Error).message}</p>}
+      {hide.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">{(hide.error as Error).message}</p>}
       <div className="overflow-x-auto rounded-3xl border border-line bg-white">
         <table className="w-full min-w-[54rem] text-sm">
           <thead className="border-b border-line bg-ivory-50">
@@ -107,7 +107,7 @@ Reason (shown to the shop):`);
                     {p.adminVariants.map((v) => (
                       <li key={v.id} className="flex items-center gap-3">
                         <Toggle checked={v.isAvailable} label={`${p.name} ${v.label} available`} onChange={(isAvailable) => toggle.mutate({ id: v.id!, isAvailable })} />
-                        <span className={cn('w-28 font-semibold', !v.isAvailable && 'text-charcoal-400 line-through')}>{v.label}</span>
+                        <span className={cn('w-28 font-semibold', !v.isAvailable && 'text-charcoal-500 line-through')}>{v.label}</span>
                         <VariantPriceStock variant={v} name={`${p.name} ${v.label}`} editable={canStock} />
                       </li>
                     ))}
@@ -185,7 +185,7 @@ function VariantPriceStock({ variant: v, name, editable }: { variant: AdminVaria
   return (
     <>
       <span className="tabular-nums">{formatINR(v.price)}</span>
-      {v.trackInventory && <span className={cn('rounded-full px-2 py-0.5 text-xs font-bold', v.stockQty > 5 ? 'bg-mint-100 text-forest-700' : 'bg-tomato-100 text-tomato-500')}>{v.stockQty} in stock</span>}
+      {v.trackInventory && <span className={cn('rounded-full px-2 py-0.5 text-xs font-bold', v.stockQty > 5 ? 'bg-mint-100 text-forest-700' : 'bg-tomato-100 text-error-600')}>{v.stockQty} in stock</span>}
       {editable && (
         <button
           type="button"

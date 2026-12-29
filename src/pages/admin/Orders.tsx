@@ -56,7 +56,7 @@ export default function Orders() {
             </select>
           )}
           <label className="flex h-10 w-full items-center gap-2 rounded-full border border-line bg-white px-4 lg:max-w-xs">
-            <Search className="size-4 text-charcoal-400" />
+            <Search className="size-4 text-charcoal-500" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Order no., phone or name" className="w-full bg-transparent text-sm outline-none" aria-label="Search orders" />
           </label>
         </form>
@@ -90,7 +90,7 @@ export default function Orders() {
                 <td className={td}>{o.customer.areaName}<p className="text-xs text-charcoal-500">{o.deliverySlot ?? '—'}</p></td>
                 <td className={td}>{o.items.reduce((n, i) => n + i.quantity, 0)}</td>
                 <td className={`${td} font-bold tabular-nums`}>{formatINR(o.total)}</td>
-                <td className={td}>{o.paymentMethodLabel}<p className={cn('text-xs font-bold', o.paymentStatus === 'PAID' ? 'text-leaf-600' : 'text-charcoal-500')}>{o.paymentStatus}</p></td>
+                <td className={td}>{o.paymentMethodLabel}<p className={cn('text-xs font-bold', o.paymentStatus === 'PAID' ? 'text-forest-600' : 'text-charcoal-500')}>{o.paymentStatus}</p></td>
                 <td className={td}><StatusPill status={o.status} /></td>
               </tr>
             ))}

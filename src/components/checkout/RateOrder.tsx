@@ -26,7 +26,7 @@ function ItemQuality({
 }) {
   return (
     <div className={className} data-testid="rate-items">
-      <p className="text-sm font-extrabold text-charcoal-700">Rate and review each item <span className="font-semibold text-charcoal-400">(optional)</span></p>
+      <p className="text-sm font-extrabold text-charcoal-700">Rate and review each item <span className="font-semibold text-charcoal-500">(optional)</span></p>
       <ul className="mt-2 divide-y divide-line rounded-2xl border border-line bg-white">
         {items.map((it) => (
           <li key={it.id} className="flex flex-wrap items-center gap-3 p-3">

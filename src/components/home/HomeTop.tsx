@@ -11,11 +11,11 @@ import { assetUrl } from '@/config/env';
 
 /** Icon and colour for categories that have no picture yet. */
 const ART: Array<{ match: RegExp; Icon: LucideIcon; plate: string }> = [
-  { match: /wholesale|bulk/, Icon: Boxes, plate: 'bg-[#e7eefc] text-[#2b4c8c]' },
-  { match: /gift/, Icon: Gift, plate: 'bg-[#fde8ef] text-[#a3245a]' },
-  { match: /festiv|diwali|holi/, Icon: PartyPopper, plate: 'bg-turmeric-100 text-[#8a5a00]' },
-  { match: /personal|care|beauty/, Icon: Sparkles, plate: 'bg-[#efe9fb] text-[#5b3aa6]' },
-  { match: /clearance|sale|offer/, Icon: BadgePercent, plate: 'bg-tomato-100 text-tomato-500' },
+  { match: /wholesale|bulk/, Icon: Boxes, plate: 'bg-sky-100 text-info-600' },
+  { match: /gift/, Icon: Gift, plate: 'bg-berry-100 text-berry-600' },
+  { match: /festiv|diwali|holi/, Icon: PartyPopper, plate: 'bg-turmeric-100 text-turmeric-800' },
+  { match: /personal|care|beauty/, Icon: Sparkles, plate: 'bg-berry-100 text-berry-600' },
+  { match: /clearance|sale|offer/, Icon: BadgePercent, plate: 'bg-tomato-100 text-error-600' },
 ];
 const artFor = (slug: string) => ART.find((a) => a.match.test(slug)) ?? { Icon: ShoppingBasket, plate: 'bg-mint-100 text-forest-700' };
 

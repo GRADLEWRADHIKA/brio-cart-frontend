@@ -50,7 +50,7 @@ export default function CartPage() {
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
         <section aria-label="Cart items" className="rounded-[1.75rem] border border-line bg-white px-5 sm:px-6">
           {validation.priceChanged && (
-            <p className="mt-5 flex gap-2 rounded-2xl bg-turmeric-100 p-3 text-sm font-semibold text-[#7a4f00]" role="status">
+            <p className="mt-5 flex gap-2 rounded-2xl bg-turmeric-100 p-3 text-sm font-semibold text-turmeric-800" role="status">
               <Info className="mt-0.5 size-4 shrink-0" /> Some prices were updated to today’s rates.
             </p>
           )}
@@ -76,13 +76,14 @@ export default function CartPage() {
               <TotalsTable totals={totals} />
             </div>
             {belowMin && (
-              <p className="mt-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">
+              <p className="mt-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">
                 Minimum order is {formatINR(rules.minOrderAmount)}. Add {formatINR(rules.minOrderAmount - totals.subtotal)} more.
               </p>
             )}
             {hasIssues && <p className="mt-4 text-sm text-charcoal-500">Items marked unavailable will be left out of your order.</p>}
             <ButtonLink
               to="/checkout"
+              variant="buy"
               size="lg"
               block
               className="mt-5"

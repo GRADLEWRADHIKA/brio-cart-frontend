@@ -341,7 +341,7 @@ function ProfileTab() {
         <TextField label="Mobile number" value={`+91 ${user?.phone ?? ''}`} disabled hint="Contact us to change your registered mobile number." />
         <TextField label="Email" type="email" optional {...form.register('email')} error={form.formState.errors.email?.message} />
         {save.error && <p className="text-sm font-semibold text-tomato-500">{(save.error as Error).message}</p>}
-        {save.isSuccess && <p className="text-sm font-semibold text-leaf-600" role="status">Profile saved.</p>}
+        {save.isSuccess && <p className="text-sm font-semibold text-forest-600" role="status">Profile saved.</p>}
         <Button type="submit" loading={save.isPending}>
           Save changes
         </Button>
@@ -351,7 +351,7 @@ function ProfileTab() {
         <TextField label="Current password" type="password" autoComplete="current-password" {...pw.register('currentPassword')} error={pw.formState.errors.currentPassword?.message} />
         <TextField label="New password" type="password" autoComplete="new-password" {...pw.register('newPassword')} error={pw.formState.errors.newPassword?.message} hint="Changing your password signs you out on other devices." />
         {changePw.error && <p className="text-sm font-semibold text-tomato-500">{(changePw.error as Error).message}</p>}
-        {changePw.isSuccess && <p className="text-sm font-semibold text-leaf-600" role="status">Password updated.</p>}
+        {changePw.isSuccess && <p className="text-sm font-semibold text-forest-600" role="status">Password updated.</p>}
         <Button type="submit" variant="secondary" loading={changePw.isPending}>
           Update password
         </Button>

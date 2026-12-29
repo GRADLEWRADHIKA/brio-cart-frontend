@@ -61,7 +61,7 @@ export default function LoginPage() {
             </p>
           </details>
           {login.error && (
-            <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">
+            <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">
               {(login.error as Error).message}
             </p>
           )}
@@ -83,7 +83,7 @@ export default function LoginPage() {
           Create an account
         </Link>
       </p>
-      <p className="mt-2 text-center text-xs text-charcoal-400">You can also check out as a guest — no account needed.</p>
+      <p className="mt-2 text-center text-xs text-charcoal-500">You can also check out as a guest — no account needed.</p>
       <p className="mt-5 rounded-full border border-line bg-mint-50 px-4 py-2.5 text-center text-sm font-semibold text-forest-800">
         Delivery Partner?{' '}
         <Link to="/rider/register" className="font-bold underline underline-offset-2">

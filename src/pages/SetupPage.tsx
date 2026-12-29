@@ -86,7 +86,7 @@ export default function SetupPage() {
         <TextField label="Email" type="email" optional value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} error={fields?.email} />
         <TextField label="Password" type="password" autoComplete="new-password" hint="At least 12 characters." value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} error={fields?.password} />
         <TextField label="Confirm password" type="password" autoComplete="new-password" value={f.confirm} onChange={(e) => setF({ ...f, confirm: e.target.value })} error={mismatch ? 'Passwords do not match' : undefined} />
-        {setup.error && !fields && <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">{(setup.error as Error).message}</p>}
+        {setup.error && !fields && <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">{(setup.error as Error).message}</p>}
         <Button type="submit" size="lg" block icon={<ShieldCheck className="size-5" />} loading={setup.isPending}>Create super admin</Button>
       </form>
     </>,
@@ -129,13 +129,13 @@ function ResetSuperAdmin({ codeSet, openReset }: { codeSet: boolean; openReset: 
           {codeSet ? (
             <TextField label="Setup code" hint="The SETUP_CODE from the server’s .env." value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} autoComplete="off" />
           ) : (
-            <p className="rounded-2xl bg-turmeric-100 p-3 text-sm font-semibold text-[#6b4500]">Temporary: this reset works once without a setup code, and switches off on 28 Oct 2026, 1:00 PM.</p>
+            <p className="rounded-2xl bg-turmeric-100 p-3 text-sm font-semibold text-turmeric-800">Temporary: this reset works once without a setup code, and switches off on 28 Oct 2026, 1:00 PM.</p>
           )}
           <TextField label={codeSet ? "Super admin’s mobile number or email" : "Mobile number to sign in with"} hint={codeSet ? undefined : "Your current super admin number, or a new one: it becomes the super admin login."} value={f.identifier} onChange={(e) => setF({ ...f, identifier: e.target.value })} />
           <TextField label="New password" type="password" autoComplete="new-password" hint="At least 12 characters." value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} error={fields?.password} />
           <TextField label="Confirm new password" type="password" autoComplete="new-password" value={f.confirm} onChange={(e) => setF({ ...f, confirm: e.target.value })} error={mismatch ? 'Passwords do not match' : undefined} />
           <TextField label="New email" type="email" optional hint="Leave empty to keep the current email." value={f.newEmail} onChange={(e) => setF({ ...f, newEmail: e.target.value })} error={fields?.newEmail} />
-          {reset.error && !fields && <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">{(reset.error as Error).message}</p>}
+          {reset.error && !fields && <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">{(reset.error as Error).message}</p>}
           <Button type="submit" size="lg" block loading={reset.isPending}>Reset and sign in</Button>
         </form>
       )}

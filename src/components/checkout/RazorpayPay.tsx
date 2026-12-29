@@ -7,6 +7,7 @@ import { orderApi } from '@/api/endpoints';
 import type { Order } from '@/types';
 import { BrioMark } from '@/components/ui/Brand';
 import { Button } from '@/components/ui/Button';
+import { cssColor } from '@/utils/css-color';
 
 declare global {
   interface Window {
@@ -65,7 +66,7 @@ export function RazorpayPay({ order, accessKey, testMode }: { order: Order; acce
         description: `Order ${order.orderNumber}`,
         prefill: { name: order.customer.name, contact: order.customer.phone },
         notes: { orderNumber: order.orderNumber },
-        theme: { color: '#0c2a1b' },
+        theme: { color: cssColor('forest-900') },
         handler: async (r: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           setBusy('Confirming payment…');
           try {
@@ -109,7 +110,7 @@ export function RazorpayPay({ order, accessKey, testMode }: { order: Order; acce
           <div className="p-6">
             {paid ? (
               <div className="py-4 text-center" role="status">
-                <span className="mx-auto grid size-16 animate-pop place-items-center rounded-full bg-leaf-500 text-white">
+                <span className="mx-auto grid size-16 animate-pop place-items-center rounded-full bg-leaf-600 text-white">
                   <Check className="size-8" strokeWidth={3} />
                 </span>
                 <p className="mt-4 font-sans text-2xl font-bold text-charcoal-900">Payment successful</p>
@@ -118,20 +119,20 @@ export function RazorpayPay({ order, accessKey, testMode }: { order: Order; acce
             ) : (
               <>
                 {testMode && (
-                  <p className="mb-4 flex items-start gap-2 rounded-2xl border-2 border-dashed border-turmeric-400 bg-turmeric-100 p-3 text-sm font-semibold text-[#6b4500]" role="note">
+                  <p className="mb-4 flex items-start gap-2 rounded-2xl border-2 border-dashed border-turmeric-400 bg-turmeric-100 p-3 text-sm font-semibold text-turmeric-800" role="note">
                     <Sparkles className="mt-0.5 size-4 shrink-0" /> Razorpay test mode: use a Razorpay test card (e.g. 4386 2894 0766 0153, any future expiry, any CVV and OTP). No real money moves.
                   </p>
                 )}
                 {error && (
-                  <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">
+                  <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">
                     {error}
                   </p>
                 )}
-                <Button size="lg" block loading={!!busy} onClick={() => void pay()} icon={<Lock className="size-4" />}>
+                <Button variant="buy" size="lg" block loading={!!busy} onClick={() => void pay()} icon={<Lock className="size-4" />}>
                   {busy ?? `Pay ${formatINR(order.total)} securely`}
                 </Button>
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-charcoal-500">
-                  <ShieldCheck className="size-4 text-leaf-600" /> UPI, cards, net banking and wallets via Razorpay
+                  <ShieldCheck className="size-4 text-forest-600" /> UPI, cards, net banking and wallets via Razorpay
                 </p>
                 <div className="mt-5 border-t border-line pt-4 text-center">
                   <p className="text-sm text-charcoal-500">Rather pay when it arrives?</p>

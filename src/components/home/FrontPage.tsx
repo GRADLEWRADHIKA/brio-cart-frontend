@@ -37,7 +37,7 @@ export function FrontBanner() {
         <LocationPicker />
         <SearchBox />
       </div>
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#eaf6ec] via-[#f4faf1] to-[#fdf3d9]">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-mint-50 via-mint-50 to-turmeric-100">
         <div className="relative z-10 grid items-center gap-6 p-6 sm:p-10 md:grid-cols-[1.15fr_1fr] lg:p-14">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-forest-800 shadow-sm">
@@ -59,10 +59,10 @@ export function FrontBanner() {
             </div>
             <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-charcoal-700">
               <span className="inline-flex items-center gap-1.5">
-                <Truck className="size-4 text-leaf-600" /> All over India: {data?.settings.eta?.india.toLowerCase() ?? 'within 7 days'}
+                <Truck className="size-4 text-forest-600" /> All over India: {data?.settings.eta?.india.toLowerCase() ?? 'within 7 days'}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock3 className="size-4 text-leaf-600" /> Fresh: {data?.settings.eta?.local.toLowerCase() ?? 'next morning'} where we’re open
+                <Clock3 className="size-4 text-forest-600" /> Fresh: {data?.settings.eta?.local.toLowerCase() ?? 'next morning'} where we’re open
               </span>
             </p>
           </div>
@@ -78,9 +78,9 @@ export function FrontBanner() {
 
 /* ---------------- Fresh / Grocery / Handmade entry blocks ---------------- */
 const BLOCK = {
-  FRESH: { icon: Apple, bg: 'bg-gradient-to-br from-[#e3f4e6] to-[#c9e9cf]', note: 'Next morning, where Fresh is open', fallback: '/uploads/products/spinach.webp' },
-  GROCERY: { icon: Wheat, bg: 'bg-gradient-to-br from-[#fdf3d9] to-[#fbe7b8]', note: 'Delivered across India', fallback: '/uploads/products/paneer.webp' },
-  HANDMADE: { icon: Hand, bg: 'bg-gradient-to-br from-[#fde9da] to-[#fbd5bd]', note: 'From local makers, across India', fallback: null },
+  FRESH: { icon: Apple, bg: 'bg-gradient-to-br from-mint-100 to-mint-200', note: 'Next morning, where Fresh is open', fallback: '/uploads/products/spinach.webp' },
+  GROCERY: { icon: Wheat, bg: 'bg-gradient-to-br from-turmeric-100 to-lime-200', note: 'Delivered across India', fallback: '/uploads/products/paneer.webp' },
+  HANDMADE: { icon: Hand, bg: 'bg-gradient-to-br from-peach-100 to-marigold-100', note: 'From local makers, across India', fallback: null },
 } as const;
 
 export function SectionBlocks() {
@@ -168,7 +168,7 @@ export function FreshAreas({ slug, className }: { slug?: string; className?: str
   return (
     <div className={cn('rounded-2xl border border-line bg-mint-50 p-4 text-sm text-charcoal-700 sm:p-5', className)}>
       <p className="flex items-center gap-2 font-bold text-charcoal-900">
-        <MapPin className="size-4 text-leaf-600" /> Fresh delivery is open in
+        <MapPin className="size-4 text-forest-600" /> Fresh delivery is open in
       </p>
       {areas.length ? (
         <p className="mt-1.5">

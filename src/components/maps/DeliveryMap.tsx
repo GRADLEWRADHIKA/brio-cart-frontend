@@ -1,3 +1,4 @@
+import { cssColor } from '@/utils/css-color';
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -106,7 +107,7 @@ export default function DeliveryMap({
     const m = map.current;
     if (!m) return;
     routeLayer.current?.remove();
-    routeLayer.current = route?.length ? L.polyline(route.map((p) => [p.lat, p.lng] as [number, number]), { color: '#17492f', weight: 5, opacity: 0.35, dashArray: '2 10', lineCap: 'round' }).addTo(m) : null;
+    routeLayer.current = route?.length ? L.polyline(route.map((p) => [p.lat, p.lng] as [number, number]), { color: cssColor('forest-700'), weight: 5, opacity: 0.35, dashArray: '2 10', lineCap: 'round' }).addTo(m) : null;
   }, [route]);
 
   // Markers (create / move with easing)
@@ -151,7 +152,7 @@ export default function DeliveryMap({
     travelled.current?.remove();
     if (rider && route?.length) {
       const store = route[0]!;
-      travelled.current = L.polyline([[store.lat, store.lng], [rider.position.lat, rider.position.lng]], { color: '#3d9a62', weight: 5, opacity: 0.85, lineCap: 'round' }).addTo(m);
+      travelled.current = L.polyline([[store.lat, store.lng], [rider.position.lat, rider.position.lng]], { color: cssColor('leaf-600'), weight: 5, opacity: 0.85, lineCap: 'round' }).addTo(m);
     }
   }, [markers, route]);
 

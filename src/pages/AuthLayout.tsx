@@ -14,7 +14,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
   return (
     <div className="container-page py-8 sm:py-12">
       <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-line bg-white shadow-lift lg:grid-cols-2">
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#e6f5ea] to-[#d3eedb] p-10 lg:flex" aria-hidden>
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-mint-50 to-mint-100 p-10 lg:flex" aria-hidden>
           <div className="absolute -right-24 -top-24 size-80 rounded-full bg-white/40 blur-2xl" />
           <div className="relative mx-auto mt-2 grid size-72 place-items-center">
             {[

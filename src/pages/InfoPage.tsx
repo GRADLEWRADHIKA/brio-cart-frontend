@@ -17,12 +17,12 @@ function Help() {
     <>
       <div className="grid gap-4 sm:grid-cols-2">
         <a href={`tel:+91${whatsapp.replace(/\D/g, '').slice(-10)}`} className="flex items-center gap-4 rounded-[1.5rem] border border-line bg-white p-5 hover:shadow-soft">
-          <Phone className="size-6 text-leaf-600" />
+          <Phone className="size-6 text-forest-600" />
           <span><span className="block text-sm text-charcoal-500">Call us</span><span className="font-bold">{phoneDisplay}</span></span>
         </a>
         {email && (
           <a href={`mailto:${email}`} className="flex items-center gap-4 rounded-[1.5rem] border border-line bg-white p-5 hover:shadow-soft">
-            <Mail className="size-6 text-leaf-600" />
+            <Mail className="size-6 text-forest-600" />
             <span className="min-w-0"><span className="block text-sm text-charcoal-500">Email</span><span className="block truncate font-bold">{email}</span></span>
           </a>
         )}

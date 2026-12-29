@@ -69,13 +69,13 @@ function History({ productId }: { productId: string }) {
             <tr key={m.id}>
               <td className={td}>{formatDate(m.createdAt)}</td>
               <td className={td}>{m.variantLabel}</td>
-              <td className={`${td} font-bold tabular-nums ${m.delta < 0 ? 'text-tomato-500' : 'text-leaf-600'}`}>{m.delta > 0 ? `+${m.delta}` : m.delta}</td>
+              <td className={`${td} font-bold tabular-nums ${m.delta < 0 ? 'text-tomato-500' : 'text-forest-600'}`}>{m.delta > 0 ? `+${m.delta}` : m.delta}</td>
               <td className={`${td} tabular-nums`}>{m.balanceAfter}</td>
               <td className={td}>
                 {STOCK_REASON_LABELS[m.reason] ?? m.reason}
                 {m.orderNumber && <span className="text-charcoal-500"> · {m.orderNumber}</span>}
                 {m.note && <span className="block text-xs text-charcoal-500">{m.note}</span>}
-                {m.user && <span className="block text-xs text-charcoal-400">by {m.user.name}</span>}
+                {m.user && <span className="block text-xs text-charcoal-500">by {m.user.name}</span>}
               </td>
             </tr>
           ))}

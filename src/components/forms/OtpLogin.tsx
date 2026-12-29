@@ -96,7 +96,7 @@ export function OtpLogin({ demo, onUsePassword }: { demo: boolean; onUsePassword
           autoFocus
         />
         {error && (
-          <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">
+          <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">
             {error}
           </p>
         )}
@@ -133,7 +133,7 @@ export function OtpLogin({ demo, onUsePassword }: { demo: boolean; onUsePassword
         </button>
       </p>
       {demo && sent.demoCode && (
-        <p className="rounded-2xl border border-dashed border-amber-400 bg-amber-50 px-4 py-3 text-sm text-charcoal-800">
+        <p className="rounded-2xl border border-dashed border-turmeric-400 bg-turmeric-100 px-4 py-3 text-sm text-charcoal-800">
           <span className="font-bold">Demo mode:</span> your code is <strong className="select-all font-mono text-base tracking-[0.3em]">{sent.demoCode}</strong>
           <span className="mt-0.5 block text-xs text-charcoal-500">Until SMS is connected the code is shown here instead of a text message.</span>
         </p>
@@ -155,7 +155,7 @@ export function OtpLogin({ demo, onUsePassword }: { demo: boolean; onUsePassword
         }}
       />
       {error && (
-        <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">
+        <p role="alert" className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">
           {error}
         </p>
       )}

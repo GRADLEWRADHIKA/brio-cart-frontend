@@ -40,7 +40,7 @@ export function ShopOpenSwitch({ shop, className }: { shop: Pick<MyShop, 'isOpen
       data-testid="shop-open-switch"
     >
       <div className="flex flex-wrap items-center gap-4">
-        <span className={cn('grid size-14 shrink-0 place-items-center rounded-2xl', shop.isOpen ? 'bg-leaf-500 text-white' : 'bg-charcoal-400/25 text-charcoal-600')}>
+        <span className={cn('grid size-14 shrink-0 place-items-center rounded-2xl', shop.isOpen ? 'bg-leaf-600 text-white' : 'bg-charcoal-400/25 text-charcoal-600')}>
           {onHoliday ? <Palmtree className="size-7" /> : <Store className="size-7" />}
         </span>
         <div className="min-w-0 flex-1">
@@ -64,11 +64,11 @@ export function ShopOpenSwitch({ shop, className }: { shop: Pick<MyShop, 'isOpen
           onClick={() => set.mutate({ isOpen: !shop.isOpen })}
           className={cn(
             'relative h-14 w-28 shrink-0 rounded-full transition disabled:opacity-60',
-            shop.isOpen ? 'bg-leaf-500' : 'bg-charcoal-400/40',
+            shop.isOpen ? 'bg-leaf-600' : 'bg-charcoal-400/40',
           )}
         >
           <span className={cn('absolute top-1.5 left-1.5 grid size-11 place-items-center rounded-full bg-white shadow-md transition-transform duration-300', shop.isOpen && 'translate-x-14')}>
-            <Power className={cn('size-5', shop.isOpen ? 'text-leaf-600' : 'text-charcoal-400')} />
+            <Power className={cn('size-5', shop.isOpen ? 'text-forest-600' : 'text-charcoal-500')} />
           </span>
           <span className={cn('absolute inset-y-0 flex items-center text-xs font-extrabold uppercase text-white', shop.isOpen ? 'left-4' : 'right-3.5 text-charcoal-600')}>{shop.isOpen ? 'Open' : 'Closed'}</span>
         </button>

@@ -8,7 +8,7 @@ export function RefundCard({ order }: { order: Pick<Order, 'refund'> }) {
   const done = order.refund.status === 'DONE';
   return (
     <div className="flex items-start gap-4 rounded-[1.75rem] bg-mint-50 p-5" role="status" data-testid="refund-card">
-      <Undo2 className="mt-0.5 size-6 shrink-0 text-leaf-600" />
+      <Undo2 className="mt-0.5 size-6 shrink-0 text-forest-600" />
       <div>
         <p className="font-extrabold text-forest-900">{formatINR(order.refund.amount)} {done ? 'refunded' : 'refund in progress'}</p>
         <p className="text-sm text-charcoal-700">

@@ -26,7 +26,7 @@ function Applicant({ r }: { r: AdminRider }) {
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-        {r.vehicleNumber ? <span className="rounded border border-charcoal-900/20 bg-turmeric-100 px-1.5 py-0.5 font-mono text-xs font-bold">{r.vehicleNumber}</span> : <span className="text-charcoal-400">No vehicle no.</span>}
+        {r.vehicleNumber ? <span className="rounded border border-charcoal-900/20 bg-turmeric-100 px-1.5 py-0.5 font-mono text-xs font-bold">{r.vehicleNumber}</span> : <span className="text-charcoal-500">No vehicle no.</span>}
         <span className="text-xs text-charcoal-500">Applied {formatDate(r.createdAt, false)}</span>
       </div>
       {r.riderStatus === 'PENDING' && (

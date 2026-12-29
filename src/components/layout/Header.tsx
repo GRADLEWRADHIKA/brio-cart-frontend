@@ -206,7 +206,7 @@ function TopStrip() {
           <span className="truncate">
             {threshold > 0 ? <>Free delivery on orders above {formatINR(threshold)}</> : 'Delivering all over India'}
             <span className="hidden sm:inline">
-              <span className="mx-2 text-ivory-50/40">|</span>Fresh Products. Better Life.
+              <span className="mx-2 text-ivory-50/60">|</span>Fresh Products. Better Life.
             </span>
           </span>
         </p>
@@ -278,7 +278,7 @@ export function Header() {
     <>
       <TopStrip />
       <AnnouncementBar />
-      <header className={cn('sticky top-[env(safe-area-inset-top)] z-50 border-b border-line bg-white/95 transition-shadow duration-300', scrolled && 'shadow-soft backdrop-blur-xl')}>
+      <header className={cn('sticky top-[env(safe-area-inset-top)] z-50 border-b border-line bg-ivory-50/95 transition-shadow duration-300', scrolled && 'shadow-soft backdrop-blur-xl')}>
         {/* Left to right: Brio Cart logo, delivery address, search, then account and cart. */}
         <div className="container-page flex h-[4.25rem] items-center gap-3 lg:gap-5">
           <Link to="/" aria-label="Brio Cart home" className="shrink-0">
@@ -424,7 +424,7 @@ export function MobileTabBar() {
   const setCartOpen = useUi((s) => s.setCartOpen);
   const { menuOpen, setMenuOpen } = useUi();
   const item ='flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[0.68rem] font-bold transition';
-  const tab = ({ isActive }: { isActive: boolean }) => cn(item, isActive ? 'text-forest-800' : 'text-charcoal-400');
+  const tab = ({ isActive }: { isActive: boolean }) => cn(item, isActive ? 'text-forest-800' : 'text-charcoal-500');
   return (
     <nav aria-label="Quick navigation" className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ivory-50/95 backdrop-blur-xl md:hidden">
       <div className="flex">
@@ -434,10 +434,10 @@ export function MobileTabBar() {
         <NavLink to="/shop" className={tab}>
           <LayoutGrid className="size-[1.35rem]" /> Shop
         </NavLink>
-        <button type="button" onClick={() => setMenuOpen(!menuOpen)} className={cn(item, menuOpen ? 'text-forest-800' : 'text-charcoal-400')} aria-expanded={menuOpen} aria-label="Open menu">
+        <button type="button" onClick={() => setMenuOpen(!menuOpen)} className={cn(item, menuOpen ? 'text-forest-800' : 'text-charcoal-500')} aria-expanded={menuOpen} aria-label="Open menu">
           <Menu className="size-[1.35rem]" /> Menu
         </button>
-        <button type="button" onClick={() => setCartOpen(true)} className={cn(item, 'relative text-charcoal-400')}>
+        <button type="button" onClick={() => setCartOpen(true)} className={cn(item, 'relative text-charcoal-500')}>
           <span className="relative">
             <ShoppingBag className="size-[1.35rem]" />
             {count > 0 && (

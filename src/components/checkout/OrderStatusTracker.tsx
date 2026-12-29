@@ -23,12 +23,12 @@ const DESCRIPTIONS: Record<OrderStatus, string> = {
 
 export function StatusPill({ status }: { status: OrderStatus }) {
   const tone: Record<OrderStatus, string> = {
-    PENDING: 'bg-turmeric-100 text-[#7a4f00]',
-    CONFIRMED: 'bg-sky-100 text-[#1e4f78]',
-    PREPARING: 'bg-peach-100 text-[#9a3f12]',
+    PENDING: 'bg-turmeric-100 text-turmeric-800',
+    CONFIRMED: 'bg-sky-100 text-info-600',
+    PREPARING: 'bg-peach-100 text-marigold-700',
     OUT_FOR_DELIVERY: 'bg-mint-100 text-forest-700',
     DELIVERED: 'bg-forest-800 text-ivory-50',
-    CANCELLED: 'bg-tomato-100 text-tomato-500',
+    CANCELLED: 'bg-tomato-100 text-error-600',
   };
   return <span className={cn('inline-flex rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider', tone[status])}>{ORDER_STATUS_LABELS[status]}</span>;
 }
@@ -38,7 +38,7 @@ export function OrderStatusTracker({ order }: { order: Order }) {
   const reached = new Map(order.events.map((e) => [e.status, e.at]));
   if (order.status === 'CANCELLED') {
     return (
-      <div className="flex items-start gap-3 rounded-2xl bg-tomato-100 p-4 text-tomato-500">
+      <div className="flex items-start gap-3 rounded-2xl bg-tomato-100 p-4 text-error-600">
         <XCircle className="mt-0.5 size-5 shrink-0" />
         <div>
           <p className="font-extrabold">Order cancelled</p>
@@ -62,16 +62,16 @@ export function OrderStatusTracker({ order }: { order: Order }) {
             <span
               className={cn(
                 'relative grid size-9 shrink-0 place-items-center rounded-full transition',
-                done ? 'bg-forest-800 text-lime-300' : 'bg-ivory-200 text-charcoal-400',
+                done ? 'bg-forest-800 text-lime-300' : 'bg-ivory-200 text-charcoal-700',
                 current && 'ring-4 ring-lime-300/60',
               )}
             >
               <Icon className="size-[1.1rem]" />
             </span>
             <div className="pt-1">
-              <p className={cn('font-extrabold', done ? 'text-forest-900' : 'text-charcoal-400')}>{ORDER_STATUS_LABELS[s]}</p>
+              <p className={cn('font-extrabold', done ? 'text-forest-900' : 'text-charcoal-500')}>{ORDER_STATUS_LABELS[s]}</p>
               {current && <p className="text-sm text-charcoal-500">{DESCRIPTIONS[s]}</p>}
-              {reached.get(s) && <p className="text-xs text-charcoal-400">{formatDate(reached.get(s)!)}</p>}
+              {reached.get(s) && <p className="text-xs text-charcoal-500">{formatDate(reached.get(s)!)}</p>}
             </div>
           </li>
         );

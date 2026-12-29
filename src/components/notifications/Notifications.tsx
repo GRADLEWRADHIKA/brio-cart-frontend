@@ -43,7 +43,7 @@ function Item({ n, onOpen }: { n: AppNotification; onOpen: (n: AppNotification) 
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-extrabold text-forest-900">{n.title}</span>
           <span className="block text-sm text-charcoal-700">{n.body}</span>
-          <span className="mt-0.5 block text-xs text-charcoal-400">{formatDate(n.createdAt)}</span>
+          <span className="mt-0.5 block text-xs text-charcoal-500">{formatDate(n.createdAt)}</span>
         </span>
         {!n.readAt && <span className="sr-only">Unread</span>}
       </button>

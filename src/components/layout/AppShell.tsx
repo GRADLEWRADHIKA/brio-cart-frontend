@@ -47,7 +47,7 @@ function OfflineBanner() {
 
 export function PageFallback() {
   return (
-    <div className="grid min-h-[60vh] place-items-center text-leaf-600">
+    <div className="grid min-h-[60vh] place-items-center text-forest-600">
       <Spinner className="size-8" />
     </div>
   );

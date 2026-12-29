@@ -97,9 +97,9 @@ export function ProductRail({
 export function WhyBrio() {
   const items = [
     { icon: PackageCheck, title: 'Quality-focused selection', body: 'Produce is sorted and cleaned before packing each morning, so what reaches you is ready for your kitchen.', tint: 'bg-mint-100 text-forest-700' },
-    { icon: IndianRupee, title: 'Everyday affordability', body: 'Transparent, mandi-linked prices per pack — what you see on the product is what you pay.', tint: 'bg-turmeric-100 text-[#7a4f00]' },
-    { icon: Store, title: 'Convenient local shopping', body: 'A neighbourhood service for five Lucknow localities, with morning delivery slots that fit your routine.', tint: 'bg-peach-100 text-[#9a3f12]' },
-    { icon: HandHeart, title: 'Customer-focused service', body: 'Real people on call and WhatsApp to help with orders, substitutions and special requests.', tint: 'bg-sky-100 text-[#1e4f78]' },
+    { icon: IndianRupee, title: 'Everyday affordability', body: 'Transparent, mandi-linked prices per pack — what you see on the product is what you pay.', tint: 'bg-turmeric-100 text-turmeric-800' },
+    { icon: Store, title: 'Convenient local shopping', body: 'A neighbourhood service for five Lucknow localities, with morning delivery slots that fit your routine.', tint: 'bg-peach-100 text-marigold-700' },
+    { icon: HandHeart, title: 'Customer-focused service', body: 'Real people on call and WhatsApp to help with orders, substitutions and special requests.', tint: 'bg-sky-100 text-info-600' },
   ];
   return (
     <section className="container-page pt-20 sm:pt-24" aria-labelledby="why-title">
@@ -188,14 +188,14 @@ export function ServiceAreas() {
                 <li key={a.id} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
                   <MapPin className="size-5 shrink-0 text-lime-300" />
                   <span className="font-bold">{a.name}</span>
-                  {a.pincode && <span className="ml-auto text-sm tabular-nums text-ivory-50/50">{a.pincode}</span>}
+                  {a.pincode && <span className="ml-auto text-sm tabular-nums text-ivory-50/65">{a.pincode}</span>}
                 </li>
               ))}
             </ul>
           </div>
           <div className="relative min-h-[18rem]" aria-hidden>
             <svg viewBox="0 0 400 320" className="absolute inset-0 size-full text-white/10" fill="none" stroke="currentColor">
-              <path d="M10 240C80 200 120 260 190 220S300 120 390 150" strokeWidth="14" className="text-[#5aa9c9]/25" strokeLinecap="round" />
+              <path d="M10 240C80 200 120 260 190 220S300 120 390 150" strokeWidth="14" className="text-sky-100/25" strokeLinecap="round" />
               <path d="M30 60h340M30 120h340M30 180h340M30 240h340M80 20v280M160 20v280M240 20v280M320 20v280" strokeWidth="1" strokeDasharray="2 6" />
               <circle cx="220" cy="140" r="110" strokeDasharray="4 8" className="text-lime-300/30" strokeWidth="1.5" />
             </svg>
@@ -227,11 +227,11 @@ export function WhatsAppCta() {
   const { whatsapp, phoneDisplay } = useContact();
   return (
     <section className="container-page pt-20 sm:pt-24" aria-labelledby="wa-title">
-      <div className="relative overflow-hidden rounded-[2rem] bg-[#e7f7ec] p-6 sm:p-10 lg:p-12">
-        <div aria-hidden className="absolute -right-16 -top-16 size-72 rounded-full bg-[#1fae55]/15 blur-2xl" />
+      <div className="relative overflow-hidden rounded-[2rem] bg-mint-50 p-6 sm:p-10 lg:p-12">
+        <div aria-hidden className="absolute -right-16 -top-16 size-72 rounded-full bg-leaf-600/15 blur-2xl" />
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <p className="eyebrow text-[#13843f]">Prefer chatting?</p>
+            <p className="eyebrow text-forest-600">Prefer chatting?</p>
             <h2 id="wa-title" className="mt-3 text-balance font-display text-[2rem] font-semibold leading-tight text-forest-900 sm:text-[2.75rem]">
               Order on WhatsApp in one message
             </h2>
@@ -242,7 +242,7 @@ export function WhatsAppCta() {
               <button
                 type="button"
                 onClick={() => openExternal(buildWhatsAppUrl(whatsapp, 'Hello Brio Cart, I would like to place an order:\n'))}
-                className="inline-flex h-14 items-center gap-2.5 rounded-full bg-[#1fae55] px-7 font-bold text-white shadow-[0_14px_30px_-12px_rgb(31_174_85/0.9)] transition hover:bg-[#199a4a]"
+                className="inline-flex h-14 items-center gap-2.5 rounded-full bg-leaf-600 px-7 font-bold text-white shadow-[0_14px_30px_-12px_rgb(85_121_74/0.9)] transition hover:bg-forest-600"
               >
                 <WhatsAppIcon className="size-5" /> Chat on WhatsApp
               </button>
@@ -252,7 +252,7 @@ export function WhatsAppCta() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-sm" aria-hidden>
-            <div className="rounded-[1.75rem] bg-[#0b141a] p-4 shadow-2xl">
+            <div className="rounded-[1.75rem] bg-forest-950 p-4 shadow-2xl">
               <div className="flex items-center gap-2 border-b border-white/10 pb-3">
                 <span className="grid size-9 place-items-center rounded-full bg-ivory-50 text-forest-800"><Sprout className="size-5" /></span>
                 <span>
@@ -261,8 +261,8 @@ export function WhatsAppCta() {
                 </span>
               </div>
               <div className="space-y-2 pt-3 text-[0.8rem]">
-                <p className="ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-[#005c4b] px-3 py-2 text-white">Hi! 1 kg aloo, 500 g tamatar, 1 L milk please 🙏</p>
-                <p className="max-w-[80%] rounded-2xl rounded-tl-sm bg-[#202c33] px-3 py-2 text-white/90">Namaste! We’ll confirm your list and total shortly.</p>
+                <p className="ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-forest-700 px-3 py-2 text-white">Hi! 1 kg aloo, 500 g tamatar, 1 L milk please 🙏</p>
+                <p className="max-w-[80%] rounded-2xl rounded-tl-sm bg-forest-800 px-3 py-2 text-white/90">Namaste! We’ll confirm your list and total shortly.</p>
               </div>
             </div>
           </div>

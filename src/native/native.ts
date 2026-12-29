@@ -1,5 +1,6 @@
 import { isNative } from '@/config/env';
 import { useUi } from '@/store/ui';
+import { cssColor } from '@/utils/css-color';
 
 /**
  * Native (Capacitor/Android) integration. Every plugin is imported lazily so the web bundle
@@ -17,7 +18,7 @@ export async function initNative(navigate: (delta: number) => void) {
 
   try {
     await StatusBar.setStyle({ style: Style.Dark });
-    await StatusBar.setBackgroundColor({ color: '#0c2a1b' });
+    await StatusBar.setBackgroundColor({ color: cssColor('forest-900') });
   } catch {
     /* status bar styling is cosmetic */
   }

@@ -66,17 +66,17 @@ export default function Riders() {
               {canManage ? (
                 <Toggle checked={r.isActive} label={`${r.name} active`} onChange={(isActive) => toggle.mutate({ id: r.id, isActive })} />
               ) : (
-                !r.isActive && <span className="text-xs font-bold text-charcoal-400">Inactive</span>
+                !r.isActive && <span className="text-xs font-bold text-charcoal-500">Inactive</span>
               )}
             </div>
             <div className="mt-3 flex flex-wrap gap-2 text-[0.68rem] font-extrabold uppercase tracking-wider">
-              <span className={cn('rounded-full px-2 py-0.5', r.riderStatus === 'APPROVED' ? 'bg-mint-100 text-forest-800' : r.riderStatus === 'PENDING' ? 'bg-turmeric-100 text-[#6b4500]' : 'bg-tomato-100 text-tomato-500')}>
+              <span className={cn('rounded-full px-2 py-0.5', r.riderStatus === 'APPROVED' ? 'bg-mint-100 text-forest-800' : r.riderStatus === 'PENDING' ? 'bg-turmeric-100 text-turmeric-800' : 'bg-tomato-100 text-error-600')}>
                 {r.riderStatus === 'APPROVED' ? 'Approved' : r.riderStatus === 'PENDING' ? 'Pending approval' : 'Rejected'}
               </span>
-              <span className={cn('rounded-full px-2 py-0.5', r.isOnline ? 'bg-lime-300 text-forest-900' : 'bg-ivory-200 text-charcoal-500')}>{r.isOnline ? 'Online' : 'Offline'}</span>
+              <span className={cn('rounded-full px-2 py-0.5', r.isOnline ? 'bg-lime-300 text-forest-900' : 'bg-ivory-200 text-charcoal-700')}>{r.isOnline ? 'Online' : 'Offline'}</span>
             </div>
             <div className="mt-4 flex items-center justify-between text-sm">
-              {r.vehicleNumber ? <span className="rounded border border-charcoal-900/20 bg-turmeric-100 px-1.5 py-0.5 font-mono text-xs font-bold">{r.vehicleNumber}</span> : <span className="text-charcoal-400">No vehicle no.</span>}
+              {r.vehicleNumber ? <span className="rounded border border-charcoal-900/20 bg-turmeric-100 px-1.5 py-0.5 font-mono text-xs font-bold">{r.vehicleNumber}</span> : <span className="text-charcoal-500">No vehicle no.</span>}
               <span className="font-bold">{r.activeOrders} active order{r.activeOrders === 1 ? '' : 's'}</span>
             </div>
           </Card>

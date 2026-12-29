@@ -125,8 +125,8 @@ export default function ShopPage() {
   return (
     <div className="pb-10">
       <section className="container-page pt-5 sm:pt-6">
-        <div className="relative flex min-h-[11rem] overflow-hidden rounded-3xl bg-gradient-to-r from-[#e6f3e3] via-[#eef7ec] to-[#f6faf3] shadow-soft sm:min-h-[15rem]">
-          <div aria-hidden className="absolute -left-16 -top-10 size-64 rounded-full bg-[#d6ecd3]/70" />
+        <div className="relative flex min-h-[11rem] overflow-hidden rounded-3xl bg-gradient-to-r from-mint-50 via-mint-50 to-mint-50 shadow-soft sm:min-h-[15rem]">
+          <div aria-hidden className="absolute -left-16 -top-10 size-64 rounded-full bg-mint-100/70" />
           <div className="relative z-10 flex max-w-[60%] flex-col justify-center p-6 sm:p-10 lg:pl-16">
             <nav aria-label="Breadcrumb" className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-charcoal-700 sm:text-xs">
               {crumbs.map((c, i) => (
@@ -203,7 +203,7 @@ export default function ShopPage() {
 
       <div className="container-page pt-8">
         {path[0]?.slug === 'fresh' && courier && (
-          <div className="mb-6 flex flex-col items-start gap-3 rounded-3xl border border-turmeric-400/60 bg-turmeric-100 p-5 text-[#6b4500] sm:flex-row sm:items-center sm:justify-between" role="note" data-testid="fresh-coming-soon">
+          <div className="mb-6 flex flex-col items-start gap-3 rounded-3xl border border-turmeric-400/60 bg-turmeric-100 p-5 text-turmeric-800 sm:flex-row sm:items-center sm:justify-between" role="note" data-testid="fresh-coming-soon">
             <p className="flex items-start gap-3">
               <MapPinOff className="mt-0.5 size-6 shrink-0" />
               <span>
@@ -299,4 +299,4 @@ export default function ShopPage() {
   );
 }
 
-const TILE_BG = ['bg-[#e9f4ec]', 'bg-[#fdecef]', 'bg-[#e8f1f8]', 'bg-[#fdf3e3]', 'bg-[#fbeee4]', 'bg-[#efeaf6]', 'bg-[#fdf6e0]', 'bg-[#f7ece6]'];
+const TILE_BG = ['bg-mint-50', 'bg-berry-100', 'bg-sky-100', 'bg-turmeric-100', 'bg-peach-100', 'bg-berry-100', 'bg-turmeric-100', 'bg-peach-100'];

@@ -67,7 +67,7 @@ export function Footer() {
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-lime-300" />
               <a href={`tel:+91${whatsapp.replace(/\D/g, '').slice(-10)}`} className="hover:text-white">
-                {phoneDisplay} <span className="text-ivory-50/50">(Call / WhatsApp)</span>
+                {phoneDisplay} <span className="text-ivory-50/65">(Call / WhatsApp)</span>
               </a>
             </li>
             {email && (

@@ -5,6 +5,7 @@ import { ProductRail } from '@/components/home/Sections';
 import { DeliveryAreas, HowItWorksSteps, PromiseTiles, SupportStrip } from '@/components/home/Redesign';
 import { HomeVideo, RecommendedRail, useSectionOrder } from '@/components/home/FrontPage';
 import { FrontHero, ShopByCategory, TrustStrip } from '@/components/home/FrontHero';
+import { TrustMarquee } from '@/components/home/TrustMarquee';
 import { useStoreInfo } from '@/hooks/useStoreInfo';
 
 const SECTION_RAILS: Record<Section, { eyebrow: string; title: string }> = {
@@ -24,6 +25,7 @@ export default function HomePage() {
   return (
     <>
       <FrontHero />
+      <TrustMarquee className="mt-6 sm:mt-8" />
       <ShopByCategory />
       <TrustStrip />
       <HomeVideo />

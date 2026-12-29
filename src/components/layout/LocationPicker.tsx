@@ -226,7 +226,7 @@ function LocationPanel({
                   <span className="font-bold">{a.name}</span>
                   {a.pincode && <span className="ml-2 text-xs text-charcoal-500">{a.pincode}</span>}
                 </span>
-                {a.id === areaId && <Check className="size-4 text-leaf-600" />}
+                {a.id === areaId && <Check className="size-4 text-forest-600" />}
               </button>
             </li>
           ))}

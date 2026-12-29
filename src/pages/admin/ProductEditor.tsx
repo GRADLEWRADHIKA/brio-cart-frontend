@@ -233,13 +233,13 @@ Reason (shown to the shop):`);
       />
       {scope.moderation && <p className="mb-4 rounded-2xl bg-ivory-100 p-3 text-sm font-semibold text-charcoal-700">You’re editing {scope.owner ?? 'a shop'}’s listing. The shop is notified when you save or delete it.</p>}
       {product?.staffHidden && (
-        <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="status">
+        <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="status">
           Hidden by Brio Cart{product.staffHiddenReason ? `: ${product.staffHiddenReason}` : ''}.{' '}
           {scope.moderation ? 'Unhide it from the products list to put it back on sale.' : 'You can still edit it, but it stays off the store until Brio Cart makes it visible again. Contact support if you think this is a mistake.'}
         </p>
       )}
-      {remove.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">{(remove.error as Error).message}</p>}
-      {save.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">{(save.error as Error).message}</p>}
+      {remove.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">{(remove.error as Error).message}</p>}
+      {save.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">{(save.error as Error).message}</p>}
       {save.isSuccess && !formState.isDirty && <p className="mb-4 rounded-2xl bg-mint-100 p-3 text-sm font-semibold text-forest-700" role="status">Saved.</p>}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
@@ -398,7 +398,7 @@ Reason (shown to the shop):`);
                     />
                     <button type="button" disabled={i === 0} onClick={() => setImages(images.map((x, j) => (j === i - 1 ? images[i] : j === i ? images[i - 1] : x)))} className="grid size-8 place-items-center rounded-xl hover:bg-ivory-100 disabled:opacity-30" aria-label="Move up"><ArrowUp className="size-4" /></button>
                     <button type="button" disabled={i === images.length - 1} onClick={() => setImages(images.map((x, j) => (j === i + 1 ? images[i] : j === i ? images[i + 1] : x)))} className="grid size-8 place-items-center rounded-xl hover:bg-ivory-100 disabled:opacity-30" aria-label="Move down"><ArrowDown className="size-4" /></button>
-                    <button type="button" onClick={() => setImages(images.filter((_, j) => j !== i))} className="grid size-8 place-items-center rounded-xl text-tomato-500 hover:bg-tomato-100" aria-label="Remove photo"><Trash2 className="size-4" /></button>
+                    <button type="button" onClick={() => setImages(images.filter((_, j) => j !== i))} className="grid size-8 place-items-center rounded-xl text-error-600 hover:bg-tomato-100" aria-label="Remove photo"><Trash2 className="size-4" /></button>
                   </li>
                 ))}
               </ul>

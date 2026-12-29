@@ -87,7 +87,7 @@ function Shell() {
           <button type="button" onClick={() => logout.mutate()} className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-bold text-ivory-50/75 hover:bg-white/10">
             <LogOut className="size-4" /> Sign out
           </button>
-          <p className="truncate px-4 pt-2 text-xs text-ivory-50/50">{user?.name}</p>
+          <p className="truncate px-4 pt-2 text-xs text-ivory-50/65">{user?.name}</p>
         </div>
       </aside>
       {open && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setOpen(false)} />}
@@ -100,7 +100,7 @@ function Shell() {
           <NotificationBell />
         </header>
         {shop && shop.isActive && shop.verificationStatus !== 'APPROVED' && loc.pathname !== '/seller/documents' && (
-          <Link to="/seller/documents" className="block bg-turmeric-100 px-4 py-3 text-center text-sm font-semibold text-[#6b4500] hover:underline" data-testid="verify-banner">
+          <Link to="/seller/documents" className="block bg-turmeric-100 px-4 py-3 text-center text-sm font-semibold text-turmeric-800 hover:underline" data-testid="verify-banner">
             {shop.verificationStatus === 'PENDING'
               ? 'Brio Cart is checking your documents. Your products go live once they are approved.'
               : shop.verificationStatus === 'REJECTED'
@@ -109,7 +109,7 @@ function Shell() {
           </Link>
         )}
         {shop && !shop.isActive && (
-          <p role="alert" className="bg-tomato-100 px-4 py-3 text-center text-sm font-semibold text-tomato-500">
+          <p role="alert" className="bg-tomato-100 px-4 py-3 text-center text-sm font-semibold text-error-600">
             Your shop is suspended by Brio Cart. Your products are hidden and you can’t take orders. Contact Brio Cart support to reactivate it.
           </p>
         )}
@@ -118,7 +118,7 @@ function Shell() {
             <CatalogScopeProvider value={scope}>
               <Suspense
                 fallback={
-                  <div className="grid min-h-[40vh] place-items-center text-leaf-600">
+                  <div className="grid min-h-[40vh] place-items-center text-forest-600">
                     <Spinner className="size-7" />
                   </div>
                 }

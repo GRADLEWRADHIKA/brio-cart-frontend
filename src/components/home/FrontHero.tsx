@@ -25,18 +25,19 @@ export function FrontHero() {
         <LocationPicker />
         <SearchBox />
       </div>
-      <div className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_120%_at_0%_0%,#1f6b43_0%,#14492e_45%,#0d3420_100%)] text-white">
+      <div className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_120%_at_0%_0%,var(--color-forest-700)_0%,var(--color-forest-800)_40%,var(--color-forest-900)_100%)] text-white">
         <span aria-hidden className="absolute -right-24 -top-24 size-80 rounded-full bg-lime-300/10 blur-2xl" />
         <span aria-hidden className="absolute -bottom-32 left-1/3 size-96 rounded-full bg-leaf-500/20 blur-3xl" />
         <div className="relative z-10 grid items-center gap-8 p-6 pb-10 sm:p-10 sm:pb-14 md:grid-cols-[1.2fr_1fr] lg:px-14">
           <div>
-            <h1 id="front-title" className="font-display text-[2.2rem] font-semibold leading-[1.05] sm:text-5xl lg:text-[3.4rem]">
+            <p className="eyebrow mb-3 text-lime-300">Fresh · Grocery · Handmade</p>
+            <h1 id="front-title" className="font-display text-[2.2rem] font-semibold leading-[1.05] text-ivory-50 sm:text-5xl lg:text-[3.4rem]">
               {hero?.title ? (
                 hero.title
               ) : (
                 <>
                   India’s Goodness,
-                  <span className="block text-lime-300">Delivered to Your Door.</span>
+                  <span className="block">Delivered to Your Door.</span>
                 </>
               )}
             </h1>
@@ -144,7 +145,7 @@ export function ShopByCategory() {
           const image = c.imageUrl ?? c.coverUrl ?? TILE_FALLBACK[c.slug] ?? null;
           return (
             <li key={c.id} className="w-36 shrink-0 snap-start sm:w-auto">
-              <Link to={`/shop?category=${c.slug}`} className="group flex h-full flex-col items-center rounded-3xl border border-[#d9ecd9] bg-[#f1f8ef] p-3 text-center transition hover:-translate-y-0.5 hover:border-leaf-500/50 hover:shadow-lift">
+              <Link to={`/shop?category=${c.slug}`} className="group flex h-full flex-col items-center rounded-3xl border border-mint-200 bg-mint-50 p-3 text-center transition hover:-translate-y-0.5 hover:border-leaf-500/50 hover:shadow-lift">
                 <span className="relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-2xl">
                   {image ? (
                     <ProductImage src={image} alt="" className="!absolute inset-0" imgClassName="object-contain! produce-blend transition-transform duration-500 group-hover:scale-105" />

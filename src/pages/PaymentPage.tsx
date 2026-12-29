@@ -21,10 +21,10 @@ const METHODS: Array<{ id: Method; label: string; sub: string; icon: typeof Cred
 ];
 
 const UPI_APPS = [
-  { name: 'Google Pay', tint: 'bg-[#e8f0fe] text-[#1a73e8]' },
-  { name: 'PhonePe', tint: 'bg-[#f1e9fb] text-[#5f259f]' },
-  { name: 'Paytm', tint: 'bg-[#e6f6fd] text-[#00baf2]' },
-  { name: 'BHIM', tint: 'bg-[#fff1e6] text-[#e86a10]' },
+  { name: 'Google Pay', tint: 'bg-gpay-tint text-gpay' },
+  { name: 'PhonePe', tint: 'bg-phonepe-tint text-phonepe' },
+  { name: 'Paytm', tint: 'bg-paytm-tint text-paytm' },
+  { name: 'BHIM', tint: 'bg-bhim-tint text-bhim' },
 ];
 const BANKS = ['State Bank of India', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Kotak Mahindra', 'Punjab National Bank', 'Bank of Baroda', 'Union Bank'];
 const WALLETS = ['Paytm Wallet', 'Amazon Pay', 'MobiKwik', 'Freecharge'];
@@ -67,9 +67,9 @@ function DemoQr({ seed }: { seed: string }) {
   }, [seed]);
   const finder = (x: number, y: number) => (
     <g key={`${x}-${y}`}>
-      <rect x={x} y={y} width={7} height={7} fill="#17201b" />
-      <rect x={x + 1} y={y + 1} width={5} height={5} fill="#fff" />
-      <rect x={x + 2} y={y + 2} width={3} height={3} fill="#17201b" />
+      <rect x={x} y={y} width={7} height={7} fill="var(--color-charcoal-900)" />
+      <rect x={x + 1} y={y + 1} width={5} height={5} fill="var(--color-white)" />
+      <rect x={x + 2} y={y + 2} width={3} height={3} fill="var(--color-charcoal-900)" />
     </g>
   );
   return (
@@ -79,7 +79,7 @@ function DemoQr({ seed }: { seed: string }) {
           const x = i % 25;
           const y = Math.floor(i / 25);
           const inFinder = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
-          return on && !inFinder ? <rect key={i} x={x} y={y} width={1} height={1} fill="#17201b" /> : null;
+          return on && !inFinder ? <rect key={i} x={x} y={y} width={1} height={1} fill="var(--color-charcoal-900)" /> : null;
         })}
         {finder(0, 0)}
         {finder(18, 0)}
@@ -138,7 +138,7 @@ export default function PaymentPage() {
 
   if (isLoading || store.isLoading) {
     return (
-      <div className="grid min-h-[60vh] place-items-center text-leaf-600">
+      <div className="grid min-h-[60vh] place-items-center text-forest-600">
         <Spinner className="size-8" />
       </div>
     );
@@ -170,7 +170,7 @@ export default function PaymentPage() {
   return (
     <div className="min-h-[80vh] bg-ivory-100 py-6 sm:py-10">
       <div className="container-page max-w-4xl">
-        <div className="mb-4 flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-turmeric-400 bg-turmeric-100 px-4 py-2.5 text-center text-sm font-bold text-[#6b4500]" role="note">
+        <div className="mb-4 flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-turmeric-400 bg-turmeric-100 px-4 py-2.5 text-center text-sm font-bold text-turmeric-800" role="note">
           <Sparkles className="size-4 shrink-0" /> Demo payment screen — no real payment is processed and no money is charged.
         </div>
 
@@ -228,7 +228,7 @@ export default function PaymentPage() {
                           ))}
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-charcoal-400">
+                      <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-charcoal-500">
                         <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
                       </div>
                       <label className="block">
@@ -252,7 +252,7 @@ export default function PaymentPage() {
                         <div className={cn('relative size-full transition-transform duration-700 [transform-style:preserve-3d]', cvvFocus && '[transform:rotateY(180deg)]')}>
                           <div className="absolute inset-0 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-forest-700 via-forest-800 to-forest-950 p-5 text-ivory-50 shadow-lift [backface-visibility:hidden]">
                             <div className="flex items-center justify-between">
-                              <span className="h-7 w-10 rounded-md bg-gradient-to-br from-turmeric-400 to-[#c98b12]" />
+                              <span className="h-7 w-10 rounded-md bg-gradient-to-br from-turmeric-400 to-turmeric-400" />
                               <span className="text-sm font-black italic tracking-wider">{brand || 'CARD'}</span>
                             </div>
                             <p className="font-mono text-lg tracking-[0.18em]">{(digits.padEnd(16, '•').match(/.{1,4}/g) ?? []).join(' ')}</p>
@@ -347,8 +347,8 @@ export default function PaymentPage() {
                     </div>
                   )}
 
-                  {pay.error && <p className="mt-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">{(pay.error as Error).message}</p>}
-                  <Button size="lg" block className="mt-6" disabled={!ready} onClick={() => setStage('processing')} icon={<Lock className="size-4" />}>
+                  {pay.error && <p className="mt-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">{(pay.error as Error).message}</p>}
+                  <Button variant="buy" size="lg" block className="mt-6" disabled={!ready} onClick={() => setStage('processing')} icon={<Lock className="size-4" />}>
                     Pay {formatINR(order.total)}
                   </Button>
                   <Link to={`/orders/${orderNumber}${key ? `?key=${encodeURIComponent(key)}` : ''}`} className="mt-3 flex items-center justify-center gap-1 text-sm font-bold text-charcoal-500 hover:text-forest-700">
@@ -364,12 +364,12 @@ export default function PaymentPage() {
                 <p className="mt-6 font-display text-2xl font-semibold text-forest-900">Processing payment…</p>
                 <ol className="mt-5 space-y-2 text-sm">
                   {['Securing connection', method === 'UPI' ? 'Waiting for UPI approval' : method === 'CARD' ? 'Verifying card with bank' : 'Redirecting to provider', 'Confirming with Brio Cart'].map((label, i) => (
-                    <li key={label} className={cn('flex items-center gap-2 transition', i <= step ? 'text-forest-800' : 'text-charcoal-400')}>
+                    <li key={label} className={cn('flex items-center gap-2 transition', i <= step ? 'text-forest-800' : 'text-charcoal-500')}>
                       {i < step ? <Check className="size-4 text-leaf-500" /> : i === step ? <Loader2 className="size-4 animate-spin" /> : <span className="size-4" />} {label}
                     </li>
                   ))}
                 </ol>
-                <p className="mt-6 text-xs text-charcoal-400">Demo — no bank is contacted.</p>
+                <p className="mt-6 text-xs text-charcoal-500">Demo — no bank is contacted.</p>
               </div>
             )}
 
@@ -377,13 +377,13 @@ export default function PaymentPage() {
               <div className="flex min-h-[30rem] flex-col items-center justify-center p-8 text-center" role="status">
                 <span className="relative grid size-24 place-items-center">
                   <span className="absolute inset-0 animate-ping rounded-full bg-leaf-400/30 motion-reduce:hidden" />
-                  <span className="relative grid size-24 animate-pop place-items-center rounded-full bg-leaf-500 text-white shadow-lift">
+                  <span className="relative grid size-24 animate-pop place-items-center rounded-full bg-leaf-600 text-white shadow-lift">
                     <Check className="size-12" strokeWidth={3} />
                   </span>
                 </span>
                 <p className="mt-6 font-display text-3xl font-semibold text-forest-900">Payment successful</p>
                 <p className="mt-1 text-charcoal-500">{formatINR(order.total)} · Order {order.orderNumber}</p>
-                <p className="mt-3 rounded-full bg-turmeric-100 px-3 py-1 text-xs font-bold text-[#6b4500]">Demo payment — no money was charged</p>
+                <p className="mt-3 rounded-full bg-turmeric-100 px-3 py-1 text-xs font-bold text-turmeric-800">Demo payment — no money was charged</p>
                 <p className="mt-6 text-sm text-charcoal-500">Taking you to live order tracking…</p>
               </div>
             )}

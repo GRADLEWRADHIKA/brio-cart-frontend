@@ -103,7 +103,7 @@ function Dialog({ initial, onSkip, onSave }: { initial: ShopperPreferences | nul
       <div className="safe-bottom max-h-[92dvh] w-full overflow-y-auto rounded-t-[2rem] bg-white p-5 shadow-lift sm:max-w-xl sm:rounded-[2rem] sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="eyebrow text-leaf-600">
+            <p className="eyebrow text-forest-600">
               <Sparkles className="size-3.5" /> Make Brio Cart yours
             </p>
             <h2 id="prefs-title" className="mt-1 font-sans text-2xl font-bold tracking-tight text-charcoal-900">
@@ -118,7 +118,7 @@ function Dialog({ initial, onSkip, onSave }: { initial: ShopperPreferences | nul
 
         <fieldset className="mt-6">
           <legend className="flex items-center gap-2 text-sm font-bold text-charcoal-900">
-            <Users className="size-4 text-leaf-600" /> Who are you shopping for?
+            <Users className="size-4 text-forest-600" /> Who are you shopping for?
           </legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {AGE_GROUPS.map((a) => (
@@ -131,7 +131,7 @@ function Dialog({ initial, onSkip, onSave }: { initial: ShopperPreferences | nul
 
         <fieldset className="mt-5">
           <legend className="flex items-center gap-2 text-sm font-bold text-charcoal-900">
-            <Smile className="size-4 text-leaf-600" /> Taste you prefer <span className="font-normal text-charcoal-500">(any)</span>
+            <Smile className="size-4 text-forest-600" /> Taste you prefer <span className="font-normal text-charcoal-500">(any)</span>
           </legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {TASTES.map((t) => (
@@ -144,7 +144,7 @@ function Dialog({ initial, onSkip, onSave }: { initial: ShopperPreferences | nul
 
         <fieldset className="mt-5">
           <legend className="flex items-center gap-2 text-sm font-bold text-charcoal-900">
-            <HeartPulse className="size-4 text-leaf-600" /> Any health needs?
+            <HeartPulse className="size-4 text-forest-600" /> Any health needs?
           </legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {HEALTH_NEEDS.map((h) => {
@@ -166,7 +166,7 @@ function Dialog({ initial, onSkip, onSave }: { initial: ShopperPreferences | nul
 
         <fieldset className="mt-5">
           <legend className="flex items-center gap-2 text-sm font-bold text-charcoal-900">
-            <Sparkles className="size-4 text-leaf-600" /> What are you most interested in?
+            <Sparkles className="size-4 text-forest-600" /> What are you most interested in?
           </legend>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {SECTIONS.map((s) => {

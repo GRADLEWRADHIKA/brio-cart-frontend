@@ -36,13 +36,13 @@ export function WhatsAppOrderButton({ lines, totals, customerName, address, area
         type="button"
         onClick={send}
         disabled={lines.length === 0}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#1fae55] bg-white font-bold text-[#13843f] transition hover:bg-[#e7f7ec] disabled:opacity-50"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-leaf-600 bg-white font-bold text-forest-600 transition hover:bg-mint-50 disabled:opacity-50"
       >
         <WhatsAppIcon className="size-5" /> Send list on WhatsApp instead
       </button>
       {address && (
         <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 text-xs font-semibold text-charcoal-700">
-          <input type="checkbox" checked={includeAddress} onChange={(e) => setIncludeAddress(e.target.checked)} className="size-4 accent-[#1fae55]" />
+          <input type="checkbox" checked={includeAddress} onChange={(e) => setIncludeAddress(e.target.checked)} className="size-4 accent-leaf-600" />
           Include my delivery address in the message
         </label>
       )}

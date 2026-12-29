@@ -330,7 +330,7 @@ export default function CheckoutPage() {
       </p>
 
       {closed && (
-        <p className="mt-6 flex gap-2 rounded-2xl bg-tomato-100 p-4 font-semibold text-tomato-500" role="alert">
+        <p className="mt-6 flex gap-2 rounded-2xl bg-tomato-100 p-4 font-semibold text-error-600" role="alert">
           <AlertCircle className="size-5 shrink-0" /> Coming soon — we’re not taking orders yet. Ordering opens shortly.
         </p>
       )}
@@ -340,7 +340,7 @@ export default function CheckoutPage() {
           <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6" aria-labelledby="addr-h">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id="addr-h" className="flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900">
-                <MapPin className="size-5 text-leaf-600" /> Delivery Address
+                <MapPin className="size-5 text-forest-600" /> Delivery Address
               </h2>
               {addresses.data && addresses.data.length > 0 && (
                 <select className="h-10 rounded-full border border-line bg-ivory-50 px-3 text-sm font-bold" defaultValue="" onChange={(e) => applyAddress(e.target.value)} aria-label="Use a saved address">
@@ -404,7 +404,7 @@ export default function CheckoutPage() {
                     <input value={ship.pincode} onChange={(e) => setShip({ ...ship, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) })} inputMode="numeric" className="mt-1 h-12 w-full rounded-2xl border border-line px-3 font-normal" aria-label="PIN code" />
                   </label>
                   {courierIssues.length > 0 && (
-                    <ul className="space-y-1 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500 sm:col-span-2" role="alert">
+                    <ul className="space-y-1 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600 sm:col-span-2" role="alert">
                       {courierIssues.map((i) => (
                         <li key={i.variantId}>{i.message}</li>
                       ))}
@@ -443,7 +443,7 @@ export default function CheckoutPage() {
           {!courier && bookable && slotDays.data && (
             <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6" aria-labelledby="slot-h">
               <h2 id="slot-h" className="flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900">
-                <CalendarDays className="size-5 text-leaf-600" /> Delivery Date &amp; Time Slot
+                <CalendarDays className="size-5 text-forest-600" /> Delivery Date &amp; Time Slot
               </h2>
               <p className="mb-4 mt-1 text-sm text-charcoal-500">{store?.settings.deliveryNote}</p>
               <SlotPicker days={slotDays.data} value={booking} onChange={setBooking} />
@@ -452,7 +452,7 @@ export default function CheckoutPage() {
           {!courier && !bookable && slots.length > 0 && (
             <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6" aria-labelledby="slot-h">
               <h2 id="slot-h" className="flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900">
-                <CalendarDays className="size-5 text-leaf-600" /> Delivery Date &amp; Time Slot
+                <CalendarDays className="size-5 text-forest-600" /> Delivery Date &amp; Time Slot
               </h2>
               <p className="mt-1 text-sm text-charcoal-500">{store?.settings.deliveryNote}</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Delivery slot">
@@ -475,7 +475,7 @@ export default function CheckoutPage() {
             return (
               <section key={s.id} className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6" aria-labelledby={`shop-slot-${s.id}`}>
                 <h2 id={`shop-slot-${s.id}`} className="flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900">
-                  <Clock3 className="size-5 text-leaf-600" /> Delivery time for {s.name}
+                  <Clock3 className="size-5 text-forest-600" /> Delivery time for {s.name}
                 </h2>
                 <p className="mt-1 text-sm text-charcoal-500">{s.name} also delivers at its own times. Pick the standard slot or one of the shop’s timings for its items.</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label={`Delivery time for ${s.name}`}>
@@ -495,7 +495,7 @@ export default function CheckoutPage() {
 
           <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6" aria-labelledby="pay-h">
             <h2 id="pay-h" className="flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900">
-              <CreditCard className="size-5 text-leaf-600" /> Payment Method
+              <CreditCard className="size-5 text-forest-600" /> Payment Method
             </h2>
             <div className="mt-5 grid gap-3" role="radiogroup" aria-label="Payment method">
               {PAYMENT_CARDS.map(({ id, title, body, icon: Icon, chips }) => {
@@ -509,13 +509,13 @@ export default function CheckoutPage() {
                     )}
                   >
                     <input type="radio" value={id} disabled={!enabled} {...register('paymentMethod')} className="size-4 accent-forest-700" />
-                    <span className={cn('grid size-10 shrink-0 place-items-center rounded-lg', enabled ? 'bg-mint-100 text-forest-700' : 'bg-ivory-200 text-charcoal-400')}>
+                    <span className={cn('grid size-10 shrink-0 place-items-center rounded-lg', enabled ? 'bg-mint-100 text-forest-700' : 'bg-ivory-200 text-charcoal-700')}>
                       <Icon className="size-5" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2 text-sm font-bold">
                         {title}
-                        {id === 'ONLINE' && <span className={cn('rounded-full px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider', enabled ? 'bg-turmeric-100 text-[#6b4500]' : 'bg-ivory-200 text-charcoal-500')}>{enabled ? 'Test mode' : 'Coming soon'}</span>}
+                        {id === 'ONLINE' && <span className={cn('rounded-full px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider', enabled ? 'bg-turmeric-100 text-turmeric-800' : 'bg-ivory-200 text-charcoal-700')}>{enabled ? 'Test mode' : 'Coming soon'}</span>}
                       </span>
                       <span className="block text-xs text-charcoal-500">{body}</span>
                     </span>
@@ -563,12 +563,12 @@ export default function CheckoutPage() {
             </ul>
             <div className="mt-5 border-t border-line pt-5">
               <h3 className="mb-3 flex items-center gap-2 font-sans text-base font-bold text-charcoal-900">
-                <Tag className="size-4 text-leaf-600" /> Apply Coupon
+                <Tag className="size-4 text-forest-600" /> Apply Coupon
               </h3>
               <div className="mb-5">
                 {couponOk ? (
                   <div className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-leaf-500 bg-mint-50 px-3 py-2.5">
-                    <Tag className="size-4 text-leaf-600" />
+                    <Tag className="size-4 text-forest-600" />
                     <span className="flex-1 text-sm">
                       <strong>{couponOk.code}</strong> applied · you save {formatINR(couponOk.discount)}
                     </span>
@@ -579,7 +579,7 @@ export default function CheckoutPage() {
                 ) : (
                   <div className="flex gap-2">
                     <label className="flex h-11 flex-1 items-center gap-2 rounded-2xl border border-line px-3 focus-within:border-leaf-500">
-                      <Tag className="size-4 text-charcoal-400" />
+                      <Tag className="size-4 text-charcoal-500" />
                       <input
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
@@ -597,7 +597,7 @@ export default function CheckoutPage() {
                 {couponError && <p className="mt-1.5 text-xs font-semibold text-tomato-500" role="alert">{couponError}</p>}
               </div>
               <h3 className="mb-3 flex items-center gap-2 border-t border-line pt-5 font-sans text-base font-bold text-charcoal-900">
-                <ClipboardList className="size-4 text-leaf-600" /> Order Summary
+                <ClipboardList className="size-4 text-forest-600" /> Order Summary
               </h3>
               <SellerSplit groups={shown.groups} className="mb-4" />
               <TotalsTable totals={shownTotals} deliveryLabel={courier ? 'Set after the shop confirms' : undefined} />
@@ -606,12 +606,12 @@ export default function CheckoutPage() {
             </div>
 
             {serverError && (
-              <p className="mt-4 flex gap-2 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">
+              <p className="mt-4 flex gap-2 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">
                 <AlertCircle className="mt-0.5 size-4 shrink-0" /> {serverError}
               </p>
             )}
             {belowMin && (
-              <p className="mt-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">
+              <p className="mt-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">
                 Minimum order value is {formatINR(rules.minOrderAmount)}.
               </p>
             )}
@@ -638,13 +638,13 @@ export default function CheckoutPage() {
               {errors.confirmed && <p className="mt-2 text-sm font-semibold text-tomato-500">{errors.confirmed.message}</p>}
             </div>
 
-            <Button type="submit" size="lg" block className="mt-5" loading={submitting} disabled={(!courier && belowMin) || !!closed || validation.loading || orderable.length === 0 || (courier && (!shipOk || courierIssues.length > 0 || courierCheck.isFetching))}>
+            <Button type="submit" variant="buy" size="lg" block className="mt-5" loading={submitting} disabled={(!courier && belowMin) || !!closed || validation.loading || orderable.length === 0 || (courier && (!shipOk || courierIssues.length > 0 || courierCheck.isFetching))}>
               <ShoppingBag className="size-5" />
               {submitting ? 'Placing order…' : paymentMethod === 'ONLINE' ? `Continue to Payment (${formatINR(shownTotals.total)})` : `Place Order (${formatINR(shownTotals.total)})`}
               {!submitting && <ArrowRight className="size-5" />}
             </Button>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-charcoal-700">
-              <ShieldCheck className="size-4 text-leaf-600" /> 100% Secure Payments
+              <ShieldCheck className="size-4 text-forest-600" /> 100% Secure Payments
             </p>
             <p className="mt-1 text-center text-xs text-charcoal-500">
               By placing this order you agree to our <Link to="/terms" className="underline">terms</Link> and <Link to="/privacy" className="underline">privacy policy</Link>.

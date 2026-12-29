@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { cn, formatDate } from '@/utils';
 
 const tone = (status: string) =>
-  status === 'APPROVED' ? 'bg-mint-100 text-forest-800' : status === 'REJECTED' ? 'bg-tomato-100 text-tomato-500' : status === 'PENDING' ? 'bg-turmeric-100 text-[#6b4500]' : 'bg-ivory-200 text-charcoal-500';
+  status === 'APPROVED' ? 'bg-mint-100 text-forest-800' : status === 'REJECTED' ? 'bg-tomato-100 text-error-600' : status === 'PENDING' ? 'bg-turmeric-100 text-turmeric-800' : 'bg-ivory-200 text-charcoal-700';
 const statusWord = (status: string) => ({ APPROVED: 'Verified', REJECTED: 'Rejected', PENDING: 'To review', NOT_SUBMITTED: 'Not submitted' })[status] ?? status;
 
 /** Super admin: shop owners' and riders' verification documents. */
@@ -49,7 +49,7 @@ function Queue() {
                     <p className="text-xs text-charcoal-500">{u.shop ? `${u.name} · ` : ''}+91 {u.phone}</p>
                   </td>
                   <td className={td}>{u.role === 'SHOP_OWNER' ? 'Shop' : ROLE_LABELS[u.role]}</td>
-                  <td className={cn(td, 'tabular-nums', u.pendingDocuments > 0 && 'font-bold text-[#8a5a00]')}>{u.pendingDocuments}</td>
+                  <td className={cn(td, 'tabular-nums', u.pendingDocuments > 0 && 'font-bold text-turmeric-800')}>{u.pendingDocuments}</td>
                   <td className={td}>{u.lastUpload ? formatDate(u.lastUpload) : '—'}</td>
                   <td className={td}><span className={cn('rounded-full px-2.5 py-0.5 text-xs font-extrabold', tone(u.status))}>{statusWord(u.status)}</span></td>
                 </tr>

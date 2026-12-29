@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from '@/utils';
 
 const control =
-  'w-full rounded-2xl border border-line bg-white px-4 text-[0.95rem] text-charcoal-900 shadow-[inset_0_1px_2px_rgb(23_32_27/0.04)] transition placeholder:text-charcoal-400 focus:border-leaf-500 focus:outline-none focus:ring-4 focus:ring-leaf-500/15 aria-[invalid=true]:border-tomato-500 aria-[invalid=true]:ring-tomato-500/10 disabled:bg-ivory-100';
+  'w-full rounded-2xl border border-line bg-ivory-50 px-4 text-[0.95rem] text-charcoal-900 shadow-[inset_0_1px_2px_rgb(42_33_25/0.04)] transition placeholder:text-charcoal-400 focus:border-leaf-500 focus:outline-none focus:ring-4 focus:ring-leaf-500/15 aria-[invalid=true]:border-tomato-500 aria-[invalid=true]:ring-tomato-500/10 disabled:bg-ivory-100';
 
 interface FieldShellProps {
   label: string;
@@ -20,7 +20,7 @@ export function FieldShell({ label, error, hint, optional, children, className }
     <div className={cn('flex flex-col gap-1.5', className)}>
       <label htmlFor={id} className="flex items-baseline justify-between text-sm font-bold text-charcoal-700">
         {label}
-        {optional && <span className="text-xs font-semibold text-charcoal-400">Optional</span>}
+        {optional && <span className="text-xs font-semibold text-charcoal-500">Optional</span>}
       </label>
       {children(id, describedBy)}
       {error ? (

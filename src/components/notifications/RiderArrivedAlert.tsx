@@ -138,7 +138,7 @@ export function PushPrompt({ tone = 'light', className, text }: { tone?: 'light'
   if (!user || state === 'on' || state === 'unsupported') return null;
   const dark = tone === 'dark';
   return (
-    <div className={cn('flex items-start gap-3 rounded-2xl p-3 text-sm', dark ? 'bg-white/10 text-ivory-50' : 'bg-turmeric-100 text-[#5a3b00]', className)} data-testid="push-prompt">
+    <div className={cn('flex items-start gap-3 rounded-2xl p-3 text-sm', dark ? 'bg-white/10 text-ivory-50' : 'bg-turmeric-100 text-turmeric-800', className)} data-testid="push-prompt">
       <BellRing className="mt-0.5 size-5 shrink-0" />
       <div className="min-w-0 flex-1">
         {state === 'blocked' ? (

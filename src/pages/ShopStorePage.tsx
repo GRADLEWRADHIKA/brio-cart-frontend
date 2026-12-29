@@ -38,7 +38,7 @@ function AllShops() {
               <span className="min-w-0">
                 <span className="block truncate font-display text-xl font-semibold text-forest-900">{s.name}</span>
                 <span className="block text-sm text-charcoal-500">{s.area?.name ?? s.address}</span>
-                <span className={cn('mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold', s.isOpen ? 'bg-mint-100 text-forest-800' : 'bg-ivory-200 text-charcoal-500')}>
+                <span className={cn('mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold', s.isOpen ? 'bg-mint-100 text-forest-800' : 'bg-ivory-200 text-charcoal-700')}>
                   {s.isOpen ? 'Open' : s.closedUntil ? 'On holiday' : 'Closed'} · {s.productCount} product{s.productCount === 1 ? '' : 's'}
                 </span>
               </span>
@@ -92,7 +92,7 @@ function OneShop({ slug }: { slug: string }) {
         <div className="skeleton mt-3 h-36 rounded-[2rem]" />
       )}
       {s && !s.isOpen && (
-        <p className="mt-4 rounded-2xl bg-turmeric-100 p-3 text-sm font-semibold text-[#6b4500]" data-testid="shop-closed-note">
+        <p className="mt-4 rounded-2xl bg-turmeric-100 p-3 text-sm font-semibold text-turmeric-800" data-testid="shop-closed-note">
           {s.closedNote ? `${s.closedNote.replace(/[.!]+$/, '')}. ` : ''}
           {s.name} is closed right now{s.closedUntil ? ` and opens again ${reopensLabel(s.closedUntil)}` : ''}. You can browse, and order once it opens.
         </p>

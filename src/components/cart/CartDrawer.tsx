@@ -68,7 +68,7 @@ export function CartDrawer() {
                 <ButtonLink to="/cart" variant="outline" onClick={close}>
                   View cart
                 </ButtonLink>
-                <ButtonLink to="/checkout" onClick={close}>
+                <ButtonLink to="/checkout" variant="buy" onClick={close}>
                   Checkout
                 </ButtonLink>
               </div>
