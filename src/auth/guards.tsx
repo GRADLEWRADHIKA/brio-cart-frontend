@@ -8,7 +8,7 @@ import { EmptyState, Spinner } from '@/components/ui/misc';
 
 function Loading() {
   return (
-    <div className="grid min-h-[60vh] place-items-center text-leaf-600" aria-busy>
+    <div className="grid min-h-[60vh] place-items-center text-forest-600" aria-busy>
       <Spinner className="size-8" />
     </div>
   );

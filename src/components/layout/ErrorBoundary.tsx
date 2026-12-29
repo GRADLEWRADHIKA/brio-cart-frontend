@@ -25,7 +25,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; resetKey?: s
     const chunk = /dynamically imported module|Loading chunk|Failed to fetch/i.test(this.state.error.message);
     return (
       <div className="container-page flex min-h-[50vh] flex-col items-center justify-center py-16 text-center">
-        <span className="grid size-16 place-items-center rounded-full bg-tomato-100 text-tomato-500">
+        <span className="grid size-16 place-items-center rounded-full bg-tomato-100 text-error-600">
           <WifiOff className="size-7" />
         </span>
         <h1 className="mt-5 font-display text-3xl font-semibold text-forest-900">{chunk ? 'Connection hiccup' : 'Something went wrong'}</h1>

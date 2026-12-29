@@ -35,7 +35,7 @@ export default function AuditLog() {
         </select>
         <form className="flex flex-1" onSubmit={(e) => { e.preventDefault(); setAction(q.trim()); setPage(1); }}>
           <label className="flex h-10 w-full items-center gap-2 rounded-full border border-line bg-white px-4 sm:max-w-xs">
-            <Search className="size-4 text-charcoal-400" />
+            <Search className="size-4 text-charcoal-500" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Action, e.g. product.delete" className="w-full bg-transparent text-sm outline-none" aria-label="Filter by action" />
           </label>
         </form>
@@ -54,7 +54,7 @@ export default function AuditLog() {
               <span className="block text-xs text-charcoal-700">
                 by {a.actor ? `${a.actor.name} (${ROLE_LABELS[a.actor.role] ?? a.actor.role})` : 'system'}
               </span>
-              {details(a.details) && <span className="mt-0.5 block break-all font-mono text-[0.7rem] text-charcoal-400">{details(a.details)}</span>}
+              {details(a.details) && <span className="mt-0.5 block break-all font-mono text-[0.7rem] text-charcoal-500">{details(a.details)}</span>}
             </span>
           </li>
         ))}

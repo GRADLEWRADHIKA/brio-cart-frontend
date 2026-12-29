@@ -9,6 +9,7 @@ import { useProductReach } from '@/hooks/useShopper';
 import { useShoppingOpen } from '@/hooks/useShoppingOpen';
 import { ProductImage } from '@/components/ui/misc';
 import { cn, discountPercent } from '@/utils';
+import { per100Label } from '@/utils/unit-price';
 import { WishlistButton } from './WishlistButton';
 import { ProductRating } from './ProductRating';
 
@@ -20,7 +21,7 @@ export function BestSellerBadge({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full bg-[#fdf3c4] font-bold text-[#7a5a00]',
+        'inline-flex items-center gap-1 rounded-full bg-turmeric-100 font-bold text-turmeric-800',
         size === 'lg' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-[0.66rem]',
       )}
     >
@@ -38,6 +39,7 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
   const setQuantity = useCart((s) => s.setQuantity);
   const addToCart = useAddToCart();
   const off = discountPercent(variant.price, variant.mrp);
+  const per100 = per100Label(variant);
   const href = `/product/${product.slug}`;
   const label = `${product.name} ${variant.label}`;
   // Can't be delivered to the shopper's location (e.g. Fresh outside Lucknow): shown greyed out.
@@ -57,7 +59,8 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
       data-testid="product-card"
     >
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1">
-        {isBestSeller(product) ? <BestSellerBadge /> : off > 0 ? <span className="rounded-full bg-tomato-100 px-2 py-0.5 text-[0.66rem] font-extrabold text-tomato-500">{off}% OFF</span> : null}
+        {isBestSeller(product) && <BestSellerBadge />}
+        {off > 0 && <span className="rounded-full bg-tomato-500 px-2 py-0.5 text-[0.66rem] font-extrabold text-ivory-50">{off}% OFF</span>}
         {away ? (
           <span className="rounded-full bg-charcoal-900/85 px-2 py-0.5 text-[0.66rem] font-bold text-white">{product.section === 'FRESH' ? 'Coming soon to your city' : 'Not delivered here'}</span>
         ) : (
@@ -65,12 +68,12 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
             <span className="rounded-full bg-charcoal-900/85 px-2 py-0.5 text-[0.66rem] font-bold text-white">{product.shop && !product.shop.isOpen ? 'Shop closed' : 'Out of stock'}</span>
           )
         )}
-        {variant.lowStock !== null && product.inStock && <span className="rounded-full bg-turmeric-100 px-2 py-0.5 text-[0.66rem] font-extrabold text-[#8a5a00]">Only {variant.lowStock} left</span>}
+        {variant.lowStock !== null && product.inStock && <span className="rounded-full bg-turmeric-100 px-2 py-0.5 text-[0.66rem] font-extrabold text-turmeric-800">Only {variant.lowStock} left</span>}
       </div>
       <WishlistButton product={product} className="absolute right-2 top-2 z-10 bg-transparent shadow-none backdrop-blur-0" />
 
       <Link to={href} className="mt-5 block" aria-label={`${product.name}, view details`}>
-        <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-xl bg-white">
+        <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-xl bg-ivory-200">
           <ProductImage
             src={product.imageUrl}
             alt={product.name}
@@ -88,7 +91,7 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
           </Link>
         </h3>
         {product.nameHi && (
-          <p lang="hi" className="mt-0.5 truncate text-[0.72rem] leading-tight text-charcoal-400">
+          <p lang="hi" className="mt-0.5 truncate text-[0.72rem] leading-tight text-charcoal-500">
             {product.nameHi}
           </p>
         )}
@@ -98,11 +101,18 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
           <p className="mt-1 text-sm tabular-nums">
             <span className="font-extrabold text-charcoal-900">{formatINR(variant.price)}</span>
             {off > 0 && (
-              <s className="ml-1 text-xs text-charcoal-400" aria-label={`was ${formatINR(variant.mrp!)}`}>
+              <s className="ml-1 text-xs text-charcoal-500" aria-label={`was ${formatINR(variant.mrp!)}`}>
                 {formatINR(variant.mrp!)}
               </s>
             )}
             <span className="text-xs text-charcoal-500"> / {variant.label}</span>
+          </p>
+        )}
+        {variant.price > 0 && (off > 0 || per100) && (
+          <p className="mt-0.5 text-[0.7rem] tabular-nums text-charcoal-500">
+            {off > 0 && <span className="font-bold text-tomato-500">Save {formatINR(variant.mrp! - variant.price)}</span>}
+            {off > 0 && per100 && ' · '}
+            {per100}
           </p>
         )}
         {product.shop && (
@@ -164,7 +174,7 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
               type="button"
               disabled={!variant.inStock}
               onClick={() => addToCart(product, variant)}
-              className="btn-outline h-9 w-full border-line text-[0.82rem] text-charcoal-900 hover:border-forest-800 hover:text-forest-800"
+              className="btn-buy h-9 w-full text-[0.82rem]"
               aria-label={variant.inStock ? `Add ${label} to cart` : `${product.name} is out of stock`}
             >
               {variant.inStock ? (

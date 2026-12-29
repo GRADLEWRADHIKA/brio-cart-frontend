@@ -110,7 +110,7 @@ export function LiveTracking({ order }: { order: Order }) {
               )}
             </div>
             {t.rider.phone && (
-              <a href={`tel:+91${t.rider.phone}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-leaf-500 text-white shadow-md transition hover:bg-leaf-600" aria-label={`Call ${t.rider.name}`}>
+              <a href={`tel:+91${t.rider.phone}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-leaf-600 text-white shadow-md transition hover:bg-leaf-600" aria-label={`Call ${t.rider.name}`}>
                 <Phone className="size-5" />
               </a>
             )}

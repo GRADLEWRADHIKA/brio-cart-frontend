@@ -149,7 +149,7 @@ export function ProductDetails({ product }: { product: Product }) {
         <dl className="mt-4 grid gap-3">
           {rows.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex gap-3 rounded-2xl bg-white p-4">
-              <Icon className="mt-0.5 size-5 shrink-0 text-leaf-600" />
+              <Icon className="mt-0.5 size-5 shrink-0 text-forest-600" />
               <div>
                 <dt className="text-sm font-bold text-charcoal-900">{title}</dt>
                 <dd lang={hi(text!)} className="mt-0.5 whitespace-pre-line text-sm text-charcoal-700">
@@ -171,7 +171,7 @@ export function DeliveryBox({ product }: { product: Product }) {
   const rules = useDeliveryRules();
   if (!reach.ok) {
     return (
-      <div className="mt-8 flex items-start gap-3 rounded-2xl border border-turmeric-400/60 bg-turmeric-100 p-4 text-sm text-[#6b4500]" role="note">
+      <div className="mt-8 flex items-start gap-3 rounded-2xl border border-turmeric-400/60 bg-turmeric-100 p-4 text-sm text-turmeric-800" role="note">
         <MapPinOff className="mt-0.5 size-5 shrink-0" />
         <p>
           <b>{reach.message}</b> You’re shopping for {shopper.label}. Change your location at the top of the page.
@@ -191,7 +191,7 @@ export function DeliveryBox({ product }: { product: Product }) {
     <ul className="mt-8 grid gap-3 sm:grid-cols-3" aria-label="Delivery">
       {items.map(({ icon: Icon, t, s }) => (
         <li key={t} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3">
-          <Icon className="size-5 shrink-0 text-leaf-600" />
+          <Icon className="size-5 shrink-0 text-forest-600" />
           <span className="text-sm leading-tight">
             <span className="block font-bold">{t}</span>
             <span className="text-charcoal-500">{s}</span>
@@ -244,12 +244,12 @@ export function ProductReviews({ product }: { product: Product }) {
               <li key={r.id} className="rounded-2xl border border-line p-4">
                 <div className="flex items-center justify-between gap-2">
                   <Stars value={r.stars} />
-                  {r.at && <span className="text-xs text-charcoal-400">{new Date(r.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+                  {r.at && <span className="text-xs text-charcoal-500">{new Date(r.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                 </div>
                 <p className="mt-2 whitespace-pre-line text-sm text-charcoal-700">{r.text}</p>
                 <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-charcoal-500">
                   {r.name} · {r.packLabel}
-                  <span className="inline-flex items-center gap-1 text-leaf-600">
+                  <span className="inline-flex items-center gap-1 text-forest-600">
                     <BadgeCheck className="size-3.5" /> Verified purchase
                   </span>
                 </p>
@@ -258,7 +258,7 @@ export function ProductReviews({ product }: { product: Product }) {
           </ul>
         ) : (
           <p className="mt-6 flex items-center gap-2 rounded-2xl bg-ivory-100 p-4 text-sm text-charcoal-700">
-            <Leaf className="size-4 text-leaf-600" />
+            <Leaf className="size-4 text-forest-600" />
             {rating ? 'No written reviews yet.' : 'No reviews yet.'} After delivery, you can rate and review what you bought from your order page.
           </p>
         )}
@@ -287,7 +287,7 @@ export function ProductQuestions({ slug }: { slug: string }) {
     <section aria-labelledby="qa-h" className="container-page pt-8">
       <div className="rounded-3xl border border-line bg-white p-5 sm:p-7">
         <h2 id="qa-h" className="flex items-center gap-2 font-sans text-2xl font-bold tracking-tight text-charcoal-900">
-          <MessageCircleQuestion className="size-6 text-leaf-600" /> Questions &amp; answers
+          <MessageCircleQuestion className="size-6 text-forest-600" /> Questions &amp; answers
         </h2>
         <p className="mt-1 text-sm text-charcoal-500">Ask anything about this product. The Brio Cart team answers here.</p>
         {items.length ? (
@@ -297,13 +297,13 @@ export function ProductQuestions({ slug }: { slug: string }) {
                 <p className="font-bold text-charcoal-900">Q: {q.question}</p>
                 {q.answer ? (
                   <p className="mt-2 whitespace-pre-line text-sm text-charcoal-700">
-                    <span className="font-bold text-leaf-600">A: </span>
+                    <span className="font-bold text-forest-600">A: </span>
                     {q.answer}
                   </p>
                 ) : (
                   <p className="mt-2 text-sm italic text-charcoal-500">Waiting for an answer from our team. We’ll notify you.</p>
                 )}
-                <p className="mt-2 text-xs text-charcoal-400">
+                <p className="mt-2 text-xs text-charcoal-500">
                   Asked by {q.mine ? 'you' : q.name} · {new Date(q.askedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </p>
               </li>
@@ -339,7 +339,7 @@ export function ProductQuestions({ slug }: { slug: string }) {
                 Ask
               </Button>
             </div>
-            {sent && <p className="mt-2 text-sm font-semibold text-leaf-600">Thanks! We’ll answer soon and notify you.</p>}
+            {sent && <p className="mt-2 text-sm font-semibold text-forest-600">Thanks! We’ll answer soon and notify you.</p>}
             {ask.error && <p className="mt-2 text-sm font-semibold text-tomato-500">{(ask.error as Error).message}</p>}
           </form>
         ) : !user ? (

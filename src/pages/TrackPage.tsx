@@ -65,7 +65,7 @@ call or WhatsApp us on <span className="select-all font-bold text-forest-700">{p
                     <span className="text-sm text-charcoal-500">{formatDate(o.createdAt)}</span>
                   </span>
                   <span className="font-bold tabular-nums">{formatINR(o.total)}</span>
-                  <ChevronRight className="size-5 text-charcoal-400" />
+                  <ChevronRight className="size-5 text-charcoal-500" />
                 </Link>
               </li>
             ))}

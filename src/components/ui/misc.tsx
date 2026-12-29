@@ -39,7 +39,7 @@ export function ProductImage({
       ) : (
         <div className="flex size-full flex-col items-center justify-center gap-1 text-leaf-500/70" role="img" aria-label={alt}>
           <Leaf className="size-10" strokeWidth={1.4} />
-          <span className="text-[0.65rem] font-bold uppercase tracking-widest text-charcoal-400">Photo soon</span>
+          <span className="text-[0.65rem] font-bold uppercase tracking-widest text-charcoal-700">Photo soon</span>
         </div>
       )}
     </div>
@@ -57,10 +57,10 @@ export function Price({ price, mrp, size = 'md', className }: { price: number; m
       </span>
       {off > 0 && (
         <>
-          <s className="text-[0.8em] font-semibold text-charcoal-400 tabular-nums" aria-label={`was ${formatINR(mrp!)}`}>
+          <s className="text-[0.8em] font-semibold text-charcoal-500 tabular-nums" aria-label={`was ${formatINR(mrp!)}`}>
             {formatINR(mrp!)}
           </s>
-          <span className="text-[0.75em] font-extrabold text-leaf-600">{off}% off</span>
+          <span className="text-[0.75em] font-extrabold text-tomato-500">{off}% off</span>
         </>
       )}
     </span>
@@ -131,8 +131,8 @@ export function Spinner({ className }: { className?: string }) {
 export function Badge({ children, tone = 'mint', className }: { children: ReactNode; tone?: 'mint' | 'tomato' | 'turmeric' | 'forest' | 'ivory' | 'berry'; className?: string }) {
   const tones = {
     mint: 'bg-mint-100 text-forest-700',
-    tomato: 'bg-tomato-100 text-tomato-500',
-    turmeric: 'bg-turmeric-100 text-[#8a5a00]',
+    tomato: 'bg-tomato-100 text-error-600',
+    turmeric: 'bg-turmeric-100 text-turmeric-800',
     forest: 'bg-forest-800 text-ivory-50',
     ivory: 'bg-ivory-50/90 text-forest-800',
     berry: 'bg-berry-100 text-berry-600',
@@ -144,7 +144,7 @@ export function SectionHeading({ eyebrow, title, action, className, children }: 
   return (
     <div className={cn('mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8', className)}>
       <div className="max-w-2xl">
-        {eyebrow && <p className="eyebrow mb-2 text-leaf-600">{eyebrow}</p>}
+        {eyebrow && <p className="eyebrow mb-2 text-forest-600">{eyebrow}</p>}
         <h2 className="text-balance font-display text-[1.9rem] font-semibold leading-[1.05] text-forest-900 sm:text-[2.6rem]">{title}</h2>
         {children && <p className="mt-3 text-charcoal-500">{children}</p>}
       </div>

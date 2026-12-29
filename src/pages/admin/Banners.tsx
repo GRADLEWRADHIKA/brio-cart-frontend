@@ -131,10 +131,10 @@ function BannerForm({ b, onDone }: { b?: AdminBanner; onDone: () => void }) {
 
 function status(b: AdminBanner) {
   const now = Date.now();
-  if (!b.isActive) return { label: 'Off', tone: 'bg-ivory-200 text-charcoal-500' };
-  if (b.productId && !b.productLive) return { label: 'Product not on sale', tone: 'bg-tomato-100 text-tomato-500' };
-  if (b.startsAt && new Date(b.startsAt).getTime() > now) return { label: `Starts ${formatDate(b.startsAt, false)}`, tone: 'bg-turmeric-100 text-[#6b4500]' };
-  if (b.endsAt && new Date(b.endsAt).getTime() <= now) return { label: 'Ended', tone: 'bg-ivory-200 text-charcoal-500' };
+  if (!b.isActive) return { label: 'Off', tone: 'bg-ivory-200 text-charcoal-700' };
+  if (b.productId && !b.productLive) return { label: 'Product not on sale', tone: 'bg-tomato-100 text-error-600' };
+  if (b.startsAt && new Date(b.startsAt).getTime() > now) return { label: `Starts ${formatDate(b.startsAt, false)}`, tone: 'bg-turmeric-100 text-turmeric-800' };
+  if (b.endsAt && new Date(b.endsAt).getTime() <= now) return { label: 'Ended', tone: 'bg-ivory-200 text-charcoal-700' };
   return { label: b.endsAt ? `Live until ${formatDate(b.endsAt, false)}` : 'Live', tone: 'bg-mint-100 text-forest-800' };
 }
 

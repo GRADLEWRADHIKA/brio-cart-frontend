@@ -71,7 +71,7 @@ export function SecurityPanel() {
           ))}
         </ol>
         <Button className="mt-3" variant="outline" loading={others.isPending} onClick={() => others.mutate()}>Log out other devices</Button>
-        {others.isSuccess && <p className="mt-2 text-sm text-leaf-600">Other devices are signed out.</p>}
+        {others.isSuccess && <p className="mt-2 text-sm text-forest-600">Other devices are signed out.</p>}
       </section>
       <section className="rounded-[1.75rem] border border-line bg-white p-5 sm:p-7">
         <h2 className="font-display text-2xl font-semibold text-forest-900">Your data</h2>

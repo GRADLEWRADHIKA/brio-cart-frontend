@@ -53,7 +53,7 @@ export function PinLocation({ value, onChange, className }: { value: Pin | null;
         </div>
       )}
       {state.accuracy !== undefined && state.accuracy > 60 && value && (
-        <p className="mt-1 text-xs font-semibold text-[#8a5a00]">Your phone’s GPS is rough right now. Re-pin outdoors for a more exact spot.</p>
+        <p className="mt-1 text-xs font-semibold text-turmeric-800">Your phone’s GPS is rough right now. Re-pin outdoors for a more exact spot.</p>
       )}
       {state.error && (
         <p className="mt-1 text-xs font-semibold text-tomato-500" role="alert">

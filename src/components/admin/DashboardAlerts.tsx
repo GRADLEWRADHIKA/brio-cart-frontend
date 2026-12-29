@@ -28,7 +28,7 @@ export function DashboardAlerts({ alerts, role }: { alerts: Alerts; role: Role |
     <div className="mb-6 grid gap-4 lg:grid-cols-2" role="region" aria-label="Store alerts">
       {campaigns.length > 0 && (
         <section className="rounded-3xl bg-turmeric-100 p-5">
-          <h2 className="flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-wider text-[#8a5a00]">
+          <h2 className="flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-wider text-turmeric-800">
             <CalendarClock className="size-4" aria-hidden /> Campaigns
           </h2>
           <ul className="mt-3 space-y-3">

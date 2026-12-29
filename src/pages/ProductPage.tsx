@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronRight, MapPinOff, Package, PackageX, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { formatINR } from '@shared/core';
@@ -19,7 +19,9 @@ import { tintFor } from '@/components/products/tints';
 import { DeliveryBox, ProductDetails, ProductGallery, ProductQuestions, ProductReviews } from '@/components/products/ProductExtras';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { EmptyState, Price, QuantityStepper, SectionHeading } from '@/components/ui/misc';
+import { TrustMarquee } from '@/components/home/TrustMarquee';
 import { cn, discountPercent, reopensLabel } from '@/utils';
+import { bestValueId, per100Label } from '@/utils/unit-price';
 
 export default function ProductPage() {
   const { slug = '' } = useParams();
@@ -30,6 +32,16 @@ export default function ProductPage() {
   const [variantId, setVariantId] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const addToCart = useAddToCart();
+  const navigate = useNavigate();
+  // The sticky bar on phones shows only while the main buttons are off screen.
+  const [buyRow, setBuyRow] = useState<HTMLDivElement | null>(null);
+  const [buyRowSeen, setBuyRowSeen] = useState(true);
+  useEffect(() => {
+    if (!buyRow || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setBuyRowSeen(e!.isIntersecting));
+    io.observe(buyRow);
+    return () => io.disconnect();
+  }, [buyRow]);
   const setCartOpen = useUi((s) => s.setCartOpen);
 
   useEffect(() => {
@@ -71,6 +83,15 @@ export default function ProductPage() {
   const tint = tintFor(product.category.slug);
   const remaining = Math.max(0, variant.maxQty - inCart);
   const off = discountPercent(variant.price, variant.mrp);
+  const per100 = per100Label(variant);
+  const bestValue = bestValueId(product.variants);
+  const canBuy = open && reach.ok && variant.inStock;
+  const amount = formatINR(variant.price * Math.min(qty, Math.max(remaining, 1)));
+  const add = () => addToCart(product, variant, Math.min(qty, remaining));
+  const buyNow = () => {
+    // Enough of it already in the cart (e.g. Buy now, then back): don't add it twice.
+    if (inCart >= qty || remaining < 1 || add() === 'added') navigate('/checkout');
+  };
 
   return (
     <div className="pb-10">
@@ -124,6 +145,12 @@ export default function ProductPage() {
 
           <div className="mt-6">
             <Price price={variant.price} mrp={variant.mrp} size="lg" />
+            {variant.price > 0 && (off > 0 || per100) && (
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-3 text-sm tabular-nums text-charcoal-500">
+                {off > 0 && <span className="font-extrabold text-tomato-500">Save {formatINR(variant.mrp! - variant.price)}</span>}
+                {per100}
+              </p>
+            )}
             <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-mint-100 px-3 py-1 text-sm text-forest-800" data-testid="you-get">
               <Package className="size-4" /> You get <strong className="font-extrabold">{variant.label}</strong>
             </p>
@@ -144,13 +171,29 @@ export default function ProductPage() {
                 >
                   <input type="radio" name="variant" value={v.id} checked={v.id === variant.id} disabled={!v.inStock} onChange={() => { setVariantId(v.id); setQty(1); }} className="sr-only" />
                   <span className="font-extrabold">{v.label}</span>
-                  <span className="text-sm text-charcoal-500">{v.price <= 0 ? 'Price soon' : v.inStock ? formatINR(v.price) : 'Out of stock'}</span>
+                  {v.id === bestValue && <span className="absolute -top-2.5 right-3 rounded-full bg-lime-300 px-2 py-0.5 text-[0.65rem] font-extrabold text-forest-900">Best value</span>}
+                  {v.price <= 0 || !v.inStock ? (
+                    <span className="text-sm text-charcoal-500">{v.price <= 0 ? 'Price soon' : 'Out of stock'}</span>
+                  ) : (
+                    <>
+                      <span className="text-sm tabular-nums">
+                        <span className="font-bold">{formatINR(v.price)}</span>
+                        {discountPercent(v.price, v.mrp) > 0 && (
+                          <>
+                            <s className="ml-1.5 text-xs text-charcoal-500">{formatINR(v.mrp!)}</s>
+                            <span className="ml-1.5 text-xs font-extrabold text-tomato-500">{discountPercent(v.price, v.mrp)}% off</span>
+                          </>
+                        )}
+                      </span>
+                      {per100Label(v) && <span className="text-xs tabular-nums text-charcoal-500">{per100Label(v)}</span>}
+                    </>
+                  )}
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div ref={setBuyRow} className="mt-8 flex flex-wrap items-center gap-3">
             {!open ? (
               <p className="rounded-2xl bg-lime-100 px-5 py-3 text-sm font-bold text-forest-800">Coming soon — ordering opens shortly. Stay tuned!</p>
             ) : !reach.ok ? (
@@ -161,17 +204,21 @@ export default function ProductPage() {
               <>
                 <QuantityStepper tone="light" value={qty} max={Math.max(1, remaining)} label={product.name} onChange={(n) => setQty(Math.max(1, n))} />
                 <Button
+                  variant="buy"
                   size="lg"
                   className="flex-1 sm:flex-none"
                   icon={<ShoppingBag className="size-5" />}
                   disabled={remaining < 1}
-                  onClick={() => addToCart(product, variant, Math.min(qty, remaining))}
+                  onClick={add}
                 >
-                  {remaining < 1 ? 'Maximum in cart' : `Add to cart · ${formatINR(variant.price * Math.min(qty, Math.max(remaining, 1)))}`}
+                  {remaining < 1 ? 'Maximum in cart' : `Add to cart · ${amount}`}
+                </Button>
+                <Button variant="buyOutline" size="lg" className="w-full sm:w-auto" onClick={buyNow}>
+                  Buy now
                 </Button>
               </>
             ) : product.shop && !product.shop.isOpen ? (
-              <p className="rounded-2xl bg-turmeric-100 px-4 py-3 text-sm font-semibold text-[#6b4500]">
+              <p className="rounded-2xl bg-turmeric-100 px-4 py-3 text-sm font-semibold text-turmeric-800">
                 {product.shop.name} is closed right now.{' '}
                 {product.shop.reopensAt ? `It opens again ${reopensLabel(product.shop.reopensAt)}.` : 'You can order once it opens again.'}
               </p>
@@ -180,23 +227,24 @@ export default function ProductPage() {
             )}
           </div>
           {inCart > 0 && (
-            <p className="mt-3 text-sm font-semibold text-leaf-600">
+            <p className="mt-3 text-sm font-semibold text-forest-600">
               {inCart} in your cart ·{' '}
               <button type="button" onClick={() => setCartOpen(true)} className="underline underline-offset-2">
                 view cart
               </button>
             </p>
           )}
-          {variant.lowStock !== null && <p className="mt-2 text-sm font-bold text-[#8a5a00]">Only {variant.lowStock} left</p>}
+          {variant.lowStock !== null && <p className="mt-2 text-sm font-bold text-turmeric-800">Only {variant.lowStock} left</p>}
 
           <DeliveryBox product={product} />
           <ProductDetails product={product} />
           <p className="mt-4 flex items-center gap-2 text-xs text-charcoal-500">
-            <ShieldCheck className="size-4 text-leaf-600" /> Weights of fresh produce can vary slightly by piece.
+            <ShieldCheck className="size-4 text-forest-600" /> Weights of fresh produce can vary slightly by piece.
           </p>
         </div>
       </div>
 
+      <TrustMarquee className="mt-12" />
       <ProductReviews product={product} />
       <ProductQuestions slug={product.slug} />
 
@@ -209,6 +257,20 @@ export default function ProductPage() {
             ))}
           </div>
         </section>
+      )}
+
+      {canBuy && !buyRowSeen && (
+        <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-line bg-ivory-50 px-4 py-2.5 shadow-lift md:hidden" data-testid="sticky-buy">
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-sm font-bold">{product.name}</p>
+            <p className="text-sm tabular-nums text-charcoal-500">
+              <span className="font-extrabold text-charcoal-900">{formatINR(variant.price)}</span> / {variant.label}
+            </p>
+          </div>
+          <Button variant="buy" disabled={remaining < 1} onClick={add}>
+            {remaining < 1 ? 'Maximum in cart' : 'Add to cart'}
+          </Button>
+        </div>
       )}
     </div>
   );

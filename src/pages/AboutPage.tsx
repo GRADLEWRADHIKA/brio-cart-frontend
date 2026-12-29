@@ -24,7 +24,7 @@ export default function AboutPage() {
 
   return (
     <div className="pb-16">
-      <section className="border-b border-line bg-gradient-to-br from-[#f1faf3] to-[#e2f4e7]">
+      <section className="border-b border-line bg-gradient-to-br from-mint-50 to-mint-100">
         <div className="container-page grid items-center gap-8 py-10 md:grid-cols-[1fr_20rem] md:py-14">
           <div>
             <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal-500">
@@ -102,7 +102,7 @@ function StoryBlock({ id, icon, title, paragraphs, image, flip, more }: { id: st
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="grid scroll-mt-40 items-center gap-6 md:grid-cols-2 md:gap-10">
       <div className={flip ? 'md:order-2' : undefined}>
-        <p className="eyebrow text-leaf-600">
+        <p className="eyebrow text-forest-600">
           {icon} Brio Cart
         </p>
         <h2 id={`${id}-h`} className="mt-2 font-sans text-3xl font-bold tracking-tight text-charcoal-900">

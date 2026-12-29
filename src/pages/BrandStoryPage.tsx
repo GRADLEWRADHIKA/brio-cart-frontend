@@ -23,7 +23,7 @@ export default function BrandStoryPage() {
 
   return (
     <div className="pb-16">
-      <section className="overflow-hidden bg-[#faf8eb]">
+      <section className="overflow-hidden bg-ivory-50">
         <div className="container-page grid items-end gap-6 pt-8 md:grid-cols-2 md:gap-10 md:pt-0">
           <div className="md:self-center md:py-12">
             <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal-500">
@@ -42,7 +42,7 @@ export default function BrandStoryPage() {
               <br />
               एक बड़े बदलाव का संकल्प…
             </p>
-            <p className="mt-5 text-sm font-bold text-leaf-600">Fresh • Safe • Responsible</p>
+            <p className="mt-5 text-sm font-bold text-forest-600">Fresh • Safe • Responsible</p>
           </div>
           <img
             src={about?.storyImage ?? FOUNDERS_PHOTO}
@@ -82,7 +82,7 @@ export default function BrandStoryPage() {
             const Icon = VALUE_ICONS[i]!;
             return (
               <li key={v} className="flex flex-col items-center gap-2 rounded-2xl bg-mint-50 px-3 py-5 text-center font-semibold text-forest-800">
-                <Icon className="size-6 text-leaf-600" aria-hidden /> {v}
+                <Icon className="size-6 text-forest-600" aria-hidden /> {v}
               </li>
             );
           })}

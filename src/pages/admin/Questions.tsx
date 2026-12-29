@@ -41,7 +41,7 @@ function QuestionRow({ q }: { q: AdminQuestion }) {
             {answered && q.answeredAt && <> · answered {formatDate(q.answeredAt)}</>}
           </p>
         </div>
-        <span className={cn('rounded-full px-2.5 py-1 text-xs font-extrabold uppercase', answered ? 'bg-mint-100 text-forest-700' : 'bg-turmeric-100 text-[#7a4f00]')}>
+        <span className={cn('rounded-full px-2.5 py-1 text-xs font-extrabold uppercase', answered ? 'bg-mint-100 text-forest-700' : 'bg-turmeric-100 text-turmeric-800')}>
           {answered ? 'Answered' : 'Waiting'}
         </span>
       </div>
@@ -115,7 +115,7 @@ export default function Questions() {
           </ol>
         ) : (
           <div className="flex flex-col items-center gap-2 py-10 text-center text-sm text-charcoal-500">
-            <MessageCircleQuestion className="size-8 text-charcoal-400" aria-hidden />
+            <MessageCircleQuestion className="size-8 text-charcoal-500" aria-hidden />
             {current.empty}
           </div>
         )}

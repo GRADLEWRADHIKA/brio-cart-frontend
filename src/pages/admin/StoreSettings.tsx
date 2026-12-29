@@ -32,7 +32,7 @@ const nullIfEmpty = (v: string | null | undefined) => (v && v.trim() ? v.trim() 
 function ServiceStatus({ icon, ok, name, okText, offText }: { icon: ReactNode; ok: boolean; name: string; okText: string; offText: ReactNode }) {
   return (
     <div className={cn('flex items-start gap-3 rounded-2xl p-4 text-sm', ok ? 'bg-mint-100 text-forest-800' : 'border border-dashed border-line bg-ivory-50')}>
-      <span className={cn('mt-0.5', ok ? 'text-forest-700' : 'text-charcoal-400')}>{icon}</span>
+      <span className={cn('mt-0.5', ok ? 'text-forest-700' : 'text-charcoal-500')}>{icon}</span>
       <p>
         <strong>{name}:</strong> {ok ? okText : offText}
       </p>
@@ -103,7 +103,7 @@ function SettingsForm({ initial, status }: { initial: AdminSettings; status: Omi
           {slots.map((s, i) => (
             <div key={i} className="flex gap-2">
               <input value={s} onChange={(e) => setSlots(slots.map((x, j) => (j === i ? e.target.value : x)))} className="h-11 flex-1 rounded-2xl border border-line px-4" aria-label={`Slot ${i + 1}`} />
-              <button type="button" onClick={() => setSlots(slots.filter((_, j) => j !== i))} className="grid size-11 place-items-center rounded-2xl text-tomato-500 hover:bg-tomato-100" aria-label="Remove slot"><Trash2 className="size-4" /></button>
+              <button type="button" onClick={() => setSlots(slots.filter((_, j) => j !== i))} className="grid size-11 place-items-center rounded-2xl text-error-600 hover:bg-tomato-100" aria-label="Remove slot"><Trash2 className="size-4" /></button>
             </div>
           ))}
           <Button size="sm" variant="secondary" icon={<Plus className="size-4" />} onClick={() => setSlots([...slots, ''])}>Add slot</Button>
@@ -215,7 +215,7 @@ function SettingsForm({ initial, status }: { initial: AdminSettings; status: Omi
           />
         </div>
       </Card>
-      {save.error && <p className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500" role="alert">{(save.error as Error).message}</p>}
+      {save.error && <p className="rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600" role="alert">{(save.error as Error).message}</p>}
       {save.isSuccess && <p className="rounded-2xl bg-mint-100 p-3 text-sm font-semibold text-forest-700" role="status">Settings saved.</p>}
       <Button type="submit" size="lg" loading={save.isPending}>Save settings</Button>
     </form>
@@ -309,13 +309,13 @@ function Campaigns() {
             <CampaignForm key={c.id} c={c} onDone={() => setEditing(null)} />
           ) : (
             <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line p-4">
-              <span className={cn('rounded-full px-2.5 py-1 text-xs font-extrabold uppercase', live ? 'bg-leaf-500 text-white' : ended ? 'bg-ivory-200 text-charcoal-500' : 'bg-turmeric-100 text-[#7a4f00]')}>
+              <span className={cn('rounded-full px-2.5 py-1 text-xs font-extrabold uppercase', live ? 'bg-leaf-600 text-white' : ended ? 'bg-ivory-200 text-charcoal-700' : 'bg-turmeric-100 text-turmeric-800')}>
                 {live ? 'Live' : ended ? 'Ended' : c.isActive ? 'Scheduled' : 'Disabled'}
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-bold">{c.title}</p>
                 <p lang="hi" className="truncate text-sm text-charcoal-500">{c.headline}</p>
-                <p className="text-xs text-charcoal-400">{formatDate(c.startsAt)} → {formatDate(c.endsAt)}</p>
+                <p className="text-xs text-charcoal-500">{formatDate(c.startsAt)} → {formatDate(c.endsAt)}</p>
               </div>
               <Button size="sm" variant="secondary" onClick={() => setEditing(c.id)}>Edit</Button>
             </div>

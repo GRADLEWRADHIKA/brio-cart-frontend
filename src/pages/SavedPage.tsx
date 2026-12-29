@@ -58,7 +58,7 @@ export default function SavedPage() {
     <div className="container-page py-8 sm:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow text-leaf-600">Your favourites</p>
+          <p className="eyebrow text-forest-600">Your favourites</p>
           <h1 className="mt-2 font-display text-4xl font-semibold text-forest-900 sm:text-5xl">Saved items</h1>
           {items.length > 0 && (
             <p className="mt-2 text-charcoal-500">

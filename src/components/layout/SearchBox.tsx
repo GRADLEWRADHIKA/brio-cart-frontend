@@ -75,7 +75,7 @@ export function SearchBox({ className, autoFocus, onDone, variant = 'header' }: 
           variant === 'header' ? 'h-11 border-line bg-ivory-100 pl-4 pr-1.5' : 'h-14 border-line bg-white pl-5 pr-2 shadow-soft',
         )}
       >
-        <Search className="size-[1.1rem] shrink-0 text-charcoal-400" aria-hidden />
+        <Search className="size-[1.1rem] shrink-0 text-charcoal-500" aria-hidden />
         <input
           type="search"
           value={q}

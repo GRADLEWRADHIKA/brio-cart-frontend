@@ -8,16 +8,16 @@ import { cn, formatDate } from '@/utils';
 
 const STATUS = {
   APPROVED: { label: 'Approved', tone: 'bg-mint-100 text-forest-800', icon: CheckCircle2 },
-  PENDING: { label: 'Waiting for review', tone: 'bg-turmeric-100 text-[#6b4500]', icon: Clock },
-  REJECTED: { label: 'Upload again', tone: 'bg-tomato-100 text-tomato-500', icon: XCircle },
+  PENDING: { label: 'Waiting for review', tone: 'bg-turmeric-100 text-turmeric-800', icon: Clock },
+  REJECTED: { label: 'Upload again', tone: 'bg-tomato-100 text-error-600', icon: XCircle },
 } as const;
 
 /** What the whole account's status means, in one line. */
 function overall(s: VerificationSummary) {
   const who = s.role === 'SHOP_OWNER' ? 'Your shop' : 'Your account';
   if (s.status === 'APPROVED') return { tone: 'bg-mint-100 text-forest-800', text: `${who} is verified.${s.role === 'SHOP_OWNER' ? ' Your products are live.' : ''}` };
-  if (s.status === 'REJECTED') return { tone: 'bg-tomato-100 text-tomato-500', text: `${who} was not verified${s.note ? `: ${s.note}` : ''}. Fix the documents marked below.` };
-  if (s.complete) return { tone: 'bg-turmeric-100 text-[#6b4500]', text: 'Thanks! Brio Cart is checking your documents. We’ll notify you once they are approved.' };
+  if (s.status === 'REJECTED') return { tone: 'bg-tomato-100 text-error-600', text: `${who} was not verified${s.note ? `: ${s.note}` : ''}. Fix the documents marked below.` };
+  if (s.complete) return { tone: 'bg-turmeric-100 text-turmeric-800', text: 'Thanks! Brio Cart is checking your documents. We’ll notify you once they are approved.' };
   return {
     tone: 'bg-ivory-200 text-charcoal-700',
     text: s.role === 'SHOP_OWNER' ? 'Upload the required documents and accept the seller agreement. Your products go live once Brio Cart approves them.' : 'Upload the required documents and accept the rider agreement. You can take orders once Brio Cart approves them.',
@@ -48,10 +48,10 @@ function DocumentRow({ row }: { row: VerificationSummary['documents'][number] })
             <st.icon className="size-3.5" aria-hidden /> {st.label}
           </span>
         ) : (
-          <span className="shrink-0 rounded-full bg-ivory-200 px-2.5 py-1 text-xs font-extrabold text-charcoal-500">{row.required ? 'Required' : 'Optional'}</span>
+          <span className="shrink-0 rounded-full bg-ivory-200 px-2.5 py-1 text-xs font-extrabold text-charcoal-700">{row.required ? 'Required' : 'Optional'}</span>
         )}
       </div>
-      {d?.status === 'REJECTED' && d.note && <p className="mt-2 rounded-xl bg-tomato-100 p-2 text-sm font-semibold text-tomato-500">{d.note}</p>}
+      {d?.status === 'REJECTED' && d.note && <p className="mt-2 rounded-xl bg-tomato-100 p-2 text-sm font-semibold text-error-600">{d.note}</p>}
       {d && (
         <p className="mt-2 flex items-center gap-2 text-sm text-charcoal-700">
           <FileText className="size-4" aria-hidden />

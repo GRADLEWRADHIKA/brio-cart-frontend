@@ -105,7 +105,7 @@ export default function OrderDetail() {
             <dl className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
               <div className="flex justify-between"><dt>Subtotal</dt><dd className="tabular-nums">{formatINR(o.subtotal)}</dd></div>
               {o.discount > 0 && (
-                <div className="flex justify-between text-leaf-600">
+                <div className="flex justify-between text-forest-600">
                   <dt>Discount{o.couponCode ? ` (${o.couponCode})` : ''}</dt>
                   <dd className="tabular-nums">−{formatINR(o.discount)}</dd>
                 </div>
@@ -140,7 +140,7 @@ export default function OrderDetail() {
               </p>
             )}
             {o.delivery.status === 'FAILED' && (
-              <p className="mb-3 flex gap-2 rounded-xl bg-tomato-100 p-2 text-sm font-semibold text-tomato-500">
+              <p className="mb-3 flex gap-2 rounded-xl bg-tomato-100 p-2 text-sm font-semibold text-error-600">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" /> {o.delivery.failReason ?? 'Delivery failed'}. Reassign a rider or cancel the order.
               </p>
             )}
@@ -201,7 +201,7 @@ export default function OrderDetail() {
           <Card title="Payment">
             <p className="font-bold">{o.paymentMethodLabel}</p>
             {o.paymentStatus === 'DEMO_PAID' ? (
-              <p className="mt-1 rounded-xl bg-turmeric-100 p-2 text-xs font-bold text-[#6b4500]">Demo payment — no money was received. Collect payment before delivery for real orders.</p>
+              <p className="mt-1 rounded-xl bg-turmeric-100 p-2 text-xs font-bold text-turmeric-800">Demo payment — no money was received. Collect payment before delivery for real orders.</p>
             ) : o.refund ? (
               <>
                 <p className="mt-1 text-sm text-charcoal-700">

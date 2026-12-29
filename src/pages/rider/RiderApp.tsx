@@ -203,12 +203,12 @@ function ReasonSheet({ order, mode, onClose }: { order: Order; mode: 'fail' | 'r
 }
 
 const STEP_TONE: Record<string, string> = {
-  ASSIGNED: 'bg-turmeric-100 text-[#6b4500]',
-  ACCEPTED: 'bg-sky-100 text-[#1e4f78]',
-  PICKED_UP: 'bg-peach-100 text-[#9a3f12]',
+  ASSIGNED: 'bg-turmeric-100 text-turmeric-800',
+  ACCEPTED: 'bg-sky-100 text-info-600',
+  PICKED_UP: 'bg-peach-100 text-marigold-700',
   OUT_FOR_DELIVERY: 'bg-lime-300 text-forest-900',
   DELIVERED: 'bg-forest-800 text-ivory-50',
-  FAILED: 'bg-tomato-100 text-tomato-500',
+  FAILED: 'bg-tomato-100 text-error-600',
 };
 
 function OrderCard({ order, onSheet }: { order: Order; onSheet: (s: { order: Order; kind: 'otp' | 'fail' | 'reject' }) => void }) {
@@ -261,7 +261,7 @@ function OrderCard({ order, onSheet }: { order: Order; onSheet: (s: { order: Ord
       )}
       <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl bg-ivory-100 px-3 py-2 text-sm">
         <span className="min-w-0 truncate">{order.deliverySlot ?? 'Today'}</span>
-        <span className={cn('shrink-0 font-extrabold', toCollect ? 'text-tomato-500' : 'text-leaf-600')}>
+        <span className={cn('shrink-0 font-extrabold', toCollect ? 'text-tomato-500' : 'text-forest-600')}>
           {toCollect ? `Collect ${formatINR(order.total)}` : order.paymentStatus === 'DEMO_PAID' ? 'Prepaid (demo)' : 'Prepaid'}
         </span>
       </div>
@@ -434,7 +434,7 @@ function OrderSummary({ o }: { o: AvailableOrder }) {
         {o.areaName} · {o.itemCount} item{o.itemCount === 1 ? '' : 's'} · {formatINR(o.total)}
         {o.paymentMethod === 'COD' ? ' · Cash' : ''}
       </p>
-      {(o.deliverySlot || o.deliveryDate) && <p className="text-xs text-charcoal-400">{[o.deliveryDate, o.deliverySlot].filter(Boolean).join(' · ')}</p>}
+      {(o.deliverySlot || o.deliveryDate) && <p className="text-xs text-charcoal-500">{[o.deliveryDate, o.deliverySlot].filter(Boolean).join(' · ')}</p>}
       {o.fitsRoute && (
         <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-lime-300 px-2 py-0.5 text-[0.68rem] font-extrabold text-forest-900" data-testid="fits-route">
           <RouteIcon className="size-3" /> Fits your route · same slot, drop nearby
@@ -506,10 +506,10 @@ function AvailableOrders({ online, loc }: { online: boolean; loc: ReturnType<typ
         <PackageCheck className="size-4" /> Available to pick up
       </h2>
       {data && !data.locationKnown && loc.status !== 'live' && (
-        <p className="rounded-2xl bg-turmeric-100 p-3 text-sm text-[#6b4500]">Turn on location to be offered orders near you first. You can still take open orders below.</p>
+        <p className="rounded-2xl bg-turmeric-100 p-3 text-sm text-turmeric-800">Turn on location to be offered orders near you first. You can still take open orders below.</p>
       )}
-      {error && <p className="rounded-2xl bg-tomato-100 p-4 text-sm font-semibold text-tomato-500">{error instanceof ApiError ? error.message : 'Could not load orders'}</p>}
-      {claim.error && <p className="rounded-2xl bg-tomato-100 p-4 text-sm font-semibold text-tomato-500">{(claim.error as Error).message}</p>}
+      {error && <p className="rounded-2xl bg-tomato-100 p-4 text-sm font-semibold text-error-600">{error instanceof ApiError ? error.message : 'Could not load orders'}</p>}
+      {claim.error && <p className="rounded-2xl bg-tomato-100 p-4 text-sm font-semibold text-error-600">{(claim.error as Error).message}</p>}
       {offers.map((o) => (
         <OfferCard key={o.id} o={o} total={data?.offerSeconds ?? 45} onDone={refresh} />
       ))}
@@ -575,7 +575,7 @@ function Deliveries() {
         </div>
       )}
       {isLoading && <div className="skeleton mt-3 h-48 rounded-[1.5rem]" />}
-      {error && <p className="mt-3 rounded-2xl bg-tomato-100 p-4 text-sm font-semibold text-tomato-500">{error instanceof ApiError ? error.message : 'Could not load orders'}</p>}
+      {error && <p className="mt-3 rounded-2xl bg-tomato-100 p-4 text-sm font-semibold text-error-600">{error instanceof ApiError ? error.message : 'Could not load orders'}</p>}
       {current.length > 0 && (
         <section className="mt-4 space-y-3" aria-labelledby="current-h">
           <h2 id="current-h" className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-charcoal-500">
@@ -631,7 +631,7 @@ function HistoryTab() {
               </span>
             </div>
             {o.delivery.status === 'FAILED' && o.delivery.failReason && <p className="mt-2 text-sm text-tomato-500">{o.delivery.failReason}</p>}
-            {o.delivery.status === 'DELIVERED' && <p className="mt-2 text-sm font-bold text-leaf-600">Earned {formatINR(o.delivery.payout ?? 0)}</p>}
+            {o.delivery.status === 'DELIVERED' && <p className="mt-2 text-sm font-bold text-forest-600">Earned {formatINR(o.delivery.payout ?? 0)}</p>}
           </li>
         ))}
       </ul>
@@ -797,7 +797,7 @@ export default function RiderApp() {
         {approved && <NewBookingAlert online={me.data?.isOnline ?? false} />}
         {approved && <PushPrompt className="mb-4" text="Get new bookings on your phone with a ring, even when this app is closed or your screen is off." />}
         {me.isLoading ? (
-          <div className="grid min-h-[40vh] place-items-center text-leaf-600">
+          <div className="grid min-h-[40vh] place-items-center text-forest-600">
             <Spinner className="size-8" />
           </div>
         ) : !approved ? (
@@ -822,7 +822,7 @@ export default function RiderApp() {
         <nav aria-label="Rider navigation" className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur-xl">
           <div className="mx-auto flex max-w-lg">
             {TABS.map(({ to, label, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end} className={({ isActive }) => cn('flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[0.7rem] font-bold', isActive ? 'text-forest-800' : 'text-charcoal-400')}>
+              <NavLink key={to} to={to} end={end} className={({ isActive }) => cn('flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[0.7rem] font-bold', isActive ? 'text-forest-800' : 'text-charcoal-500')}>
                 <Icon className="size-[1.35rem]" /> {label}
               </NavLink>
             ))}

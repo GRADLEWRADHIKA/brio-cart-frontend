@@ -94,7 +94,7 @@ export default function Coupons() {
                 <span className="inline-flex items-center gap-2 font-mono text-lg font-extrabold tracking-wider text-forest-800">
                   <Tag className="size-4" /> {c.code}
                 </span>
-                <span className={cn('rounded-full px-2 py-0.5 text-[0.65rem] font-extrabold uppercase', !c.isActive || expired || exhausted ? 'bg-ivory-200 text-charcoal-500' : 'bg-leaf-500 text-white')}>
+                <span className={cn('rounded-full px-2 py-0.5 text-[0.65rem] font-extrabold uppercase', !c.isActive || expired || exhausted ? 'bg-ivory-200 text-charcoal-700' : 'bg-leaf-600 text-white')}>
                   {!c.isActive ? 'Off' : expired ? 'Expired' : exhausted ? 'Used up' : 'Live'}
                 </span>
               </div>

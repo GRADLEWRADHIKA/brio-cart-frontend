@@ -33,7 +33,7 @@ function Confetti() {
           key={i}
           viewBox="0 0 20 20"
           className="absolute size-4 motion-safe:animate-[leaf-fall_3.2s_ease-in_forwards] motion-reduce:hidden"
-          style={{ left: `${(i * 53) % 100}%`, top: '-8%', animationDelay: `${(i % 6) * 0.18}s`, color: ['#c8e86b', '#3d9a62', '#f4b52c', '#ffffff'][i % 4] }}
+          style={{ left: `${(i * 53) % 100}%`, top: '-8%', animationDelay: `${(i % 6) * 0.18}s`, color: ['var(--color-lime-300)', 'var(--color-leaf-500)', 'var(--color-turmeric-400)', 'var(--color-white)'][i % 4] }}
         >
           <path d="M2 18C2 8 8 2 18 2C18 12 12 18 2 18Z" fill="currentColor" />
         </svg>
@@ -117,7 +117,7 @@ export default function OrderPage() {
       {order.status !== 'DELIVERED' && order.status !== 'CANCELLED' && !order.shipping && (
         <PushPrompt className="mb-4" text="Get an alert on your phone when your rider arrives, even if this page is closed." />
       )}
-      <section className="relative overflow-hidden rounded-3xl border border-mint-200 bg-gradient-to-br from-[#f1faf3] to-[#e2f4e7] p-6 sm:p-10">
+      <section className="relative overflow-hidden rounded-3xl border border-mint-200 bg-gradient-to-br from-mint-50 to-mint-100 p-6 sm:p-10">
         {justPlaced && <Confetti />}
         <div className="relative z-10 grid items-center gap-6 md:grid-cols-[14rem_1fr]">
           <div className="relative mx-auto hidden size-44 place-items-center md:grid" aria-hidden>
@@ -129,7 +129,7 @@ export default function OrderPage() {
           <div className="text-center md:text-left">
             {justPlaced ? (
               <>
-                <span className="mx-auto grid size-14 place-items-center rounded-full bg-leaf-500 text-white shadow-lg md:mx-0">
+                <span className="mx-auto grid size-14 place-items-center rounded-full bg-leaf-600 text-white shadow-lg md:mx-0">
                   <Check className="size-7" strokeWidth={3} />
                 </span>
                 <h1 className="mt-4 font-sans text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl">Order Confirmed!</h1>
@@ -143,7 +143,7 @@ export default function OrderPage() {
               </>
             ) : (
               <>
-                <p className="text-sm font-semibold text-leaf-600">{order.shop ? `Order from ${order.shop.name}` : 'Order details'}</p>
+                <p className="text-sm font-semibold text-forest-600">{order.shop ? `Order from ${order.shop.name}` : 'Order details'}</p>
                 <h1 className="mt-1 font-sans text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl">Order {order.orderNumber}</h1>
                 <p className="mt-1 text-charcoal-500">Placed {formatDate(order.createdAt)}</p>
               </>
@@ -162,7 +162,7 @@ export default function OrderPage() {
                   className="grid size-7 place-items-center rounded-full hover:bg-ivory-100"
                   aria-label="Copy order number"
                 >
-                  {copied ? <Check className="size-4 text-leaf-600" /> : <Copy className="size-4" />}
+                  {copied ? <Check className="size-4 text-forest-600" /> : <Copy className="size-4" />}
                 </button>
               </p>
               <StatusPill status={order.status} />
@@ -196,7 +196,7 @@ export default function OrderPage() {
         <div className="space-y-6">
           {order.paymentMethod === 'ONLINE' && order.paymentStatus === 'UNPAID' && order.status !== 'CANCELLED' && (
             <div className="flex flex-wrap items-center gap-4 rounded-[1.75rem] border-2 border-dashed border-turmeric-400 bg-turmeric-100 p-5">
-              <CreditCard className="size-7 text-[#7a4f00]" />
+              <CreditCard className="size-7 text-turmeric-800" />
               <div className="min-w-[14rem] flex-1">
                 <p className="font-extrabold text-forest-900">Payment pending</p>
                 <p className="text-sm text-charcoal-700">Pay now, or pay when your order arrives.</p>
@@ -211,7 +211,7 @@ export default function OrderPage() {
           <OrderExtras order={order} accessKey={key} />
           <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6" aria-labelledby="items-h">
             <h2 id="items-h" className="flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900">
-              <Package className="size-5 text-leaf-600" /> Order Details ({order.items.length})
+              <Package className="size-5 text-forest-600" /> Order Details ({order.items.length})
             </h2>
             <ul className="mt-4 divide-y divide-line">
               {order.items.map((i) => (
@@ -229,7 +229,7 @@ export default function OrderPage() {
             </ul>
             <dl className="mt-4 space-y-2 border-t border-dashed border-line pt-4 text-sm">
               <div className="flex justify-between"><dt className="text-charcoal-500">Subtotal</dt><dd className="font-bold tabular-nums">{formatINR(order.subtotal)}</dd></div>
-              {order.discount > 0 && <div className="flex justify-between text-leaf-600"><dt>Discount</dt><dd className="font-bold">−{formatINR(order.discount)}</dd></div>}
+              {order.discount > 0 && <div className="flex justify-between text-forest-600"><dt>Discount</dt><dd className="font-bold">−{formatINR(order.discount)}</dd></div>}
               <div className="flex justify-between"><dt className="text-charcoal-500">Delivery</dt><dd className="font-bold tabular-nums">{order.deliveryFee ? formatINR(order.deliveryFee) : 'FREE'}</dd></div>
               <div className="flex items-baseline justify-between rounded-xl bg-mint-50 px-4 py-3"><dt className="font-bold">{order.paymentStatus === 'PAID' || order.refund ? 'Total Paid' : 'Total'}</dt><dd className="text-2xl font-extrabold tabular-nums">{formatINR(order.total)}</dd></div>
             </dl>
@@ -267,14 +267,14 @@ export default function OrderPage() {
 
         <aside className="space-y-4">
           <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6" aria-labelledby="track-h">
-            <h2 id="track-h" className="mb-5 flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900"><MapPin className="size-5 text-leaf-600" /> Order Tracking</h2>
+            <h2 id="track-h" className="mb-5 flex items-center gap-2 font-sans text-lg font-bold tracking-tight text-charcoal-900"><MapPin className="size-5 text-forest-600" /> Order Tracking</h2>
             <OrderStatusTracker order={order} />
             <p className="mt-5 text-xs text-charcoal-500">Status updates come from our team as your order progresses. This page refreshes automatically.</p>
           </section>
           <section className="rounded-2xl bg-mint-50 p-5">
             <p className="text-sm font-bold text-forest-900">Questions about this order?</p>
             <p className="mt-2 flex items-center gap-2 text-sm text-charcoal-700">
-              <Phone className="size-4 text-leaf-600" /> Call or WhatsApp <span className="select-all font-bold text-forest-800">{phoneDisplay}</span>
+              <Phone className="size-4 text-forest-600" /> Call or WhatsApp <span className="select-all font-bold text-forest-800">{phoneDisplay}</span>
             </p>
           </section>
           {order.canCancel && (
@@ -283,7 +283,7 @@ export default function OrderPage() {
               block
               loading={cancel.isPending}
               onClick={() => window.confirm(order.paymentMethod === 'ONLINE' && order.paymentStatus === 'PAID' ? `Cancel this order? ${formatINR(order.total)} will go back to the UPI, card or bank you paid with.` : 'Cancel this order?') && cancel.mutate()}
-              className="text-tomato-500 hover:bg-tomato-100"
+              className="text-error-600 hover:bg-tomato-100"
             >
               Cancel order
             </Button>

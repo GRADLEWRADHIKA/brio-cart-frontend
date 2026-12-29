@@ -53,7 +53,7 @@ export function ShippingCard({ order, className, accessKey, tracking }: { order:
   return (
     <section className={cn('rounded-[1.75rem] border border-line bg-white p-5', className)} aria-label="Courier delivery" data-testid="shipping-card">
       <h2 className="flex items-center gap-2 font-sans text-base font-extrabold text-forest-900">
-        <Truck className="size-5 text-leaf-600" aria-hidden /> Courier delivery
+        <Truck className="size-5 text-forest-600" aria-hidden /> Courier delivery
       </h2>
       <p className="mt-1 text-sm text-charcoal-700">
         To {s.city}, {s.stateName} {s.pincode} · <span className="font-bold">{SHIPPING_STATUS_LABELS[s.status ?? ''] ?? s.status}</span>

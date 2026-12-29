@@ -141,7 +141,7 @@ export default function Categories() {
         subtitle="Main categories, their sub-categories (up to 3 levels, e.g. Fresh › Vegetables › Exotic) and which show on the home page. Inactive ones are hidden from customers."
         actions={<Button icon={<Plus className="size-4" />} onClick={() => setEditing('new')}>New main category</Button>}
       />
-      {remove.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">{(remove.error as Error).message}</p>}
+      {remove.error && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">{(remove.error as Error).message}</p>}
       <Card>
         <div className="space-y-2">
           {editing === 'new' && <Row all={all} onDone={() => setEditing(null)} />}
@@ -151,7 +151,7 @@ export default function Categories() {
                 <Row c={c} all={all} onDone={() => setEditing(null)} />
               ) : (
                 <div className={cn('flex flex-wrap items-center gap-3 rounded-2xl p-2 hover:bg-ivory-50', depth > 0 && 'border-l-2 border-dashed border-line pl-3')} data-testid="category-row">
-                  {depth > 0 && <CornerDownRight className="size-4 shrink-0 text-charcoal-400" />}
+                  {depth > 0 && <CornerDownRight className="size-4 shrink-0 text-charcoal-500" />}
                   <ProductImage src={c.imageUrl} alt="" className="size-11 shrink-0 rounded-xl bg-ivory-100" />
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">
@@ -162,7 +162,7 @@ export default function Categories() {
                         {c._count.products} products{c._count.children ? ` · ${c._count.children} sub-categor${c._count.children === 1 ? 'y' : 'ies'}` : ''} · /{c.slug}
                       </span>
                       {homeNote(c) && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-leaf-600">
+                        <span className="inline-flex items-center gap-1 font-semibold text-forest-600">
                           {c.homeFrom || c.homeUntil ? <CalendarClock className="size-3.5" /> : <House className="size-3.5" />} {homeNote(c)}
                         </span>
                       )}

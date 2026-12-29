@@ -15,7 +15,7 @@ export function FreeDeliveryMeter({ totals, threshold, className, onNavigate }: 
   return (
     <div className={cn('rounded-2xl bg-mint-50 p-3.5', className)}>
       <p className="flex items-center gap-2 text-sm font-bold text-forest-800" aria-live="polite">
-        <Truck className="size-4 text-leaf-600" />
+        <Truck className="size-4 text-forest-600" />
         {free ? 'You’ve unlocked free delivery!' : <>Add {formatINR(totals.amountToFreeDelivery)} more for free delivery</>}
       </p>
       <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-mint-200" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progress to free delivery">
@@ -74,7 +74,7 @@ function FreeDeliveryPicks({ gap, onNavigate }: { gap: number; onNavigate?: () =
                 <Plus className="size-4" />
               </button>
             </div>
-            {variant.price >= gap && <span className="mt-1 text-[0.65rem] font-extrabold uppercase text-leaf-600">Unlocks free delivery</span>}
+            {variant.price >= gap && <span className="mt-1 text-[0.65rem] font-extrabold uppercase text-forest-600">Unlocks free delivery</span>}
           </li>
         ))}
       </ul>
@@ -118,12 +118,12 @@ export function CartLineItem({ line, compact, onNavigate }: { line: CartLine; co
               </p>
             )}
           </div>
-          <button type="button" onClick={() => remove(line.variantId)} className="grid size-8 shrink-0 place-items-center rounded-full text-charcoal-400 transition hover:bg-tomato-100 hover:text-tomato-500" aria-label={`Remove ${line.name} from cart`}>
+          <button type="button" onClick={() => remove(line.variantId)} className="grid size-8 shrink-0 place-items-center rounded-full text-charcoal-500 transition hover:bg-tomato-100 hover:text-error-600" aria-label={`Remove ${line.name} from cart`}>
             <Trash2 className="size-4" />
           </button>
         </div>
         {line.issue ? (
-          <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-tomato-100 px-2.5 py-2 text-xs font-semibold text-tomato-500" role="alert">
+          <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-tomato-100 px-2.5 py-2 text-xs font-semibold text-error-600" role="alert">
             <AlertTriangle className="mt-px size-3.5 shrink-0" /> {line.issue.message}. It won’t be included in your order.
           </p>
         ) : (
@@ -146,7 +146,7 @@ export function SellerSplit({ groups, className }: { groups: Array<{ shop: { nam
   return (
     <div className={cn('rounded-2xl bg-ivory-100 p-3.5 text-sm', className)} data-testid="seller-split">
       <p className="flex items-center gap-2 font-bold text-forest-800">
-        <Store className="size-4 text-leaf-600" /> Arrives as {groups.length} orders
+        <Store className="size-4 text-forest-600" /> Arrives as {groups.length} orders
       </p>
       <p className="mt-1 text-xs text-charcoal-500">Your items come from {groups.length} sellers. Each packs its own order, with its own delivery fee.</p>
       <ul className="mt-2 space-y-1">
@@ -157,7 +157,7 @@ export function SellerSplit({ groups, className }: { groups: Array<{ shop: { nam
               {formatINR(g.totals.subtotal)} + {g.totals.deliveryFee ? formatINR(g.totals.deliveryFee) : 'free'} delivery
             </span>
             {g.totals.amountToFreeDelivery > 0 && (
-              <span className="w-full text-xs font-bold text-leaf-600">
+              <span className="w-full text-xs font-bold text-forest-600">
                 <Truck className="mr-1 inline size-3.5" />
                 Add {formatINR(g.totals.amountToFreeDelivery)} more from {g.shop?.name ?? 'Brio Cart'} for free delivery
               </span>
@@ -177,14 +177,14 @@ export function TotalsTable({ totals, estimate = true, deliveryLabel }: { totals
         <dd className="font-bold tabular-nums">{formatINR(totals.subtotal)}</dd>
       </div>
       {totals.discount > 0 && (
-        <div className="flex justify-between text-leaf-600">
+        <div className="flex justify-between text-forest-600">
           <dt>{totals.discountLabel ?? 'Discount'}</dt>
           <dd className="font-bold tabular-nums">−{formatINR(totals.discount)}</dd>
         </div>
       )}
       <div className="flex justify-between">
         <dt className="text-charcoal-500">{deliveryLabel ? 'Shipping' : 'Delivery'}</dt>
-        <dd className={cn('font-bold tabular-nums', !deliveryLabel && totals.deliveryFee === 0 && totals.subtotal > 0 && 'text-leaf-600')}>
+        <dd className={cn('font-bold tabular-nums', !deliveryLabel && totals.deliveryFee === 0 && totals.subtotal > 0 && 'text-forest-600')}>
           {deliveryLabel ?? (totals.subtotal === 0 ? '—' : totals.deliveryFee === 0 ? 'FREE' : formatINR(totals.deliveryFee))}
         </dd>
       </div>

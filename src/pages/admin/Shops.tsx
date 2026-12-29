@@ -52,11 +52,11 @@ function ShopList() {
                   </td>
                   <td className={td}>{s.owner.name}<p className="text-xs text-charcoal-500">{s.owner.phone}</p></td>
                   <td className={`${td} tabular-nums`}>{s.productCount}</td>
-                  <td className={cn(td, 'tabular-nums', s.pendingOrders && 'font-bold text-[#8a5a00]')}>{s.pendingOrders}</td>
+                  <td className={cn(td, 'tabular-nums', s.pendingOrders && 'font-bold text-turmeric-800')}>{s.pendingOrders}</td>
                   <td className={`${td} tabular-nums`}>{s.deliveredOrders}</td>
                   <td className={`${td} font-bold tabular-nums`}>{formatINR(s.balance ?? 0)}</td>
                   <td className={td}>
-                    <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-extrabold', !s.isActive ? 'bg-tomato-100 text-tomato-500' : s.isOpen ? 'bg-mint-100 text-forest-800' : 'bg-ivory-200 text-charcoal-500')}>
+                    <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-extrabold', !s.isActive ? 'bg-tomato-100 text-error-600' : s.isOpen ? 'bg-mint-100 text-forest-800' : 'bg-ivory-200 text-charcoal-700')}>
                       {!s.isActive ? 'Suspended' : s.isOpen ? 'Open' : 'Closed'}
                     </span>
                   </td>
@@ -113,7 +113,7 @@ function ShopDetail({ id }: { id: string }) {
           </Link>
         }
       />
-      {!shop.isActive && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-tomato-500">Suspended: its products are hidden and it can’t take orders.</p>}
+      {!shop.isActive && <p className="mb-4 rounded-2xl bg-tomato-100 p-3 text-sm font-semibold text-error-600">Suspended: its products are hidden and it can’t take orders.</p>}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat tone="lime" label="Owed to shop" value={formatINR(t.balance)} hint="Earned minus paid" />
         <Stat label="Shop earned" value={formatINR(t.earned)} hint={`${t.deliveredOrders} delivered`} />

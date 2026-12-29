@@ -46,7 +46,7 @@ export function StockAlertButton({ variantId, label, className }: { variantId: s
     <div className={cn('w-full space-y-3', className)}>
       {waiting ? (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-mint-50 px-4 py-3 text-sm font-bold text-forest-800" data-testid="stock-alert-on" aria-live="polite">
-          <BellRing className="size-5 text-leaf-600" />
+          <BellRing className="size-5 text-forest-600" />
           <span className="flex-1">We’ll alert you the moment {label} is back.</span>
           <button type="button" className="text-charcoal-500 underline underline-offset-2" disabled={toggle.isPending} onClick={() => toggle.mutate()}>
             Cancel

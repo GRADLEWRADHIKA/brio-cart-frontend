@@ -119,7 +119,7 @@ function Shell() {
           <button type="button" onClick={() => logout.mutate()} className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-bold text-ivory-50/75 hover:bg-white/10">
             <LogOut className="size-4" /> Sign out
           </button>
-          <p className="truncate px-4 pt-2 text-xs text-ivory-50/50">{user?.name}</p>
+          <p className="truncate px-4 pt-2 text-xs text-ivory-50/65">{user?.name}</p>
         </div>
       </aside>
       {open && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setOpen(false)} />}
@@ -135,7 +135,7 @@ function Shell() {
           <ErrorBoundary resetKey={loc.pathname}>
             <Suspense
               fallback={
-                <div className="grid min-h-[40vh] place-items-center text-leaf-600">
+                <div className="grid min-h-[40vh] place-items-center text-forest-600">
                   <Spinner className="size-7" />
                 </div>
               }

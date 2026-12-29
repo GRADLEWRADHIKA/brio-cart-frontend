@@ -48,9 +48,9 @@ export function RailTitle({ title, href, id, linkLabel = 'See All' }: { title: s
 
 /* ---------------- Three promo cards at the top ---------------- */
 const PROMO_STYLES = [
-  { bg: 'bg-gradient-to-br from-[#fdf3d9] to-[#fbe7b8]', title: 'text-forest-900', cta: 'bg-forest-800 text-white' },
-  { bg: 'bg-gradient-to-br from-[#e3f4e6] to-[#c9e9cf]', title: 'text-forest-900', cta: 'bg-forest-800 text-white' },
-  { bg: 'bg-gradient-to-br from-[#fde9da] to-[#fbd5bd]', title: 'text-[#5c1d14]', cta: 'bg-[#8a2a1c] text-white' },
+  { bg: 'bg-gradient-to-br from-turmeric-100 to-lime-200', title: 'text-forest-900', cta: 'bg-forest-800 text-white' },
+  { bg: 'bg-gradient-to-br from-mint-100 to-mint-200', title: 'text-forest-900', cta: 'bg-forest-800 text-white' },
+  { bg: 'bg-gradient-to-br from-peach-100 to-marigold-100', title: 'text-kumkum-800', cta: 'bg-kumkum-700 text-white' },
 ];
 
 interface Promo {
@@ -148,7 +148,7 @@ const ICON_ART: Array<{ match: RegExp; Icon: LucideIcon }> = [
   { match: /festiv|diwali|holi/, Icon: PartyPopper },
   { match: /personal|care|beauty/, Icon: Sparkles },
 ];
-const TILE_BG = ['bg-[#f6efe9]', 'bg-[#fbe9ec]', 'bg-[#e8f1f8]', 'bg-[#f4ece3]', 'bg-[#f7ece4]', 'bg-[#e7efe9]', 'bg-[#f6efe2]', 'bg-[#efeaf6]'];
+const TILE_BG = ['bg-peach-100', 'bg-berry-100', 'bg-sky-100', 'bg-peach-100', 'bg-peach-100', 'bg-mint-50', 'bg-turmeric-100', 'bg-berry-100'];
 
 export function PopularCategories() {
   const { data: categories, isLoading } = useCategories();
@@ -192,10 +192,10 @@ export function PopularCategories() {
 /* ---------------- Four promise tiles ---------------- */
 export function PromiseTiles() {
   const items = [
-    { title: 'Quality-focused selection', body: 'Produce is sorted and cleaned before packing.', Icon: PackageCheck, bg: 'from-[#2f8a5b] to-[#bfe3c9]', text: 'text-white', sub: 'text-white/85', art: 'bg-white/20 text-white' },
-    { title: 'Everyday affordability', body: 'Transparent, mandi-linked prices you can trust.', Icon: IndianRupee, bg: 'from-[#ee8a9a] to-[#fcd9df]', text: 'text-white', sub: 'text-white/85', art: 'bg-white/25 text-white' },
-    { title: 'Convenient local shopping', body: 'A neighbourhood service for your daily needs.', Icon: Store, bg: 'from-[#fbe27a] to-[#fdf3c8]', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-[#8a6400]' },
-    { title: 'Customer-focused service', body: 'Real support from a team that cares.', Icon: Headphones, bg: 'from-[#8cc4f0] to-[#dcecfa]', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-[#1e4f78]' },
+    { title: 'Quality-focused selection', body: 'Produce is sorted and cleaned before packing.', Icon: PackageCheck, bg: 'from-mint-200 to-mint-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-forest-700' },
+    { title: 'Everyday affordability', body: 'Transparent, mandi-linked prices you can trust.', Icon: IndianRupee, bg: 'from-marigold-100 to-peach-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-marigold-700' },
+    { title: 'Convenient local shopping', body: 'A neighbourhood service for your daily needs.', Icon: Store, bg: 'from-lime-200 to-turmeric-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-turmeric-800' },
+    { title: 'Customer-focused service', body: 'Real support from a team that cares.', Icon: Headphones, bg: 'from-sky-100 to-sky-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-info-600' },
   ];
   return (
     <section className="container-page pt-14 sm:pt-16" aria-label="Why Brio Cart">
@@ -217,9 +217,9 @@ export function PromiseTiles() {
 /* ---------------- How it works ---------------- */
 export function HowItWorksSteps() {
   const steps = [
-    { n: '01', title: 'Choose your groceries', body: 'Browse vegetables, fruits, dairy and essentials.', Icon: ShoppingBasket, bg: 'bg-[#eef8f0] border-[#cfe9d6]', num: 'bg-[#d4efdc] text-forest-800', art: 'text-leaf-600' },
-    { n: '02', title: 'Add products to your cart', body: 'Pick the pack size you need. Your cart is saved, even if you close the app.', Icon: ShoppingCart, bg: 'bg-[#fff4ec] border-[#fadfcb]', num: 'bg-[#fde3d0] text-[#b4501e]', art: 'text-[#d9822b]' },
-    { n: '03', title: 'Confirm your order', body: 'Choose your area and morning slot, pay by cash or UPI when it arrives.', Icon: CircleCheckBig, bg: 'bg-[#eef5fd] border-[#d4e5f7]', num: 'bg-[#d8e8f9] text-[#1e4f78]', art: 'text-[#2b6cb0]' },
+    { n: '01', title: 'Choose your groceries', body: 'Browse vegetables, fruits, dairy and essentials.', Icon: ShoppingBasket, bg: 'bg-mint-50 border-mint-200', num: 'bg-mint-100 text-forest-800', art: 'text-forest-600' },
+    { n: '02', title: 'Add products to your cart', body: 'Pick the pack size you need. Your cart is saved, even if you close the app.', Icon: ShoppingCart, bg: 'bg-peach-100 border-marigold-100', num: 'bg-peach-100 text-marigold-700', art: 'text-marigold-500' },
+    { n: '03', title: 'Confirm your order', body: 'Choose your area and morning slot, pay by cash or UPI when it arrives.', Icon: CircleCheckBig, bg: 'bg-sky-100 border-sky-100', num: 'bg-sky-100 text-info-600', art: 'text-info-600' },
   ];
   return (
     <section className="container-page pt-14 sm:pt-16" aria-labelledby="how-title">
@@ -237,7 +237,7 @@ export function HowItWorksSteps() {
               <span className={cn('grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold', num)}>{n}</span>
               <div className="min-w-0 flex-1">
                 <h3 className="font-sans text-base font-bold leading-snug tracking-tight text-charcoal-900">{title}</h3>
-                <p className="mt-1.5 text-sm text-charcoal-500">{body}</p>
+                <p className="mt-1.5 text-sm text-charcoal-700">{body}</p>
               </div>
               <Icon aria-hidden className={cn('size-10 shrink-0 self-center', art)} strokeWidth={1.5} />
             </li>
@@ -257,7 +257,7 @@ export function DeliveryAreas() {
   const areas = data?.areas ?? [];
   return (
     <section className="container-page pt-14 sm:pt-16" aria-labelledby="areas-title">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#f3f9ee] via-[#eef7ea] to-[#e4f2df]">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-mint-50 via-mint-50 to-mint-100">
         <div className="relative z-10 grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:p-12">
           <div>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-mint-100 px-3 py-1 text-xs font-bold text-forest-800">
@@ -271,10 +271,10 @@ export function DeliveryAreas() {
               {areas.map((a) => (
                 <li key={a.id} className="flex items-center gap-3 rounded-full border border-line bg-white px-4 py-2.5 shadow-sm">
                   <span className="grid size-6 place-items-center rounded-full bg-mint-100">
-                    <MapPin className="size-3.5 text-leaf-600" />
+                    <MapPin className="size-3.5 text-forest-600" />
                   </span>
                   <span className="text-sm font-semibold">{a.name}</span>
-                  {a.pincode && <span className="ml-auto text-xs tabular-nums text-charcoal-400">{a.pincode}</span>}
+                  {a.pincode && <span className="ml-auto text-xs tabular-nums text-charcoal-500">{a.pincode}</span>}
                 </li>
               ))}
             </ul>
@@ -283,10 +283,10 @@ export function DeliveryAreas() {
             <svg viewBox="0 0 400 320" className="absolute inset-0 size-full drop-shadow-xl" preserveAspectRatio="xMidYMid meet">
               <path
                 d="M60 70C90 30 170 20 230 30s120 10 150 60 10 90-10 130-20 70-80 80-120 10-170-10-80-50-90-100 20-80 30-120Z"
-                fill="#3fa34d"
+                fill="var(--color-leaf-500)"
               />
-              <path d="M60 70C90 30 170 20 230 30s120 10 150 60" fill="none" stroke="#6cc070" strokeWidth="10" strokeLinecap="round" opacity=".55" />
-              <path d="M40 270C110 240 180 280 250 250S350 200 390 230" fill="none" stroke="#7fd3c9" strokeWidth="12" strokeLinecap="round" opacity=".8" />
+              <path d="M60 70C90 30 170 20 230 30s120 10 150 60" fill="none" stroke="var(--color-leaf-500)" strokeWidth="10" strokeLinecap="round" opacity=".55" />
+              <path d="M40 270C110 240 180 280 250 250S350 200 390 230" fill="none" stroke="var(--color-leaf-500)" strokeWidth="12" strokeLinecap="round" opacity=".8" />
             </svg>
             <p className="absolute left-[48%] top-[50%] -translate-x-1/2 -translate-y-1/2 font-sans text-3xl font-bold text-white drop-shadow sm:text-4xl">Lucknow</p>
             {areas.map((a, i) => (
@@ -332,10 +332,10 @@ export function SupportStrip() {
 /* ---------------- Feature strip used under product listings ---------------- */
 export function TrustStrip() {
   const items = [
-    { Icon: Truck, title: 'Fresh & Farm-Direct', body: 'Sourced from trusted farms.', bg: 'bg-[#eef8f0]', ic: 'bg-[#d4efdc] text-forest-800' },
-    { Icon: PackageCheck, title: 'Quality Assured', body: 'Cleaned, sorted and packed with care.', bg: 'bg-[#fdeef0]', ic: 'bg-[#fbd9de] text-tomato-500' },
-    { Icon: IndianRupee, title: 'Everyday Low Prices', body: 'Great value for daily needs.', bg: 'bg-[#fff8e3]', ic: 'bg-[#fdecb5] text-[#b07d00]' },
-    { Icon: CalendarClock, title: 'Next-Morning Delivery', body: 'Order by 12 AM for next-day delivery.', bg: 'bg-[#eef5fd]', ic: 'bg-[#d8e8f9] text-[#2b6cb0]' },
+    { Icon: Truck, title: 'Fresh & Farm-Direct', body: 'Sourced from trusted farms.', bg: 'bg-mint-50', ic: 'bg-mint-100 text-forest-800' },
+    { Icon: PackageCheck, title: 'Quality Assured', body: 'Cleaned, sorted and packed with care.', bg: 'bg-berry-100', ic: 'bg-berry-100 text-tomato-500' },
+    { Icon: IndianRupee, title: 'Everyday Low Prices', body: 'Great value for daily needs.', bg: 'bg-turmeric-100', ic: 'bg-lime-200 text-turmeric-800' },
+    { Icon: CalendarClock, title: 'Next-Morning Delivery', body: 'Order by 12 AM for next-day delivery.', bg: 'bg-sky-100', ic: 'bg-sky-100 text-info-600' },
   ];
   return (
     <ul className="grid gap-3 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -346,7 +346,7 @@ export function TrustStrip() {
           </span>
           <span>
             <span className="block text-sm font-bold text-charcoal-900">{title}</span>
-            <span className="block text-xs text-charcoal-500">{body}</span>
+            <span className="block text-xs text-charcoal-700">{body}</span>
           </span>
         </li>
       ))}
