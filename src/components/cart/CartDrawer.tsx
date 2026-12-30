@@ -38,8 +38,8 @@ export function CartDrawer() {
         aria-label="Your cart"
         tabIndex={-1}
         className={cn(
-          'safe-bottom absolute inset-y-0 right-0 flex w-full max-w-[26rem] flex-col bg-ivory-50 shadow-2xl outline-none transition-transform duration-500 ease-out-expo',
-          open ? 'translate-x-0' : 'translate-x-full',
+          'safe-bottom absolute inset-y-0 right-0 flex w-full max-w-[26rem] flex-col bg-ivory-50 outline-none transition-transform duration-500 ease-out-expo',
+          open ? 'translate-x-0 shadow-2xl' : 'translate-x-full',
         )}
       >
         <header className="safe-top flex items-center justify-between border-b border-line px-5 py-4">

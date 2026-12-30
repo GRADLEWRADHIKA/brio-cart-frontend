@@ -33,8 +33,8 @@ import { cn } from '@/utils';
 export function RailTitle({ title, href, id, linkLabel = 'See All' }: { title: string; href?: string; id?: string; linkLabel?: string }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-4">
-      <h2 id={id} className="flex items-center gap-2.5 font-sans text-xl font-bold tracking-tight text-charcoal-900 sm:text-[1.6rem]">
-        <span aria-hidden className="h-6 w-1 rounded-full bg-forest-800" />
+      <h2 id={id} className="flex items-center gap-2.5 font-display text-2xl font-medium text-forest-900 sm:text-[2rem]">
+        <span aria-hidden className="size-2 rotate-45 bg-turmeric-400" />
         {title}
       </h2>
       {href && (
@@ -192,10 +192,10 @@ export function PopularCategories() {
 /* ---------------- Four promise tiles ---------------- */
 export function PromiseTiles() {
   const items = [
-    { title: 'Quality-focused selection', body: 'Produce is sorted and cleaned before packing.', Icon: PackageCheck, bg: 'from-mint-200 to-mint-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-forest-700' },
-    { title: 'Everyday affordability', body: 'Transparent, mandi-linked prices you can trust.', Icon: IndianRupee, bg: 'from-marigold-100 to-peach-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-marigold-700' },
-    { title: 'Convenient local shopping', body: 'A neighbourhood service for your daily needs.', Icon: Store, bg: 'from-lime-200 to-turmeric-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-turmeric-800' },
-    { title: 'Customer-focused service', body: 'Real support from a team that cares.', Icon: Headphones, bg: 'from-sky-100 to-sky-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-info-600' },
+    { title: 'Quality-focused selection', body: 'Every order is checked and packed with care.', Icon: PackageCheck, bg: 'from-mint-200 to-mint-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-forest-700' },
+    { title: 'Everyday affordability', body: 'Clear prices per pack. What you see is what you pay.', Icon: IndianRupee, bg: 'from-marigold-100 to-peach-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-marigold-700' },
+    { title: 'One place for everything', body: 'Chocolates, mithai, masala, atta and more.', Icon: Store, bg: 'from-lime-200 to-turmeric-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-turmeric-800' },
+    { title: 'Customer-focused service', body: 'Real support from a team that cares.', Icon: Headphones, bg: 'from-tomato-100 to-peach-100', text: 'text-forest-900', sub: 'text-charcoal-700', art: 'bg-white/50 text-kumkum-700' },
   ];
   return (
     <section className="container-page pt-14 sm:pt-16" aria-label="Why Brio Cart">
@@ -217,9 +217,9 @@ export function PromiseTiles() {
 /* ---------------- How it works ---------------- */
 export function HowItWorksSteps() {
   const steps = [
-    { n: '01', title: 'Choose your groceries', body: 'Browse vegetables, fruits, dairy and essentials.', Icon: ShoppingBasket, bg: 'bg-mint-50 border-mint-200', num: 'bg-mint-100 text-forest-800', art: 'text-forest-600' },
+    { n: '01', title: 'Choose your favourites', body: 'Browse chocolates, mithai, masala, atta and more.', Icon: ShoppingBasket, bg: 'bg-mint-50 border-mint-200', num: 'bg-mint-100 text-forest-800', art: 'text-forest-600' },
     { n: '02', title: 'Add products to your cart', body: 'Pick the pack size you need. Your cart is saved, even if you close the app.', Icon: ShoppingCart, bg: 'bg-peach-100 border-marigold-100', num: 'bg-peach-100 text-marigold-700', art: 'text-marigold-500' },
-    { n: '03', title: 'Confirm your order', body: 'Choose your area and morning slot, pay by cash or UPI when it arrives.', Icon: CircleCheckBig, bg: 'bg-sky-100 border-sky-100', num: 'bg-sky-100 text-info-600', art: 'text-info-600' },
+    { n: '03', title: 'Confirm your order', body: 'Add your address, choose how to pay, and we take it from there.', Icon: CircleCheckBig, bg: 'bg-tomato-100 border-tomato-100', num: 'bg-white/60 text-kumkum-700', art: 'text-kumkum-700' },
   ];
   return (
     <section className="container-page pt-14 sm:pt-16" aria-labelledby="how-title">
@@ -229,7 +229,7 @@ export function HowItWorksSteps() {
           How it works <span className="h-px w-8 bg-charcoal-700" />
         </p>
         <h2 id="how-title" className="relative mt-3 max-w-xl font-display text-3xl font-semibold leading-tight text-forest-900 sm:text-[2.6rem]">
-          Three Easy Steps to a <em className="italic">Fresher Morning</em>
+          Three easy steps to <em className="italic">something delicious</em>
         </h2>
         <ol className="relative mt-8 grid gap-4 md:grid-cols-3">
           {steps.map(({ n, title, body, Icon, bg, num, art }) => (
@@ -252,11 +252,11 @@ export function HowItWorksSteps() {
 // Schematic positions on the drawn map (not geographic).
 const PINS = ['left-[38%] top-[26%]', 'left-[62%] top-[14%]', 'left-[84%] top-[38%]', 'left-[24%] top-[58%]', 'left-[76%] top-[72%]', 'left-[44%] top-[80%]', 'left-[56%] top-[40%]', 'left-[30%] top-[40%]'];
 
-export function DeliveryAreas() {
+export function DeliveryAreas({ bare }: { bare?: boolean } = {}) {
   const { data } = useStoreInfo();
   const areas = data?.areas ?? [];
   return (
-    <section className="container-page pt-14 sm:pt-16" aria-labelledby="areas-title">
+    <section className={cn('pt-14 sm:pt-16', !bare && 'container-page')} aria-labelledby="areas-title">
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-mint-50 via-mint-50 to-mint-100">
         <div className="relative z-10 grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:p-12">
           <div>

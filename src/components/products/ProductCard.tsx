@@ -52,13 +52,13 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
   return (
     <article
       className={cn(
-        'group relative flex flex-col rounded-2xl border border-line bg-white p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-mint-200 hover:shadow-lift',
+        'group relative flex flex-col rounded-2xl border border-line bg-white p-2.5 transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-lime-300 hover:shadow-lift',
         (!product.inStock || away) && !unpriced && 'opacity-80',
         className,
       )}
       data-testid="product-card"
     >
-      <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1">
+      <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-col items-start gap-1">
         {isBestSeller(product) && <BestSellerBadge />}
         {off > 0 && <span className="rounded-full bg-tomato-500 px-2 py-0.5 text-[0.66rem] font-extrabold text-ivory-50">{off}% OFF</span>}
         {away ? (
@@ -70,16 +70,16 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
         )}
         {variant.lowStock !== null && product.inStock && <span className="rounded-full bg-turmeric-100 px-2 py-0.5 text-[0.66rem] font-extrabold text-turmeric-800">Only {variant.lowStock} left</span>}
       </div>
-      <WishlistButton product={product} className="absolute right-2 top-2 z-10 bg-transparent shadow-none backdrop-blur-0" />
+      <WishlistButton product={product} className="absolute right-3.5 top-3.5 z-10" />
 
-      <Link to={href} className="mt-5 block" aria-label={`${product.name}, view details`}>
-        <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-xl bg-ivory-200">
+      <Link to={href} className="block" aria-label={`${product.name}, view details`}>
+        <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-xl bg-ivory-200">
           <ProductImage
             src={product.imageUrl}
             alt={product.name}
             eager={eager}
             className="size-full"
-            imgClassName={cn('object-contain! produce-blend transition-transform duration-700 ease-out group-hover:scale-[1.06]', ((!product.inStock && !unpriced) || away) && 'grayscale')}
+            imgClassName={cn('produce-blend transition-transform duration-[1.1s] ease-out-expo group-hover:scale-[1.08]', ((!product.inStock && !unpriced) || away) && 'grayscale')}
           />
         </div>
       </Link>
@@ -194,8 +194,8 @@ export const ProductCard = memo(function ProductCard({ product, eager, className
 
 export function ProductCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-line bg-white p-3" aria-hidden>
-      <div className="skeleton mt-5 aspect-[4/3] rounded-xl" />
+    <div className="rounded-2xl border border-line bg-white p-2.5" aria-hidden>
+      <div className="skeleton aspect-square rounded-xl" />
       <div className="flex flex-col items-center space-y-2 px-1.5 pb-1 pt-3">
         <div className="skeleton h-4 w-3/5" />
         <div className="skeleton h-3 w-2/5" />

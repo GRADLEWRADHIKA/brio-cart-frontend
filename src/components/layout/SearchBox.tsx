@@ -17,7 +17,7 @@ function useDebounced<T>(value: T, ms = 220) {
   return v;
 }
 
-const HINTS = ['aloo', 'paneer', 'doodh', 'palak', 'kinnaur apple', 'mushroom'];
+const HINTS = ['chocolate', 'laddu', 'garam masala', 'papdi', 'besan', 'achar'];
 
 /** Search with live suggestions (combobox pattern), supports English, Hinglish and Hindi. */
 export function SearchBox({ className, autoFocus, onDone, variant = 'header' }: { className?: string; autoFocus?: boolean; onDone?: () => void; variant?: 'header' | 'sheet' }) {
@@ -95,7 +95,7 @@ export function SearchBox({ className, autoFocus, onDone, variant = 'header' }: 
               setActive((a) => Math.max(a - 1, -1));
             } else if (e.key === 'Escape') setOpen(false);
           }}
-          placeholder={variant === 'header' ? 'Search for fruits, vegetables and more...' : `Search “${HINTS[hint]}”, fruits, dairy…`}
+          placeholder={variant === 'header' ? 'Search chocolates, masala, atta...' : `Search “${HINTS[hint]}”, atta, laddu…`}
           aria-label="Search groceries"
           role="combobox"
           aria-expanded={open && items.length > 0}
