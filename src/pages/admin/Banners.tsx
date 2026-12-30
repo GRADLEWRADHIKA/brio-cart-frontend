@@ -10,7 +10,7 @@ import { categoryOptions } from '@/utils/categories';
 import { cn, formatDate } from '@/utils';
 
 const THEMES = [
-  { value: 'forest', label: 'Forest green', swatch: 'bg-forest-900' },
+  { value: 'forest', label: 'Cocoa brown', swatch: 'bg-forest-900' },
   { value: 'lime', label: 'Lime', swatch: 'bg-lime-300' },
   { value: 'tomato', label: 'Tomato red', swatch: 'bg-tomato-500' },
   { value: 'turmeric', label: 'Turmeric', swatch: 'bg-turmeric-100' },

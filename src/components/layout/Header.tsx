@@ -206,7 +206,7 @@ function TopStrip() {
           <span className="truncate">
             {threshold > 0 ? <>Free delivery on orders above {formatINR(threshold)}</> : 'Delivering all over India'}
             <span className="hidden sm:inline">
-              <span className="mx-2 text-ivory-50/60">|</span>Fresh Products. Better Life.
+              <span className="mx-2 text-ivory-50/60">|</span>Handmade · Grocery · Fresh
             </span>
           </span>
         </p>
@@ -226,7 +226,7 @@ function TopStrip() {
   );
 }
 
-/** The green Fresh strip (announcement + next-morning cut-off). Shown only in the Fresh section. */
+/** The Fresh strip (announcement + next-morning cut-off). Shown only in the Fresh section. */
 function AnnouncementBar() {
   const fresh = useOnFreshPage();
   return fresh ? <FreshStrip /> : null;

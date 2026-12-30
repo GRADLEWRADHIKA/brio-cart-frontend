@@ -242,7 +242,7 @@ export function WhatsAppCta() {
               <button
                 type="button"
                 onClick={() => openExternal(buildWhatsAppUrl(whatsapp, 'Hello Brio Cart, I would like to place an order:\n'))}
-                className="inline-flex h-14 items-center gap-2.5 rounded-full bg-leaf-600 px-7 font-bold text-white shadow-[0_14px_30px_-12px_rgb(85_121_74/0.9)] transition hover:bg-forest-600"
+                className="inline-flex h-14 items-center gap-2.5 rounded-full bg-leaf-600 px-7 font-bold text-white shadow-[0_14px_30px_-12px_rgb(138_90_28/0.9)] transition hover:bg-forest-600"
               >
                 <WhatsAppIcon className="size-5" /> Chat on WhatsApp
               </button>

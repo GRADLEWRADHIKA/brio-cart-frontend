@@ -28,7 +28,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchAutoHide: false, // hidden by the app once the UI is ready (src/native/native.ts)
       launchShowDuration: 3000,
-      backgroundColor: '#1c3527',
+      backgroundColor: '#2e1c10',
       showSpinner: false,
       androidScaleType: 'CENTER_CROP',
       splashFullScreen: false,
@@ -40,7 +40,7 @@ const config: CapacitorConfig = {
     },
     StatusBar: {
       style: 'DARK',
-      backgroundColor: '#1c3527',
+      backgroundColor: '#2e1c10',
     },
     Keyboard: {
       resize: 'body',

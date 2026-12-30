@@ -2,28 +2,28 @@
 
 /* ------------------------------------------------------------------
    Brio Cart design system
-   "Haldi & Mitti": leaf green, ghee gold, kumkum maroon, clay, cocoa ink and
+   "Haldi & Mitti", without green: cocoa brown, ghee gold, wine maroon and
    handmade-paper ivory. Every colour lives here; components only use tokens.
-   lime-* is the ghee gold and mint-* the sage of the guide (old names kept).
+   Old names kept: forest-* is cocoa, leaf-* caramel, mint-* cream, lime-* gold.
    ------------------------------------------------------------------ */
 @theme {
   --font-display: 'Fraunces Variable', 'Noto Serif Devanagari', Georgia, serif;
   --font-sans: 'Manrope Variable', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-deva: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
 
-  --color-forest-950: #13231a;
-  --color-forest-900: #1c3527;
-  --color-forest-800: #25432f;
-  --color-forest-700: #30523a;
-  --color-forest-600: #43684b;
-  --color-leaf-600: #55794a;
-  --color-leaf-500: #6f8f5e;
-  --color-leaf-400: #93ad83;
+  --color-forest-950: #1c110a;
+  --color-forest-900: #2e1c10;
+  --color-forest-800: #4a2d17;
+  --color-forest-700: #633e1f;
+  --color-forest-600: #7c532a;
+  --color-leaf-600: #8a5a1c;
+  --color-leaf-500: #a87530;
+  --color-leaf-400: #cfa766;
   --color-lime-300: #e8be5e;
   --color-lime-200: #f4dfa8;
-  --color-mint-200: #dde3cc;
-  --color-mint-100: #eaeedd;
-  --color-mint-50: #f4f5ea;
+  --color-mint-200: #ecd9b8;
+  --color-mint-100: #f5e8d0;
+  --color-mint-50: #fbf4e6;
   --color-ivory-50: #fcf9f2;
   --color-ivory-100: #f7f1e4;
   --color-ivory-200: #efe6d2;
@@ -44,8 +44,9 @@
   --color-berry-100: #f3dfe4;
   --color-sky-100: #e4ebee;
   --color-peach-100: #f9e7d8;
-  --color-kumkum-700: #7e2a1e;
-  --color-kumkum-800: #63201a;
+  --color-kumkum-700: #7a0f1e;
+  --color-kumkum-800: #5a0a16;
+  --color-kumkum-900: #3d0610;
 
   /* Gold tint, and text shades that stay readable on the tints above */
   --color-lime-100: #faefd3;
@@ -69,8 +70,8 @@
   --radius-3xl: 2rem;
 
   --shadow-soft: 0 1px 2px rgb(42 33 25 / 0.05), 0 4px 16px -4px rgb(42 33 25 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(42 33 25 / 0.05), 0 18px 40px -12px rgb(28 53 39 / 0.2);
-  --shadow-plate: 0 30px 60px -20px rgb(19 35 26 / 0.5), 0 8px 18px -8px rgb(19 35 26 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(42 33 25 / 0.05), 0 18px 40px -12px rgb(46 28 16 / 0.2);
+  --shadow-plate: 0 30px 60px -20px rgb(28 17 10 / 0.5), 0 8px 18px -8px rgb(28 17 10 / 0.3);
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -84,6 +85,16 @@
   --animate-sway: sway 4s ease-in-out infinite;
   --animate-flicker: flicker 2.4s ease-in-out infinite;
 
+  --animate-ken: ken 16s ease-in-out infinite alternate;
+  --animate-gold: gold 5s linear infinite;
+
+  @keyframes ken {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+  @keyframes gold {
+    to { background-position: -200% 0; }
+  }
   @keyframes float {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
     50% { transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 2deg)); }
@@ -185,6 +196,50 @@
     @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-kumkum-700 font-bold text-ivory-50 transition hover:bg-kumkum-800 active:scale-[0.98] disabled:bg-ivory-200 disabled:text-charcoal-700;
   }
 
+  /* A light that sweeps across the main buttons on hover. */
+  .btn-buy, .btn-solid, .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-buy::after, .btn-solid::after, .sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 236 190 / 0.45) 50%, transparent 65%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .btn-buy:hover::after, .btn-solid:hover::after, .sheen:hover::after, .group:hover .sheen::after {
+    transform: translateX(110%);
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+
+  /* Gold lettering with a slow moving shine (dark backgrounds only). */
+  .gold-text {
+    background: linear-gradient(100deg, #e8be5e 0%, #fbe9b8 25%, #e8be5e 50%, #fbe9b8 75%, #e8be5e 100%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-gold;
+  }
+
+  /* Scroll reveal: <Reveal> adds .is-in when the block comes into view; --i staggers children. */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: opacity 0.8s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Category arches */
+  .arch {
+    border-radius: 999px 999px 1.5rem 1.5rem;
+  }
+
   .eyebrow {
     @apply inline-flex items-center gap-2 text-[0.72rem] font-extrabold uppercase tracking-[0.18em];
   }
@@ -247,7 +302,7 @@
   height: 44px;
   border-radius: 9999px;
   border: 3px solid var(--color-white);
-  box-shadow: 0 10px 24px -8px rgb(4 20 12 / 0.55);
+  box-shadow: 0 10px 24px -8px rgb(28 17 10 / 0.55);
 }
 .brio-pin.is-store {
   background: var(--color-forest-800);
@@ -280,6 +335,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
   *,
   *::before,
   *::after {

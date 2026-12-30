@@ -233,7 +233,8 @@ export function VideoPanel({ video, eyebrow, title, text, compact }: { video: { 
 }
 
 /* ---------------- Recommended for you ---------------- */
-export function RecommendedRail() {
+/** `hide` leaves one section out (the home page shows Fresh only on request). */
+export function RecommendedRail({ hide }: { hide?: Section }) {
   const answers = usePrefs((s) => s.answers);
   const setPrefsOpen = useUi((s) => s.setPrefsOpen);
   const prefParams = usePreferenceParams();
@@ -255,7 +256,8 @@ export function RecommendedRail() {
       </section>
     );
   }
-  if (!q.isLoading && !q.data?.length) return null;
+  const items = q.data?.filter((p) => p.section !== hide);
+  if (!q.isLoading && !items?.length) return null;
   return (
     <section className="pt-12 sm:pt-14" aria-labelledby="rec-h">
       <div className="container-page flex items-center justify-between gap-3">
@@ -271,7 +273,7 @@ export function RecommendedRail() {
                 <ProductCardSkeleton />
               </div>
             ))
-          : q.data!.map((p) => (
+          : items!.map((p) => (
               <div key={p.id} className="w-[46%] shrink-0 snap-start sm:w-[14.5rem] lg:w-[calc((min(100vw,1280px)-4rem-4rem)/5)]">
                 <ProductCard product={p} className="h-full" />
               </div>

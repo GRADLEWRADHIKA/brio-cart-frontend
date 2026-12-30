@@ -67,7 +67,7 @@ function SettingsForm({ initial, status }: { initial: AdminSettings; status: Omi
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="Store name" {...register('storeName')} error={fields?.storeName} />
           <TextField label="Tagline" {...register('tagline')} />
-          <TextField label="Announcement bar" {...register('announcement')} className="sm:col-span-2" hint="The green strip at the top of Fresh pages." />
+          <TextField label="Announcement bar" {...register('announcement')} className="sm:col-span-2" hint="The strip at the top of Fresh pages." />
           <TextField label="WhatsApp number" {...register('whatsappNumber')} error={fields?.whatsappNumber} hint="Used for all “Order on WhatsApp” buttons." />
           <TextField label="Support phone" {...register('supportPhone')} error={fields?.supportPhone} />
           <TextField label="Support email" optional {...register('supportEmail')} />
@@ -273,7 +273,7 @@ function CampaignForm({ c, onDone }: { c?: AdminCampaign; onDone: () => void }) 
       <TextField label="Internal title" {...register('title')} error={fields?.title} />
       <SelectField label="Theme" {...register('theme')}>
         <option value="festive">Festive (marigold & diya)</option>
-        <option value="fresh">Fresh (green)</option>
+        <option value="fresh">Fresh</option>
       </SelectField>
       <TextAreaField label="Headline" rows={2} {...register('headline')} error={fields?.headline} className="sm:col-span-2" />
       <TextAreaField label="Supporting copy" optional rows={2} {...register('subcopy')} className="sm:col-span-2" />
