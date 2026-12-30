@@ -41,7 +41,7 @@ export function FrontHero() {
         <SearchBox />
       </div>
       <div {...parallax} className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_50%_18%,var(--color-kumkum-700)_0,var(--color-kumkum-800)_10rem,var(--color-kumkum-900)_100%)] md:bg-[radial-gradient(circle_at_76%_48%,var(--color-kumkum-700)_0,var(--color-kumkum-800)_20rem,var(--color-kumkum-900)_100%)] text-white">
-        <span aria-hidden className="absolute -left-32 -top-32 size-96 rounded-full bg-lime-300/10 blur-3xl" />
+        <span aria-hidden className="absolute hidden -left-32 -top-32 size-96 rounded-full bg-lime-300/10 blur-3xl md:block" />
         <img src="/media/p-chocolate.webp" alt="" className="pointer-events-none absolute -left-8 bottom-6 hidden w-28 animate-float-slow opacity-90 blur-[2px] [--r:-14deg] lg:block" />
         <div className="relative z-10 grid items-center gap-2 p-6 pb-4 sm:p-10 md:grid-cols-[1.15fr_1fr] md:gap-4 lg:px-12 lg:py-8">
           <div className="lg:pl-8">
