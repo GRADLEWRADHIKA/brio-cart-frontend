@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useEffect, type ReactNode } from 'react';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { formatINR } from '@shared/core';
+import { SupportTopics } from '@/components/support/SupportTopics';
 import { useContact, useStoreInfo } from '@/hooks/useStoreInfo';
 
 function Prose({ children }: { children: ReactNode }) {
@@ -12,7 +13,6 @@ function Help() {
   const { whatsapp, phoneDisplay, email } = useContact();
   const { data } = useStoreInfo();
   const s = data?.settings;
-  const topics = ['Delivery & timings', 'Order status / changes', 'Item request', 'Payment & billing', 'Bulk / wholesale order'];
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -27,19 +27,7 @@ function Help() {
           </a>
         )}
       </div>
-      <section className="mt-8 rounded-2xl bg-mint-50 p-6">
-        <h2 className="flex items-center gap-2 font-display text-2xl font-semibold text-forest-900"><MessageCircle className="size-5" /> Questions or support</h2>
-        <p className="mt-2 text-charcoal-700">
-          Call or WhatsApp us on <span className="select-all font-bold text-forest-800">{phoneDisplay}</span> about:
-        </p>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {topics.map((label) => (
-            <li key={label} className="rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold text-charcoal-700">
-              {label}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SupportTopics />
       <section id="about" className="mt-8 scroll-mt-40 rounded-2xl border border-line bg-white p-6">
         <h2 className="font-display text-2xl font-semibold text-forest-900">About Brio Cart</h2>
         <p className="mt-2 text-charcoal-700">
