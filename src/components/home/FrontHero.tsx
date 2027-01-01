@@ -35,8 +35,8 @@ export function FrontHero() {
   const parallax = useParallax();
   const rise = 'animate-fade-up';
   return (
-    <section className="container-page pt-5 sm:pt-6" aria-labelledby="front-title">
-      <div className="mb-4 space-y-3 md:hidden">
+    <section className="container-page pt-2 md:pt-6" aria-labelledby="front-title">
+      <div className="mb-3 space-y-1.5 md:hidden">
         <LocationPicker />
         <SearchBox />
       </div>
@@ -99,11 +99,12 @@ function HeroArt({ image }: { image: string | null }) {
   }
   return (
     <div
-      className="relative mx-auto aspect-square w-full max-w-[16.5rem] animate-fade-up transition-transform duration-700 ease-out-expo max-md:order-first max-md:-mb-2 max-md:-mt-5 sm:max-w-[24rem] md:max-w-[36rem]"
+      className="relative mx-auto aspect-square w-full max-w-[16.5rem] animate-fade-up transition-transform duration-700 ease-out-expo max-md:order-first max-md:-mb-2 max-md:-mt-10 sm:max-w-[24rem] md:max-w-[36rem]"
       style={{ animationDelay: '150ms', translate: 'calc(var(--px, 0) * -22px) calc(var(--py, 0) * -14px)' }}
     >
       <LoopFilm
         eager
+        plain
         src="/media/hero-loop.mp4"
         poster="/media/hero-loop.webp"
         label="Chocolates, laddu and masala"

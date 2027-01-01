@@ -57,9 +57,10 @@ export function PremiumTitle({ id, eyebrow, title, text, center, light, action }
 /* ---------------- Films ---------------- */
 /**
  * Silent looping film. Downloads only near the screen, plays only while visible, and never starts by itself
- * for people who prefer less motion or save data; the button pauses it either way.
+ * for people who prefer less motion or save data. The button pauses it; `plain` leaves the button out (the
+ * client wants none on the 3D picture, which is decoration).
  */
-export function LoopFilm({ src, poster, label, className, eager }: { src: string; poster: string; label: string; className?: string; eager?: boolean }) {
+export function LoopFilm({ src, poster, label, className, eager, plain }: { src: string; poster: string; label: string; className?: string; eager?: boolean; plain?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [near, setNear] = useState(false);
@@ -110,14 +111,14 @@ export function LoopFilm({ src, poster, label, className, eager }: { src: string
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
-      <button
+      {!plain && <button
         type="button"
         onClick={toggle}
         aria-label={`${playing ? 'Pause' : 'Play'} video: ${label}`}
         className="absolute right-3 top-3 z-20 grid size-10 place-items-center rounded-full border border-white/35 bg-forest-950/45 text-white backdrop-blur transition hover:bg-forest-950/70"
       >
         {playing ? <Pause className="size-4" fill="currentColor" /> : <Play className="ml-0.5 size-4" fill="currentColor" />}
-      </button>
+      </button>}
     </>
   );
 }

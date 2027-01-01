@@ -151,10 +151,10 @@ export default function ProductPage() {
                 {per100}
               </p>
             )}
-            <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-mint-100 px-3 py-1 text-sm text-forest-800" data-testid="you-get">
+            <p className="mt-2 flex w-fit items-center gap-2 rounded-full bg-mint-100 px-3 py-1 text-sm text-forest-800" data-testid="you-get">
               <Package className="size-4" /> You get <strong className="font-extrabold">{variant.label}</strong>
             </p>
-            <p className="mt-1 text-sm text-charcoal-500">Price for {variant.label} · inclusive of all taxes</p>
+            {variant.price > 0 && <p className="mt-1 text-sm text-charcoal-500">Price for {variant.label} · inclusive of all taxes</p>}
           </div>
 
           <fieldset className="mt-7">

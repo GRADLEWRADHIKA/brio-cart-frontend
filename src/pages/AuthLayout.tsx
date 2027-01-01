@@ -30,6 +30,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
           <div className="mx-auto aspect-square w-full max-w-[18.5rem] animate-fade-up">
             <LoopFilm
               eager
+              plain
               src="/media/hero-loop.mp4"
               poster="/media/hero-loop.webp"
               label="Chocolates, laddu and masala"
